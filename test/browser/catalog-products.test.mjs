@@ -1,6 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
+import { readFile } from 'node:fs/promises'
 import { createProject } from '@ui-builder/project-preset'
-import { importProject } from '../helpers/project-files.mjs'
+import { importJson, importProject } from '../helpers/project-files.mjs'
 
 function productCard(id, productId, title, image, category = 'Ceramics') {
   return {
@@ -107,4 +108,28 @@ test('catalog edits update linked cards and product details keep gallery selecti
     'alt',
     'Moss Mug alternate angle',
   )
+})
+
+test('product reviews show topics alphabetically and filter by selected topic', async ({
+  page,
+}) => {
+  const project = await readFile(
+    new URL('../../public/examples/dovetail-house.json', import.meta.url),
+  )
+  await page.goto('/')
+  await importJson(page, project, 'dovetail-house.json')
+  await page.getByRole('button', { name: 'Editor preview', exact: true }).click()
+  const preview = page.frameLocator('iframe[title="Page preview"]')
+  await preview.getByRole('link', { name: 'View details for Dune Woven Throw' }).first().click()
+
+  const reviews = preview.getByRole('region', { name: 'Customer reviews' })
+  const topic = reviews.getByRole('combobox', { name: 'Topic' })
+
+  await expect(topic.locator('option')).toHaveText(['All topics', 'Finish', 'Texture'])
+
+  await topic.selectOption('Finish')
+
+  await expect(reviews.getByRole('status')).toHaveText('1 review')
+  await expect(reviews.getByText('Avery P.', { exact: true })).toBeVisible()
+  await expect(reviews.getByText('Jamie R.', { exact: true })).toBeHidden()
 })

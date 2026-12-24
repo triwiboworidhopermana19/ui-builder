@@ -60,6 +60,41 @@ test('HTML catalog products share an editable page and a local catalog script', 
   assert.doesNotMatch(files['assets/products.js'], /<article\b|"layout":/)
 })
 
+test('HTML and Vue product exports trim, deduplicate, and sort review topics', async () => {
+  let id = 0
+  const createId = () => `review-layer-${++id}`
+  const card = createBlock('productCard', createId)
+  const details = card.children.find(
+    (node) => node.type === 'container' && node.props.layout === 'productDetails',
+  )
+
+  for (const reviewTopic of ['care', 'Design', 'Quality', ' Design ', ' ']) {
+    details.children.push({
+      id: createId(),
+      type: 'productReview',
+      props: { text: 'A helpful review', reviewRating: '5', reviewTopic },
+    })
+  }
+
+  const project = createProject({ version: 1, nodes: [card] })
+  const html = await exportEditorProject(project, createHtmlAdapter(webResources))
+  const vue = await exportEditorProject(project, createVueAdapter(webResources))
+
+  for (const markup of [
+    html.files['product.html'],
+    vue.files['src/components/ProductReviews.vue'],
+  ]) {
+    const topicFilter = /<select\b[^>]*\bdata-review-topic=""[^>]*>([\s\S]*?)<\/select>/.exec(
+      markup,
+    )
+    assert.ok(topicFilter)
+    assert.deepEqual(
+      [...topicFilter[1].matchAll(/<option value="([^"]*)">/g)].map(([, topic]) => topic),
+      ['', 'Design', 'Quality', 'care'],
+    )
+  }
+})
+
 test('Vue retains a custom product detail layout alongside the shared description', async () => {
   let id = 0
   const createId = () => `detail-layer-${++id}`

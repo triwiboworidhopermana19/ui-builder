@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 
 test('ranked lists insert from the Library and remain readable in a mobile preview', async ({
   page,

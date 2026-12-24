@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { createProject, serializeProject } from '@ui-builder/project-preset'
 import { createReusableInstance } from '@ui-builder/core/reusableComponents'
 import { importJson } from '../helpers/project-files.mjs'
@@ -69,6 +69,9 @@ test('a saved reusable dashboard keeps its views, date range, and channel search
   const openNavigation = dashboard.getByRole('button', { name: 'Open dashboard navigation' })
   const navigation = dashboard.getByRole('dialog', { name: 'Dashboard navigation' })
   await openNavigation.click()
+
+  // Wait until the drawer stops sliding before clicking a view inside it.
+  await expect(navigation).toHaveCSS('transform', 'none')
   await navigation.getByRole('button', { name: 'Orders', exact: true }).click()
 
   await expect(navigation).toBeHidden()

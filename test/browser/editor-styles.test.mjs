@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 
 test('the editor layout and data dialog adapt to desktop, tablet, and mobile widths', async ({
   page,

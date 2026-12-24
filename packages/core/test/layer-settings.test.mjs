@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { parseCustomCss } from '@ui-builder/core/customCss'
 import { readLayerStyle } from '@ui-builder/core/layerStyle'
 import { readButtonAction } from '@ui-builder/core/pageActions'
 import { readPageArrival, writePageArrival } from '@ui-builder/core/pageArrival'
@@ -26,6 +27,25 @@ test('responsive layer styles preserve resets and reject invalid settings', () =
     readLayerStyle({ base: { customCss: 'background: url(https://example.com)' } }),
     undefined,
   )
+})
+
+test('custom CSS accepts nested functions and preserves case-sensitive custom properties', () => {
+  assert.deepEqual(
+    parseCustomCss('Width: CALC(100% - var(--Inset, 2px)); --Inset: 4px; content: "123(_)";'),
+    {
+      entries: [
+        ['width', 'CALC(100% - var(--Inset, 2px))'],
+        ['--Inset', '4px'],
+        ['content', '"123(_)"'],
+      ],
+    },
+  )
+})
+
+test('custom CSS reports the unsupported function inside an allowed function', () => {
+  assert.deepEqual(parseCustomCss('background: var(--surface, paint(texture))'), {
+    error: 'The paint() function is unavailable in layer CSS.',
+  })
 })
 
 test('page URLs round-trip filters and fall back to the collection query parameter', () => {

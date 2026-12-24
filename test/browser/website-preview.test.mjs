@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { downloadWebExport, importJson } from '../helpers/project-files.mjs'
 import { buildVueAssets, openExport } from '../helpers/web-export.mjs'
 

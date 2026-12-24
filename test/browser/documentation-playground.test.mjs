@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { addDocumentationEditor } from '../../scripts/build-docs-editor.mjs'
 import { addDocumentationPlaygrounds } from '../../scripts/build-docs-playground.mjs'
 import {

@@ -58,7 +58,7 @@ test('installed packages publish nested Library assets without changing editor a
 })
 
 test('packages cannot claim the same public Library namespace', async (t) => {
-  const root = await editorFixture(t, { 'example-template': 'shop', 'shop-template': 'shop' })
+  const root = await editorFixture(t, { 'shop-template': 'shop', 'example-template': 'shop' })
   const result = publish(root)
 
   assert.notEqual(result.status, 0)

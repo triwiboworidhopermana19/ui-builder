@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { createBlockNode } from '@ui-builder/project-preset/library'
 import { createProject } from '@ui-builder/project-preset'
 import { legacyStoreDashboard } from '@ui-builder/dashboard/storeDashboardTemplate'

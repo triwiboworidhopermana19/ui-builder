@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { zipSync } from 'fflate'
 import { createProject } from '@ui-builder/project-preset'
 import { importProject } from '../helpers/project-files.mjs'

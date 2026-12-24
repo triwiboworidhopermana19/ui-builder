@@ -45,6 +45,10 @@ Register new feature components through the host's extension list. Keep feature 
 
 ESLint reports every function above the SonarJS cognitive complexity limit of 15. Resolve a finding by separating responsibilities. Keep any justified lint exemption scoped to the affected line and explain it there.
 
+### Test coverage
+
+Run `npx playwright install chromium` once, then run `npm run test:coverage`. The command runs the Node and Chromium suites and maps their coverage to the original TypeScript and Vue files. Open `coverage/index.html` to inspect the exercised code. GitHub Actions uploads the report and passes `coverage/lcov.info` to SonarQube Cloud.
+
 ### SonarQube Cloud
 
 Import this repository into SonarQube Cloud and turn off the project's automatic analysis. Enable secretless analysis for GitHub Actions in the SonarQube Cloud organization and set the repository's `SONAR_CLOUD_ENABLED` Actions variable to `true`.

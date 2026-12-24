@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { createProject } from '@ui-builder/project-preset'
 import { createReusableInstance } from '@ui-builder/core/reusableComponents'
 import { downloadProjectJson, importJson, importProject } from '../helpers/project-files.mjs'

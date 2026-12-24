@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises'
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { createBlock } from '@ui-builder/project-preset/library'
 import { createProject, parseProjectJson } from '@ui-builder/project-preset'
 import {

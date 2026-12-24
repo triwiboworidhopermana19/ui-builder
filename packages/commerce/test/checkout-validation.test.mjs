@@ -40,8 +40,23 @@ test('checkout validation rejects missing delivery details and enforces form lim
     assert.equal(oversized.field, key)
   }
 
-  assert.equal(validateDelivery({ ...address, email: 'taylor@example' }).field, 'email')
   assert.equal(validateDelivery(null).field, 'email')
+})
+
+test('checkout email accepts subdomains and requires text on both sides of the domain dot', () => {
+  const email = 'taylor+shop@orders.example.com'
+  assert.deepEqual(validateDelivery({ ...address, email }), {
+    success: true,
+    delivery: { ...address, email },
+  })
+
+  for (const email of ['taylor@example', 'taylor@.com', 'taylor@example.']) {
+    assert.deepEqual(validateDelivery({ ...address, email }), {
+      success: false,
+      field: 'email',
+      message: 'Enter a valid email address.',
+    })
+  }
 })
 
 test('order requests normalize the payload used for retries and ignore client prices', () => {

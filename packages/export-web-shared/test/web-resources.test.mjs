@@ -16,18 +16,23 @@ const headingProject = createProject({
   nodes: [{ id: 'hero', name: 'Hero', type: 'heading', props: { text: 'Hello world' } }],
 })
 
+const iconProject = createProject({
+  version: 1,
+  nodes: [{ id: 'icon-button', type: 'button', props: { text: 'Search', buttonIcon: 'search' } }],
+})
+
+const target = {
+  publicPrefix: '',
+  checkout: {},
+  siteStyles: 'assets/site.css',
+  layoutStyles: 'assets/layout.css',
+  pageRuntime: 'assets/runtime.js',
+}
+
+const goodRuntime = { styles: 'body{}', interactions: 'bundled runtime' }
+
 test('web resource loaders are validated and support bundled scripts and binary assets', async () => {
   const input = await prepareExportModel(headingProject)
-
-  const target = {
-    publicPrefix: '',
-    checkout: {},
-    siteStyles: 'assets/site.css',
-    layoutStyles: 'assets/layout.css',
-    pageRuntime: 'assets/runtime.js',
-  }
-
-  const goodRuntime = { styles: 'body{}', interactions: 'bundled runtime' }
 
   const result = await prepareWebExport(
     { ...input, assets: { 'assets/pixel.bin': Uint8Array.of(0, 1) } },
@@ -72,14 +77,7 @@ test('web resource loaders are validated and support bundled scripts and binary 
     await web.finish({})
   }, /Invalid web export resource/)
 
-  const iconInput = await prepareExportModel(
-    createProject({
-      version: 1,
-      nodes: [
-        { id: 'icon-button', type: 'button', props: { text: 'Search', buttonIcon: 'search' } },
-      ],
-    }),
-  )
+  const iconInput = await prepareExportModel(iconProject)
 
   await assert.rejects(
     prepareWebExport(iconInput, target, {
@@ -88,4 +86,25 @@ test('web resource loaders are validated and support bundled scripts and binary 
     }),
     /Invalid web export resource/,
   )
+})
+
+test('exported Lucide icons retain allowed geometry and fill attributes', async () => {
+  const input = await prepareExportModel(iconProject)
+  const sprite = `
+    <symbol id="camera"><g /></symbol>
+    <symbol id="search">
+      <path d="M 0,0 L 1,1" fill="currentColor" baretoken stroke="blue" />
+      <circle cx="8" cy="8" r="2?" fill="blue" />
+    </symbol>
+  `
+  const { renderer } = await prepareWebExport(input, target, {
+    loadRuntime: async () => goodRuntime,
+    loadIcons: async () => ({ sprite, license: 'ISC' }),
+  })
+
+  assert.deepEqual(renderer.icon('search')?.children, [
+    { tag: 'path', attrs: { d: 'M 0,0 L 1,1', fill: 'currentColor' }, children: [] },
+    { tag: 'circle', attrs: { cx: '8', cy: '8' }, children: [] },
+  ])
+  assert.equal(renderer.icon('camera'), undefined)
 })

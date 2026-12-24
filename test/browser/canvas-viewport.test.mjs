@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 
 test('canvas zoom, keyboard pan, fit and focus work together', async ({ page }) => {
   await page.goto('/')

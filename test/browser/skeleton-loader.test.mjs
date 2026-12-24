@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { readFile } from 'node:fs/promises'
 import { downloadProjectJson, importJson } from '../helpers/project-files.mjs'
 

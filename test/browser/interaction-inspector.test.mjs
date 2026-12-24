@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from '../helpers/browser-coverage.mjs'
 import { createProject } from '@ui-builder/project-preset'
 import { importProject } from '../helpers/project-files.mjs'
 
@@ -26,6 +26,7 @@ async function importSearchActions(page) {
             props: {
               text: 'Channels',
               bareData: true,
+              dashboardTable: 'manual',
               dataRows: 'Channel | Sessions\nEmail | 7\nDirect | 9',
             },
           },
@@ -88,4 +89,13 @@ test('button arrival and search settings apply to the selected table in Preview'
 
   await expect(table.getByRole('row', { name: 'Direct 9' })).toBeVisible()
   await expect(table.getByRole('row', { name: 'Email 7' })).toBeHidden()
+
+  await search.fill('Missing channel')
+  const clear = preview.getByRole('button', { name: 'Clear filters' })
+  await clear.press('Enter')
+
+  await expect(search).toHaveValue('')
+  await expect(table.getByRole('button', { name: 'Channel', exact: true })).toBeFocused()
+  await expect(table.getByRole('row', { name: 'Email 7' })).toBeVisible()
+  await expect(table.getByRole('row', { name: 'Direct 9' })).toBeVisible()
 })
