@@ -4,7 +4,7 @@ const codegen = '^packages/codegen/'
 const shared = '^packages/export-web-shared/'
 const html = '^packages/export-web-html/'
 const vue = '^packages/export-web-vue/'
-const example = '^examples/'
+const exampleSources = '^(?:docs|public)/examples/'
 const featurePackages =
   '^packages/(code-ui|commerce(-ui)?|dashboard(-ui)?|landing-pages|project-preset)/'
 const runtime = '^packages/vue-runtime/'
@@ -57,7 +57,7 @@ module.exports = {
       core,
       `${editorSource}|${otherPackages('core')}|${vueFramework}`,
     ),
-    forbid('packages-do-not-depend-on-examples', '^packages/', example),
+    forbid('packages-do-not-depend-on-examples', '^packages/', exampleSources),
     forbid(
       'codegen-depends-only-on-core',
       codegen,

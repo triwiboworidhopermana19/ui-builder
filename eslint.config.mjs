@@ -29,8 +29,6 @@ const vueConfig = await withVueTs(
     '**/src/generated/',
     'public/library/*/',
     '.data/',
-    '**/.nuxt/',
-    '**/.output/',
     '.scannerwork/',
     'packages/*/templates/',
   ]),
@@ -67,7 +65,7 @@ const vueConfig = await withVueTs(
   },
   {
     name: 'browser-globals',
-    files: [...browserSource, ...vueSource, 'packages/export-web-shared/assets/**/*.js'],
+    files: [...browserSource, ...vueSource],
     languageOptions: { globals: globals.browser },
   },
   {
@@ -85,11 +83,6 @@ const vueConfig = await withVueTs(
       // Block definitions own their defaults. An omitted optional prop can be meaningful.
       'vue/require-default-prop': 'off',
     },
-  },
-  {
-    name: 'standalone-checkout-runtime',
-    files: ['packages/export-web-shared/assets/checkout.js'],
-    rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^checkoutRuntime$' }] },
   },
 )
 

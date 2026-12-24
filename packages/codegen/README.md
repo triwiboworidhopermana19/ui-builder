@@ -33,3 +33,5 @@ Use `renderTemplate` to supply values for `{{field}}` placeholders. Escape value
 ## Development
 
 Use Node 24. Run `npm run build` to compile the package and `npm pack` to create an installable tarball. The package depends on `@ui-builder/core`.
+
+See the [maintenance guide](AGENTS.md) for adapter and archive path checks.

@@ -1,4 +1,4 @@
-# Commerce UI
+# @ui-builder/commerce-ui
 
 This workspace package extends UI Builder with storefront preview, demo checkout, and shared product previews. It is bundled by the repository's Vue app.
 
@@ -7,3 +7,5 @@ This workspace package extends UI Builder with storefront preview, demo checkout
 - Import [Pasar Sela](../../public/examples/pasar-sela.json) or [Dovetail House](../../public/examples/dovetail-house.json) to try the storefront in the editor.
 
 The [Library asset manifest](assets/library/assets.json) lists the Marketplace, Pasar Sela, and testimonial images. Edit the originals in `assets/library/`. From the editor root, run `npm run assets:publish` to refresh the public copies.
+
+See the [maintenance guide](AGENTS.md) for storefront and mobile verification.

@@ -31,10 +31,10 @@ The [showcase project](public/examples/ui-builder-showcase.json) builds separate
 
 ## Packages
 
-- [Core](packages/core/README.md)
-- [Commerce](packages/commerce), [Dashboard](packages/dashboard), [Landing Pages](packages/landing-pages), and the [project preset](packages/project-preset)
-- [Commerce UI](packages/commerce-ui/README.md)
-- [Codegen](packages/codegen/README.md)
-- [Shared web export](packages/export-web-shared/README.md)
-- [HTML export](packages/export-web-html/README.md)
-- [Vue export](packages/export-web-vue/README.md)
+| Area                 | Packages                                                                                                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project model        | [Core](packages/core/README.md), [Project Preset](packages/project-preset/README.md)                                                                                                                 |
+| Storefronts          | [Commerce](packages/commerce/README.md), [Commerce UI](packages/commerce-ui/README.md)                                                                                                               |
+| Dashboards           | [Dashboard](packages/dashboard/README.md), [Dashboard UI](packages/dashboard-ui/README.md)                                                                                                           |
+| Blocks and Vue tools | [Landing Pages](packages/landing-pages/README.md), [Code UI](packages/code-ui/README.md), [Vue Runtime](packages/vue-runtime/README.md)                                                              |
+| Export               | [Codegen](packages/codegen/README.md), [Shared Web Export](packages/export-web-shared/README.md), [HTML Export](packages/export-web-html/README.md), [Vue Export](packages/export-web-vue/README.md) |

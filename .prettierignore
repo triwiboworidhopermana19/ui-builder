@@ -13,7 +13,4 @@ licenses/
 public/licenses/
 public/icons/
 public/examples/
-examples/*/project.json
 src/features/editor/inspector/lucide-catalog.json
-**/.nuxt/
-**/.output/

@@ -16,3 +16,5 @@ Use the main entry point for project and layout operations. Hosts can install ad
 ## Development
 
 Use Node 24. From this directory, run `npm run build` to generate JavaScript and TypeScript declarations in `dist`. Run `npm pack` to package the module, or `npm run check` from the workspace root to validate the app and packages together.
+
+See the [maintenance guide](AGENTS.md) for saved-document compatibility checks.

@@ -16,3 +16,5 @@ The host provides a `BuilderProject` and `WebExportResources`. Import `@ui-build
 ## Development
 
 Edit the generated project shell, README, and build configuration in `templates`. Use Node 24 and run `npm run build` or `npm pack` in this directory. The package depends on `@ui-builder/codegen` and `@ui-builder/export-web-shared`.
+
+See the [maintenance guide](AGENTS.md) for generated project and browser checks.

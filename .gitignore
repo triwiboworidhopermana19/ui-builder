@@ -11,5 +11,3 @@ coverage/
 packages/*/src/generated/*
 !packages/*/src/generated/*.d.ts
 /public/library/*/
-**/.nuxt/
-**/.output/
