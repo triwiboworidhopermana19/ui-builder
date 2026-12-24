@@ -45,6 +45,8 @@ Register new feature components through the host's extension list. Keep feature 
 
 ESLint reports every function above the SonarJS cognitive complexity limit of 15. Resolve a finding by separating responsibilities. Keep any justified lint exemption scoped to the affected line and explain it there.
 
-### SonarQube
+### SonarQube Cloud
 
-Create a SonarQube project with key `ui-builder`. Set the GitHub Actions variable `SONAR_HOST_URL` to the server URL and the repository secret `SONAR_TOKEN` to a project analysis token. Use a server whose JavaScript analyzer supports the repository's TypeScript version. The default-branch workflow runs the scan after the local checks and waits for the server quality gate. [SonarQube GitHub Actions](https://docs.sonarsource.com/sonarqube-server/devops-platform-integration/github-integration/adding-analysis-to-github-actions-workflow)
+Import this repository into SonarQube Cloud and turn off the project's automatic analysis. Enable secretless analysis for GitHub Actions in the SonarQube Cloud organization and set the repository's `SONAR_CLOUD_ENABLED` Actions variable to `true`.
+
+After the default-branch checks pass, the SonarQube job exchanges the job's GitHub OIDC identity for a short-lived project token. It uses the returned organization and project keys to run the scan and waits for the quality gate. [SonarQube Cloud secretless analysis](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/ci-based-analysis/github-actions-for-sonarcloud/secretless-github)

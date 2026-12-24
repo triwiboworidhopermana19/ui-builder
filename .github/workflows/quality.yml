@@ -28,8 +28,11 @@ jobs:
         run: npm run test:browser
   sonar:
     needs: check
-    if: github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request' && vars.SONAR_HOST_URL != ''
+    if: github.ref_name == github.event.repository.default_branch && github.event_name != 'pull_request' && vars.SONAR_CLOUD_ENABLED == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -41,9 +44,11 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build:packages
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+        id: sonar-auth
       - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
-        env:
-          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
-          args: -Dsonar.qualitygate.wait=true
+          args: >-
+            -Dsonar.organization=${{ steps.sonar-auth.outputs.organization }}
+            -Dsonar.projectKey=${{ steps.sonar-auth.outputs.project-key }}
+            -Dsonar.qualitygate.wait=true
