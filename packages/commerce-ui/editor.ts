@@ -1,0 +1,31 @@
+import {
+  CartItemsBlock,
+  CatalogCategoryBlock,
+  CatalogResultsBlock,
+  CheckoutFormBlock,
+  OrderTotalsBlock,
+  ProductBlock,
+  ProductCategoryBlock,
+  ProductPriceBlock,
+  ProductPurchaseBlock,
+  ProductReviewBlock,
+  StoreIconBlock,
+  StoreSearchBlock,
+  StorefrontBlock,
+} from './blocks'
+
+export const commerceBlockComponents = {
+  cartItems: CartItemsBlock,
+  catalogCategory: CatalogCategoryBlock,
+  catalogResults: CatalogResultsBlock,
+  checkoutForm: CheckoutFormBlock,
+  orderTotals: OrderTotalsBlock,
+  product: ProductBlock,
+  productCategory: ProductCategoryBlock,
+  productPrice: ProductPriceBlock,
+  productBuy: ProductPurchaseBlock,
+  productReview: ProductReviewBlock,
+  storeIcon: StoreIconBlock,
+  storeSearch: StoreSearchBlock,
+  storefront: StorefrontBlock,
+}

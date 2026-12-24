@@ -1,0 +1,23 @@
+.inventory-stock-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #afccc0;
+  border-radius: 0.5rem;
+  background: #eaf6f0;
+  color: #142e27;
+}
+
+.inventory-stock-notice[data-low-stock='true'] {
+  border-color: #d5a346;
+  background: #fff3d3;
+  color: #583b12;
+}
+
+.inventory-stock-notice img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.25rem;
+  object-fit: cover;
+}

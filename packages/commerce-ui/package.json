@@ -1,0 +1,30 @@
+{
+  "name": "@ui-builder/commerce-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Storefront components and local previews for UI Builder.",
+  "exports": {
+    "./blocks": "./blocks.ts",
+    "./editor": "./editor.ts",
+    "./pasar-sela": "./pasar-sela.ts",
+    "./preview": "./preview.ts",
+    "./storefront": "./storefront.ts",
+    "./host": "./host.ts",
+    "./storefront.css": "./storefront.css",
+    "./theme/pasar-sela/palette.css": "./themes/pasar-sela/palette.css",
+    "./theme/pasar-sela/storefront.css": "./themes/pasar-sela/storefront.css",
+    "./library-assets": "./assets/library/assets.json",
+    "./icons": "./icons.ts"
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0",
+    "@ui-builder/vue-runtime": "0.1.0",
+    "vue": "3.5.47",
+    "@ui-builder/commerce": "0.1.0",
+    "@ui-builder/project-preset": "0.1.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}

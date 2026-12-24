@@ -1,0 +1,112 @@
+{
+  "name": "@ui-builder/dashboard",
+  "version": "0.1.0",
+  "description": "Dashboard components, reporting data, and starter layouts for UI Builder.",
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json"
+  ],
+  "type": "module",
+  "exports": {
+    "./analyticsChartOptions": {
+      "types": {
+        "ui-builder-source": "./src/reporting/analytics-chart-options.ts",
+        "default": "./dist/reporting/analytics-chart-options.d.ts"
+      },
+      "import": "./dist/reporting/analytics-chart-options.js"
+    },
+    "./analyticsData": {
+      "types": {
+        "ui-builder-source": "./src/reporting/analytics-data.ts",
+        "default": "./dist/reporting/analytics-data.d.ts"
+      },
+      "import": "./dist/reporting/analytics-data.js"
+    },
+    "./analyticsOverview": {
+      "types": {
+        "ui-builder-source": "./src/reporting/analytics-overview.ts",
+        "default": "./dist/reporting/analytics-overview.d.ts"
+      },
+      "import": "./dist/reporting/analytics-overview.js"
+    },
+    "./dashboardData": {
+      "types": {
+        "ui-builder-source": "./src/reporting/dashboard-data.ts",
+        "default": "./dist/reporting/dashboard-data.d.ts"
+      },
+      "import": "./dist/reporting/dashboard-data.js"
+    },
+    "./dashboardLayers": {
+      "types": {
+        "ui-builder-source": "./src/reporting/dashboard-layers.ts",
+        "default": "./dist/reporting/dashboard-layers.d.ts"
+      },
+      "import": "./dist/reporting/dashboard-layers.js"
+    },
+    "./dashboardOptions": {
+      "types": {
+        "ui-builder-source": "./src/reporting/dashboard-options.ts",
+        "default": "./dist/reporting/dashboard-options.d.ts"
+      },
+      "import": "./dist/reporting/dashboard-options.js"
+    },
+    "./dashboardTheme": {
+      "types": {
+        "ui-builder-source": "./src/reporting/dashboard-theme.ts",
+        "default": "./dist/reporting/dashboard-theme.d.ts"
+      },
+      "import": "./dist/reporting/dashboard-theme.js"
+    },
+    "./storeDashboardTemplate": {
+      "types": {
+        "ui-builder-source": "./src/reporting/store-dashboard-template.ts",
+        "default": "./dist/reporting/store-dashboard-template.d.ts"
+      },
+      "import": "./dist/reporting/store-dashboard-template.js"
+    },
+    "./recordFormat": {
+      "types": {
+        "ui-builder-source": "./src/reporting/record-format.ts",
+        "default": "./dist/reporting/record-format.d.ts"
+      },
+      "import": "./dist/reporting/record-format.js"
+    },
+    "./components": {
+      "types": {
+        "ui-builder-source": "./src/components/component-definition-analytics.ts",
+        "default": "./dist/components/component-definition-analytics.d.ts"
+      },
+      "import": "./dist/components/component-definition-analytics.js"
+    },
+    "./container": {
+      "types": {
+        "ui-builder-source": "./src/reporting/dashboard-container.ts",
+        "default": "./dist/reporting/dashboard-container.d.ts"
+      },
+      "import": "./dist/reporting/dashboard-container.js"
+    },
+    "./navigationIcons": {
+      "types": {
+        "ui-builder-source": "./src/reporting/navigation-icons.ts",
+        "default": "./dist/reporting/navigation-icons.d.ts"
+      },
+      "import": "./dist/reporting/navigation-icons.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0",
+    "valibot": "1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

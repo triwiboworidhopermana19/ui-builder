@@ -1,0 +1,147 @@
+.workspace-dock-switch {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--color-edge);
+  background: white;
+}
+
+.dock-tabs-viewport {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.dock-tabs-track {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+}
+
+.dock-tabs-track .workspace-button {
+  min-height: 2.75rem;
+  flex: 1 0 auto;
+  padding-inline: 0.625rem;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.dock-tabs-track .workspace-button[aria-pressed='true'] {
+  border-bottom-color: var(--color-accent);
+  color: #38459e;
+  font-weight: 650;
+}
+
+.workspace-dock-switch .dock-scroll-arrow {
+  flex: 0 0 1.625rem;
+  padding: 0;
+  border-radius: 0;
+}
+
+.dock-scroll-arrow[aria-disabled='true'] {
+  opacity: 0.35;
+}
+
+.workspace-dock-switch :focus-visible {
+  outline-offset: -2px;
+}
+
+.workspace-dock > .editor-panel {
+  padding: 0.875rem;
+  border: 0;
+  border-radius: 0;
+}
+
+.workspace-options-toggle {
+  display: grid;
+  width: 2rem;
+  min-height: 2rem;
+  place-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.workspace-options-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.workspace-options-list {
+  position: absolute;
+  z-index: 10;
+  inset-inline-end: 0;
+  display: grid;
+  width: max-content;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.5rem;
+  background: white;
+  box-shadow: 0 0.375rem 1rem rgb(26 39 63 / 14%);
+}
+
+.workspace-options-list .toolbar-button {
+  text-align: start;
+}
+
+.workspace-search {
+  position: relative;
+}
+
+.workspace-search > .workspace-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.625rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.workspace-search > input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4375rem 0.5rem 0.4375rem 1.875rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.375rem;
+  background: var(--color-control);
+}
+
+.component-glyph {
+  display: grid;
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.3125rem;
+  background: #edf0fb;
+  color: #4555a9;
+}
+
+.component-glyph:is([data-component-glyph='card'], [data-component-glyph='accordion']) {
+  background: #eaf3f2;
+  color: #27675e;
+}
+
+.component-glyph:is([data-component-glyph='badge'], [data-component-glyph='alert']) {
+  background: #f9f0e0;
+  color: #825724;
+}
+
+.component-glyph .workspace-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.layer-glyph {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.layer-glyph .workspace-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+}

@@ -1,0 +1,76 @@
+{
+  "name": "@ui-builder/export-web-shared",
+  "version": "0.1.0",
+  "description": "Shared markup renderer, browser behavior, and assets for UI Builder web exports.",
+  "keywords": [
+    "export",
+    "ui-builder",
+    "web"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json",
+    "assets",
+    "scripts",
+    "templates",
+    "!src/generated/"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/index.ts",
+        "default": "./dist/index.d.ts"
+      },
+      "import": "./dist/index.js"
+    },
+    "./assets/site.css": "./dist/site.css",
+    "./assets/storefront-listing.css": "./dist/storefront-listing.css",
+    "./assets/runtime/reporting.js": "./dist/reporting-runtime.js",
+    "./assets/runtime/*.js": "./dist/*.js",
+    "./assets/*": "./assets/*",
+    "./storefront": {
+      "types": {
+        "ui-builder-source": "./src/storefront/product-pages.ts",
+        "default": "./dist/storefront/product-pages.d.ts"
+      },
+      "import": "./dist/storefront/product-pages.js"
+    },
+    "./vue-runtime": {
+      "types": {
+        "ui-builder-source": [
+          "./src/generated/runtime-assets.ts",
+          "./src/generated/runtime-assets.d.ts"
+        ],
+        "default": "./dist/generated/runtime-assets.d.ts"
+      },
+      "import": "./dist/generated/runtime-assets.js"
+    },
+    "./skeleton-loading": {
+      "types": "./assets/runtime/skeleton-loading.ts",
+      "import": "./dist/skeleton-loading.js"
+    },
+    "./skeleton-loading.css": "./templates/skeleton-loading.css"
+  },
+  "scripts": {
+    "build": "ui-builder-compile-templates && node scripts/build-runtime.mjs && tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node && node scripts/build-styles.mjs",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/codegen": "0.1.0",
+    "@ui-builder/core": "0.1.0",
+    "valibot": "1.6.0",
+    "@ui-builder/commerce": "0.1.0",
+    "@ui-builder/dashboard": "0.1.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

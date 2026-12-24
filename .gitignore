@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.data/
+coverage/
+.scannerwork/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+packages/*/src/generated/*
+!packages/*/src/generated/*.d.ts
+/public/library/*/
+**/.nuxt/
+**/.output/

@@ -1,0 +1,55 @@
+:where([data-skeleton]:not(:has([data-skeleton-part]))) {
+  min-block-size: 1.5rem;
+}
+
+[data-skeleton-position] {
+  position: relative;
+}
+
+[data-skeleton-active] > :not([data-skeleton-overlay]) {
+  opacity: 0 !important;
+}
+
+[data-skeleton-overlay] {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  color: var(--skeleton-color, #94a3b8);
+}
+
+[data-skeleton-shape],
+[data-skeleton-overlay]:empty::after {
+  position: absolute;
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+[data-skeleton-overlay]:empty::after {
+  inset: 0;
+  content: '';
+}
+
+[data-skeleton-shape='heading'],
+[data-skeleton-shape='text'] {
+  transform: scale(0.78, 0.58);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-skeleton-overlay] {
+    animation: skeleton-pulse 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes skeleton-pulse {
+    from {
+      opacity: 0.6;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,213 @@
+.export-product-gallery-pane,
+.export-product-info,
+.export-product-order {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.export-product-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--panel);
+  border-radius: 0.75rem;
+}
+.product-share-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.product-breadcrumb svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.product-page a.product-text-link {
+  text-decoration: none;
+}
+.product-page a.product-text-link:hover {
+  text-decoration: underline;
+}
+.product-share-dialog {
+  width: min(92vw, 30rem);
+  padding: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.75rem;
+}
+.product-share-dialog[open],
+.product-share-dialog label {
+  display: grid;
+  gap: 0.75rem;
+}
+.product-share-dialog::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+.product-share-heading {
+  justify-content: space-between;
+}
+.product-share-heading h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.product-share-dialog input {
+  min-width: 0;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.375rem;
+}
+.export-product-info {
+  gap: 1rem;
+}
+.export-product-info > .layout-productDetails {
+  margin: 0;
+  border: 0;
+}
+.export-product-info > .layout-productDetails > .container-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.export-product-info .product-meta-section h2 {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1rem;
+}
+.export-product-info .product-meta-section p {
+  font-weight: 600;
+  line-height: normal;
+}
+.product-feedback > h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.025em;
+}
+.product-feedback > h2:focus {
+  outline: none;
+}
+.export-review-average {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 2.5rem;
+  letter-spacing: -0.025em;
+}
+.export-review-average > .small {
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.export-review-count {
+  margin-top: 0.25rem;
+}
+.export-rating-breakdown,
+.export-review-results,
+.export-review-card {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+}
+.export-rating-breakdown {
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.product-review-filters legend {
+  padding-inline: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.product-review-filters label {
+  display: grid;
+  gap: 0.25rem;
+}
+.product-review-filters .export-review-photo-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.product-review-filters .product-text-link {
+  justify-self: start;
+}
+.product-review-sort select {
+  width: auto;
+}
+.export-review-results {
+  gap: 1rem;
+}
+.export-review-results-toolbar,
+.export-review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.export-review-results-toolbar {
+  justify-content: space-between;
+}
+.export-review-row {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--edge);
+}
+.export-review-card {
+  gap: 0.625rem;
+}
+.export-review-copy {
+  font-size: 0.875rem;
+  line-height: 1.625;
+  white-space: pre-wrap;
+}
+.export-review-card img {
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+.export-review-actions {
+  gap: 0.75rem;
+}
+.export-product-order {
+  align-self: start;
+}
+.export-product-order .action {
+  width: 100%;
+}
+.export-related-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.export-related-heading h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 2rem;
+  letter-spacing: -0.025em;
+}
+.product-related-card .small {
+  line-height: 1.25rem;
+}
+.product-related-card {
+  text-decoration: none;
+}
+.product-related-card strong {
+  font-weight: 600;
+  line-height: normal;
+}
+.product-related-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.export-product-link {
+  color: inherit;
+  text-decoration: none;
+}
+.export-product-link:hover {
+  text-decoration: underline;
+}

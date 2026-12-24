@@ -1,0 +1,46 @@
+@theme {
+  --font-sans: system-ui, sans-serif;
+
+  --color-workspace: #eef3ef;
+  --color-ink: #1d2924;
+  --color-muted: #52635a;
+  --color-edge: #cddbd1;
+  --color-field-edge: #74847b;
+  --color-control: #f5f8f6;
+  --color-control-hover: #e8f1eb;
+  --color-accent: #246346;
+
+  --color-danger: #8f2927;
+  --color-danger-edge: #b87370;
+  --color-danger-surface: #fff1f0;
+}
+
+@layer base {
+  :root {
+    @apply bg-workspace font-sans text-ink;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0;
+  }
+
+  button,
+  input {
+    color: inherit;
+    font: inherit;
+  }
+}
+
+@utility editor-panel {
+  @apply rounded-xl border border-edge bg-white p-5;
+}
+
+@utility toolbar-button {
+  @apply cursor-pointer rounded-[0.4rem] border border-field-edge bg-white px-[0.7rem] py-[0.4rem] enabled:hover:bg-control-hover;
+
+  @apply aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-white disabled:cursor-default disabled:opacity-50;
+}

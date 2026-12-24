@@ -1,0 +1,12 @@
+.preview-page-with-footer {
+  flex: 1;
+}
+
+.preview-page-with-footer > :last-child {
+  grid-row: -2;
+  align-self: end;
+}
+
+[data-section-anchor] {
+  scroll-margin-block-start: 1rem;
+}

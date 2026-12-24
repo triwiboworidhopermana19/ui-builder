@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "customConditions": ["ui-builder-source"],
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "types": ["vite/client"]
+  },
+  "include": [
+    "docs/site/**/*.ts",
+    "docs/site/**/*.vue",
+    "docs/examples/**/*.ts",
+    "docs/examples/**/*.vue",
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "packages/code-ui/**/*.ts",
+    "packages/code-ui/**/*.vue",
+    "packages/commerce-ui/**/*.ts",
+    "packages/commerce-ui/**/*.vue",
+    "packages/vue-runtime/**/*.ts",
+    "packages/vue-runtime/**/*.vue",
+    "packages/export-web-shared/assets/runtime/**/*.ts",
+    "vite.config.ts",
+    "packages/dashboard-ui/**/*.ts",
+    "packages/dashboard-ui/**/*.vue"
+  ]
+}

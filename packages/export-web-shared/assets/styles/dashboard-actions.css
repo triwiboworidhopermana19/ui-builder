@@ -1,0 +1,78 @@
+:is(.dashboard-shell, .store-dashboard, .layout-dashboard, .layer-dashboard)
+  :is(a[href], button:enabled):not([aria-disabled='true']) {
+  text-decoration: none;
+
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(1.12);
+      text-decoration: none;
+    }
+
+    &:where(
+        .commerce-text-link,
+        .dashboard-breadcrumbs button,
+        .store-dashboard-breadcrumbs button
+      ):hover {
+      background-color: color-mix(in srgb, currentColor 12%, transparent);
+    }
+  }
+
+  &:active {
+    filter: brightness(0.92);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      filter 150ms ease,
+      translate 150ms ease;
+
+    @media (hover: hover) {
+      &:where(
+          [data-button-variant='primary'],
+          [data-primary],
+          .primary,
+          button[type='submit']
+        ):hover {
+        translate: 0 -1px;
+      }
+    }
+
+    &:where(
+        [data-button-variant='primary'],
+        [data-primary],
+        .primary,
+        button[type='submit']
+      ):active {
+      translate: 0 1px;
+    }
+  }
+}
+
+:is(.dashboard-shell, .layout-dashboard)
+  :is([data-button-variant='primary'], .storefront-button.primary) {
+  color: var(--dashboard-background, var(--dash-bg));
+}
+
+:is(.dashboard-shell, .layout-dashboard, .layer-dashboard)
+  nav:where(
+    [data-section-anchor='workspace-views'],
+    [data-section-anchor='order-workflow'],
+    [data-anchor='workspace-views'],
+    [data-anchor='order-workflow'],
+    #workspace-views,
+    #order-workflow
+  )
+  :is(a[href], button:enabled) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding-inline: 0.7rem;
+  border-radius: 0.45rem;
+
+  &[aria-current='page'] {
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+    font-weight: 650;
+  }
+}

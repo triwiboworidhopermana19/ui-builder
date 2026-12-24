@@ -1,0 +1,44 @@
+{
+  "name": "@ui-builder/codegen",
+  "version": "0.1.0",
+  "description": "Export model, asset preparation, and adapter API for UI Builder projects.",
+  "keywords": [
+    "codegen",
+    "export",
+    "ui-builder"
+  ],
+  "bin": {
+    "ui-builder-compile-templates": "./scripts/compile-templates.mjs"
+  },
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json",
+    "scripts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/index.ts",
+        "default": "./dist/index.d.ts"
+      },
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0",
+    "valibot": "1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

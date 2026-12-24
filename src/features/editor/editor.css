@@ -1,0 +1,10 @@
+@import './styles/workspace.css';
+@import './styles/dock.css';
+@import './library/library-blocks.css';
+@import './inspector/inspector.css';
+@import './inspector/inspector-sections.css';
+@import './inspector/inspector-fields.css';
+@import './inspector/inspector-gradient.css';
+@import './canvas/canvas.css';
+@import './styles/responsive.css';
+@import './records/record-editors.css';

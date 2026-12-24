@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "homePageId": "home",
+  "pages": [
+    {
+      "version": 1,
+      "id": "home",
+      "name": "Tasks",
+      "slug": "home",
+      "nodes": [
+        { "id": "task-title", "type": "heading", "props": { "text": "Task tracker" } },
+        {
+          "id": "task-form",
+          "type": "container",
+          "props": { "text": "Task form" },
+          "children": []
+        },
+        { "id": "task-list", "type": "dataTable", "props": { "text": "Tasks" } }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "projects",
+      "name": "Projects",
+      "slug": "projects",
+      "nodes": [
+        { "id": "project-title", "type": "heading", "props": { "text": "Projects" } },
+        { "id": "load-projects", "type": "button", "props": { "text": "Load projects" } },
+        {
+          "id": "project-form",
+          "type": "container",
+          "props": { "text": "Project form" },
+          "children": []
+        },
+        { "id": "project-list", "type": "dataTable", "props": { "text": "Projects" } }
+      ]
+    }
+  ],
+  "application": {
+    "version": 1,
+    "tables": [
+      {
+        "id": "projects",
+        "name": "Projects",
+        "fields": [
+          { "id": "name", "name": "Name", "kind": "text", "required": true, "unique": true }
+        ],
+        "operations": ["list", "create", "update", "delete"]
+      },
+      {
+        "id": "tasks",
+        "name": "Tasks",
+        "fields": [
+          { "id": "title", "name": "Title", "kind": "text", "required": true, "unique": true },
+          {
+            "id": "project",
+            "name": "Project ID",
+            "kind": "reference",
+            "required": true,
+            "unique": false,
+            "reference": "projects"
+          },
+          { "id": "done", "name": "Done", "kind": "boolean", "required": true, "unique": false }
+        ],
+        "operations": ["list", "create", "update", "delete"]
+      }
+    ],
+    "flows": [
+      {
+        "pageId": "home",
+        "tableId": "tasks",
+        "listLayer": "task-list",
+        "formLayer": "task-form",
+        "columns": ["title", "project", "done"],
+        "inputs": ["title", "project", "done"],
+        "prefill": { "fieldId": "project", "parameter": "project" }
+      },
+      {
+        "pageId": "projects",
+        "tableId": "projects",
+        "listLayer": "project-list",
+        "formLayer": "project-form",
+        "columns": ["name"],
+        "inputs": ["name"],
+        "listButton": "load-projects"
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "@ui-builder/project-preset",
+  "version": "0.1.0",
+  "description": "The standard UI Builder project preset and compatibility reader.",
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json"
+  ],
+  "type": "module",
+  "exports": {
+    "./arrivalFilters": {
+      "types": {
+        "ui-builder-source": "./src/navigation/arrival-filters.ts",
+        "default": "./dist/navigation/arrival-filters.d.ts"
+      },
+      "import": "./dist/navigation/arrival-filters.js"
+    },
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/project/project.ts",
+        "default": "./dist/project/project.d.ts"
+      },
+      "import": "./dist/project/project.js"
+    },
+    "./componentDefinitions": {
+      "types": {
+        "ui-builder-source": "./src/components/component-definitions.ts",
+        "default": "./dist/components/component-definitions.d.ts"
+      },
+      "import": "./dist/components/component-definitions.js"
+    },
+    "./layout": {
+      "types": {
+        "ui-builder-source": "./src/layout/layout.ts",
+        "default": "./dist/layout/layout.d.ts"
+      },
+      "import": "./dist/layout/layout.js"
+    },
+    "./library": {
+      "types": {
+        "ui-builder-source": "./src/library/library.ts",
+        "default": "./dist/library/library.d.ts"
+      },
+      "import": "./dist/library/library.js"
+    },
+    "./containerStyle": {
+      "types": {
+        "ui-builder-source": "./src/layout/container-style.ts",
+        "default": "./dist/layout/container-style.d.ts"
+      },
+      "import": "./dist/layout/container-style.js"
+    },
+    "./pageActions": {
+      "types": {
+        "ui-builder-source": "./src/navigation/page-actions.ts",
+        "default": "./dist/navigation/page-actions.d.ts"
+      },
+      "import": "./dist/navigation/page-actions.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0",
+    "valibot": "1.6.0",
+    "@ui-builder/commerce": "0.1.0",
+    "@ui-builder/dashboard": "0.1.0",
+    "@ui-builder/landing-pages": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

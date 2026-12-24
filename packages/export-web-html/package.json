@@ -1,0 +1,51 @@
+{
+  "name": "@ui-builder/export-web-html",
+  "version": "0.1.0",
+  "description": "Static HTML export adapter for UI Builder projects.",
+  "keywords": [
+    "export",
+    "html",
+    "ui-builder"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json",
+    "scripts",
+    "templates",
+    "!src/generated/"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/index.ts",
+        "default": "./dist/index.d.ts"
+      },
+      "import": "./dist/index.js"
+    },
+    "./manifest": {
+      "types": {
+        "ui-builder-source": "./src/manifest.ts",
+        "default": "./dist/manifest.d.ts"
+      },
+      "import": "./dist/manifest.js"
+    },
+    "./assets/interactions.js": "./dist/interactions.js"
+  },
+  "scripts": {
+    "build": "ui-builder-compile-templates && tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node && node scripts/build-runtime.mjs",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/codegen": "0.1.0",
+    "@ui-builder/export-web-shared": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

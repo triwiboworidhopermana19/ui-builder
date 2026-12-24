@@ -1,0 +1,230 @@
+.workspace {
+  --color-ink: #1d2435;
+  --color-muted: #5b687d;
+  --color-edge: #dce2ec;
+  --color-field-edge: #c5cedd;
+  --color-control: #f4f6fa;
+  --color-control-hover: #e9edfb;
+  --color-accent: #4555be;
+  --workspace-project-width: 16rem;
+  --workspace-properties-width: 20rem;
+  display: flex;
+  height: 100dvh;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f1f3f8;
+  color: var(--color-ink);
+  font-size: 0.875rem;
+}
+
+.workspace :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.workspace [data-guide-highlight] {
+  background-color: var(--color-control-hover);
+  color: var(--color-ink);
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+[data-guide-control='project-checks'][data-guide-highlight] {
+  outline: 2px solid #4555be;
+  outline-offset: 2px;
+}
+
+.workspace-bar {
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--color-edge);
+  background: white;
+}
+
+.workspace-bar-start,
+.workspace-bar-end,
+.workspace-bar-center,
+.workspace-history,
+.workspace-files,
+.workspace-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.workspace-bar-center {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.workspace-bar-end {
+  justify-content: flex-end;
+}
+
+.workspace-bar-end:has(.workspace-pick-layer, .workspace-return-to-preview) {
+  flex-wrap: wrap;
+}
+
+.workspace-button.workspace-pick-layer {
+  border-color: var(--color-edge);
+}
+
+.workspace-button.workspace-pick-layer[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-control-hover);
+  color: var(--color-accent);
+}
+
+.workspace-brand {
+  margin: 0;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.workspace-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: #38459e;
+  color: white;
+}
+
+.workspace-history {
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--color-edge);
+}
+
+.workspace-button,
+.workspace-device {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+.workspace-icon-button {
+  width: 2rem;
+  padding: 0.25rem;
+}
+
+.workspace-file-label {
+  display: none;
+}
+
+.workspace-menu-label {
+  display: none;
+}
+
+.workspace-button:hover,
+.workspace-device:hover {
+  background: var(--color-control);
+  color: var(--color-ink);
+}
+
+.workspace-button:is([aria-disabled='true'], :disabled) {
+  opacity: 0.45;
+  cursor: default;
+  background: transparent;
+}
+
+.workspace-devices {
+  display: flex;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.625rem;
+  background: var(--color-control);
+}
+
+.workspace-device {
+  min-height: 1.875rem;
+}
+
+.workspace-device[aria-pressed='true'] {
+  border-color: var(--color-edge);
+  background: white;
+  color: #38459e;
+  font-weight: 650;
+  box-shadow: 0 1px 2px #1d24350d;
+}
+
+.workspace-button.workspace-preview-button {
+  background: #38459e;
+  color: white;
+  font-weight: 600;
+}
+
+.workspace-preview-button:not(.workspace-icon-button) {
+  padding-inline: 0.75rem;
+}
+
+.workspace-button.workspace-preview-button:hover {
+  background: #2a367f;
+  color: white;
+}
+
+.workspace-editor {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: var(--workspace-project-width) minmax(0, 1fr) var(
+      --workspace-properties-width
+    );
+}
+
+.workspace-dock,
+.workspace-inspector {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background: white;
+}
+
+.workspace-dock {
+  border-right: 1px solid var(--color-edge);
+}
+
+.workspace-inspector {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--color-edge);
+}
+
+.workspace-alert {
+  margin: 0;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--color-danger-edge);
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+.workspace .toolbar-button {
+  padding: 0.375rem 0.5rem;
+  border-color: var(--color-edge);
+  font-size: 0.8125rem;
+}
+
+.workspace :is(input:not([type='checkbox'], [type='color'], [type='file']), textarea, select) {
+  border-color: var(--color-field-edge);
+  font-size: 0.8125rem;
+}

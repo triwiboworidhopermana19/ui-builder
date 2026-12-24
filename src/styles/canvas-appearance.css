@@ -1,0 +1,80 @@
+@layer components {
+  .canvas-node-toolbar {
+    @apply pointer-events-none opacity-0;
+  }
+
+  .canvas-item:hover:not(:has(.canvas-item:hover)) > .canvas-node-toolbar,
+  .canvas-node-toolbar:focus-within,
+  .canvas-node-toolbar-selected {
+    @apply pointer-events-auto opacity-100;
+  }
+
+  [data-preview-layer],
+  [data-preview-layer] :is(a, button, input, summary) {
+    cursor: crosshair;
+  }
+
+  [data-preview-layer]:is(:focus-visible, :hover:not(:has([data-preview-layer]:hover))) {
+    outline: 2px solid var(--color-accent, #4555be);
+    outline-offset: 1px;
+  }
+
+  .layer-motion {
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .layer-motion {
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes layer-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: var(--layer-opacity, 1);
+  }
+}
+
+@keyframes layer-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: var(--layer-opacity, 1);
+    transform: none;
+  }
+}
+
+@keyframes layer-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: var(--layer-opacity, 1);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-preview-page],
+  .preview-page-enter {
+    animation: preview-page-fade 160ms ease-out;
+  }
+
+  @keyframes preview-page-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}

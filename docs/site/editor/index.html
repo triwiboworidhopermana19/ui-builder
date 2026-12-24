@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Builder playground</title>
+    <style>
+      body {
+        margin: 0;
+      }
+
+      @media (56rem < width < 88rem) {
+        .workspace .workspace-bar {
+          grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+        }
+
+        .workspace .workspace-files .workspace-icon-button {
+          width: 2rem;
+          padding-inline: 0.25rem;
+        }
+
+        .workspace .workspace-file-label {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

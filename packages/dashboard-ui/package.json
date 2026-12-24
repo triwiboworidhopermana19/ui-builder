@@ -1,0 +1,27 @@
+{
+  "name": "@ui-builder/dashboard-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vue dashboard, table, and chart blocks for UI Builder.",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "exports": {
+    "./editor": "./editor.ts",
+    "./dashboard-scope": "./dashboard-scope.ts",
+    "./table-scope": "./table-scope.ts",
+    "./chart-export": "./chart-export.ts",
+    "./dashboard-shell.css": "./src/dashboard-shell.css",
+    "./dashboard-report-view.css": "./src/dashboard-report-view.css",
+    "./dashboard.css": "./src/dashboard.css",
+    "./data-table.css": "./src/data-table.css"
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0",
+    "@ui-builder/dashboard": "0.1.0",
+    "@ui-builder/vue-runtime": "0.1.0",
+    "echarts": "6.1.0",
+    "vue": "3.5.47"
+  }
+}

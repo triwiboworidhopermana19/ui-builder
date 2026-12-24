@@ -1,0 +1,297 @@
+[data-record-cards] {
+  --record-edge: var(--color-edge, var(--edge));
+  --record-muted: var(--color-muted, var(--muted));
+  --record-surface: var(--dashboard-surface, var(--surface, #fff));
+  --record-accent: var(--color-accent, var(--accent));
+  container: data-table / inline-size;
+}
+
+[data-record-cards] [data-column-label] {
+  display: none;
+}
+
+.record-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-block-end: 0.625rem;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  background: color-mix(in srgb, var(--record-muted) 9%, var(--record-surface));
+}
+
+.record-status-filters button {
+  flex: 1 1 auto;
+  max-inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.4375rem;
+  background: transparent;
+  color: var(--record-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.record-status-filters button[aria-pressed='true'] {
+  border-color: var(--record-edge);
+  background: var(--record-surface);
+  color: var(--record-accent);
+}
+
+.record-sort,
+.record-column-name {
+  display: none;
+}
+
+.data-table-empty {
+  margin: 0;
+  padding: 1.4rem 1rem;
+  border: 1px dashed var(--color-edge, var(--edge));
+  border-radius: 0.7rem;
+  color: var(--color-muted, var(--muted));
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.record-filter-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.record-filter-empty p {
+  margin: 0;
+}
+
+.record-filter-empty button {
+  min-block-size: 2.75rem;
+  padding-inline: 0.875rem;
+  border: 1px solid var(--record-accent);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--record-accent) 10%, var(--record-surface));
+  color: var(--record-accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+[data-status-tone] {
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: var(--status-surface, #edf1f5);
+  color: var(--status-text, #394655);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+[data-status-tone='amber'] {
+  --status-surface: #fff1cf;
+  --status-text: #704100;
+}
+
+[data-status-tone='blue'] {
+  --status-surface: #e3eeff;
+  --status-text: #194d97;
+}
+
+[data-status-tone='green'] {
+  --status-surface: #daf5e5;
+  --status-text: #15573b;
+}
+
+[data-status-tone='red'] {
+  --status-surface: #fce8e7;
+  --status-text: #892d29;
+}
+
+@container data-table (width < 30rem) {
+  [data-record-cards] .record-status-filters {
+    inline-size: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: 0.25rem;
+    scrollbar-width: thin;
+  }
+
+  [data-record-cards] .record-status-filters button {
+    flex-shrink: 0;
+    max-inline-size: none;
+    white-space: nowrap;
+  }
+
+  [data-record-cards] :is(.data-table-grid, .table-scroll) {
+    max-block-size: none;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  [data-record-cards] table {
+    display: block;
+  }
+
+  [data-record-cards] .record-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-block-end: 0.625rem;
+    color: var(--record-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  [data-record-cards] .record-sort select {
+    inline-size: min(72%, 15rem);
+    min-inline-size: 0;
+    min-block-size: 2.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--record-edge);
+    border-radius: 0.5rem;
+    background: var(--record-surface);
+    color: inherit;
+    font: inherit;
+  }
+
+  [data-record-cards] thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-record-cards] .record-column-name {
+    display: inline;
+  }
+
+  [data-record-cards] thead button {
+    display: none;
+  }
+
+  [data-record-cards] :is(th, td):first-child {
+    position: static;
+    max-inline-size: none;
+  }
+
+  [data-record-cards] :is(th, td):first-child::after {
+    content: none;
+  }
+
+  [data-record-cards] tbody {
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  [data-record-cards] tbody tr:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 0.875rem;
+    padding: 0.75rem;
+    border: 1px solid var(--record-edge);
+    border-radius: 0.625rem;
+    background: var(--record-surface);
+  }
+
+  [data-record-cards] :is(.data-table-grid, .table-scroll) tbody tr td {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  [data-record-cards] :is(.data-table-grid, .table-scroll) tbody td:first-child {
+    grid-column: 1 / -1;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid var(--record-edge);
+    font-weight: 700;
+  }
+
+  [data-record-cards] :is(.data-table-grid, .table-scroll) tbody td:only-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  [data-record-cards]
+    :is(.data-table-grid, .table-scroll)
+    tbody
+    tr:has(> td[data-record-status]:not(:first-child))
+    td:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+  }
+
+  [data-record-cards]
+    :is(.data-table-grid, .table-scroll)
+    tbody
+    td[data-record-status]:not(:first-child) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    text-align: end;
+  }
+
+  [data-record-cards] td[data-record-status]:not(:first-child) [data-column-label] {
+    display: none;
+  }
+
+  /* The first detail field has room for a name before the two-column metadata. */
+  [data-record-cards]
+    :is(.data-table-grid, .table-scroll)
+    tbody
+    tr:has(> td[data-record-status]:not(:first-child))
+    > td:nth-child(2 of :not([data-record-status])) {
+    grid-column: 1 / -1;
+  }
+
+  [data-record-cards] [data-column-label] {
+    display: block;
+    margin-block-end: 0.125rem;
+    color: var(--record-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  [data-record-cards] [data-column-label]::before {
+    content: attr(data-column-label);
+  }
+
+  [data-record-cards] td:first-child [data-column-label] {
+    display: inline;
+    margin-block-end: 0;
+    margin-inline-end: 0.375rem;
+  }
+}
+
+@media (width < 36rem) {
+  .builder-container-panel:has([data-record-cards]) .dashboard-table-search input,
+  [data-table-panel]:has([data-record-cards]) input[data-search='table'] {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    font-size: 1rem;
+  }
+}

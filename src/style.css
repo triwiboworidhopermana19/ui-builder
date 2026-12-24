@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@ui-builder/export-web-shared/assets/storefront-listing.css';
+@import '@ui-builder/export-web-shared/assets/styles/ranked-report.css';
+@import '@ui-builder/export-web-shared/assets/styles/dashboard-actions.css';
+@import '@ui-builder/export-web-shared/assets/styles/contact-form.css';
+@import '@ui-builder/dashboard-ui/dashboard-shell.css';
+@import '@ui-builder/dashboard-ui/dashboard-report-view.css';
+@import '@ui-builder/dashboard-ui/dashboard.css';
+@import './styles/page-layout.css';
+@import '@ui-builder/vue-runtime/theme.css';
+@import './styles/canvas-appearance.css';
+@import '@ui-builder/export-web-shared/skeleton-loading.css';
+@import '@ui-builder/dashboard-ui/data-table.css';
+@import '@ui-builder/export-web-shared/assets/styles/record-cards.css';
+@import '@ui-builder/export-web-shared/assets/styles/record-details.css';
+@import './styles/carousel.css';
+@import './styles/container-layouts.css';
+@import '@ui-builder/commerce-ui/storefront.css';
+@source '.';
+@source '../packages/commerce-ui/src';
+@source '../packages/vue-runtime/src';
+
+@source '../packages/dashboard-ui/src';

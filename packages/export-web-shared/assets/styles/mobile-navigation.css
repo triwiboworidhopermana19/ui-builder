@@ -1,0 +1,111 @@
+[data-mobile-navigation-links] {
+  display: contents;
+}
+
+.mobile-navigation-toggle {
+  display: none;
+}
+
+.mobile-navigation-toggle,
+.mobile-navigation-close {
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-edge, var(--edge));
+  border-radius: 0.55rem;
+  background: white;
+  color: var(--color-accent, var(--accent));
+  cursor: pointer;
+}
+
+.mobile-navigation-close {
+  display: inline-grid;
+}
+
+:is(.mobile-navigation-toggle, .mobile-navigation-close) svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+:is(.mobile-navigation-toggle, .mobile-navigation-close):focus-visible {
+  outline: 2px solid var(--color-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+[data-mobile-navigation-drawer] {
+  position: fixed;
+  inset: 0 0 0 auto;
+  box-sizing: border-box;
+  width: min(22rem, 88vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: white;
+  color: var(--color-ink, var(--ink));
+}
+
+[data-mobile-navigation-drawer]::backdrop {
+  background: rgb(15 27 50 / 48%);
+}
+
+.mobile-navigation-sheet {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 1rem;
+}
+
+[data-mobile-navigation-drawer] .mobile-navigation-sheet a:any-link {
+  text-decoration: none;
+}
+
+.mobile-navigation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-edge, var(--edge));
+}
+
+.mobile-navigation-heading h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+[data-mobile-navigation-drawer] [data-mobile-navigation-links],
+[data-mobile-navigation-drawer] .builder-inline-layout {
+  display: grid;
+  justify-content: stretch;
+  gap: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  [data-mobile-navigation] > [data-mobile-navigation-links] {
+    display: none;
+  }
+
+  .mobile-navigation-toggle {
+    display: inline-grid;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mobile-navigation-drawer][open] {
+    animation: mobile-navigation-fade-in 160ms ease-out;
+  }
+
+  @keyframes mobile-navigation-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,51 @@
+.ranked-report {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ranked-report > li {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 0.75rem;
+  padding: 0.7rem 0;
+}
+
+.ranked-report > li + li {
+  border-block-start: 1px solid var(--color-edge, var(--edge, var(--dashboard-edge, #d4e0da)));
+}
+
+.ranked-report-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ranked-report-value {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.ranked-report-value small {
+  margin-inline-start: 0.3em;
+  color: var(--color-muted, var(--muted, var(--dashboard-muted, #495f57)));
+  font-weight: 500;
+}
+
+.ranked-report-track {
+  grid-column: 1 / -1;
+  height: 0.25rem;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 999px;
+}
+
+.ranked-report-track > span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent, var(--accent, var(--dashboard-accent, #1c7667)));
+  border-radius: inherit;
+}

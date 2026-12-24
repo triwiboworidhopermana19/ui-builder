@@ -1,0 +1,112 @@
+.bag-dialog {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  border-radius: 0.85rem;
+  padding: 1.25rem;
+}
+.bag-dialog::backdrop {
+  background: #15211d75;
+}
+.bag-dialog > * + * {
+  margin-top: 0.6rem;
+}
+.bag-count {
+  text-align: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.bag-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.15rem;
+  padding-inline: 0.25rem;
+  border-radius: 999px;
+  background: var(--bag-badge, #254739);
+  box-shadow: 0 0 0 2px white;
+  color: white;
+  font-size: 0.75rem;
+  line-height: 1.15rem;
+  transform: translateY(-50%);
+}
+.bag-badge.top-left {
+  right: auto;
+  left: 0;
+}
+.bag-badge.bottom-right,
+.bag-badge.bottom-left {
+  top: auto;
+  bottom: 0;
+  transform: translateY(50%);
+}
+.bag-badge.bottom-left {
+  right: auto;
+  left: 0;
+}
+.unavailable small {
+  display: block;
+  color: var(--muted);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-cart-lines],
+[data-cart-summary-lines] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+[data-cart-lines]:not([hidden]) {
+  display: grid;
+  gap: 0.75rem;
+}
+[data-cart-lines] .cart-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.75rem;
+  border: 1px solid var(--edge);
+  border-radius: 0.65rem;
+  background: var(--panel);
+}
+[data-cart-lines] .cart-row > div {
+  min-width: 0;
+  flex: 1;
+}
+.cart-line-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.6rem;
+  margin-bottom: 0.4rem;
+}
+[data-cart-lines] .cart-controls {
+  align-items: center;
+}
+[data-cart-lines] .cart-controls button {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  background: var(--surface, #fff);
+}
+[data-cart-total] dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 0.7rem;
+  margin: 0;
+}
+[data-cart-total] dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+[data-cart-total] dl > :nth-last-child(-n + 2) {
+  border-top: 1px solid var(--edge);
+  padding-top: 0.45rem;
+  font-weight: 700;
+}

@@ -1,0 +1,188 @@
+.dashboard-data-dialog {
+  width: min(46rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.9rem;
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: 0 16px 48px #17243540;
+}
+
+.dashboard-data-dialog::backdrop {
+  background: #17243559;
+}
+
+.dashboard-data-form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+
+.dashboard-data-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.dashboard-data-footer {
+  justify-content: flex-end;
+}
+
+.workspace-button.dashboard-data-save {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.workspace-button.dashboard-data-save:hover {
+  background: color-mix(in srgb, var(--color-accent) 88%, #000);
+  color: #fff;
+}
+
+.dashboard-data-scroll {
+  max-height: min(58dvh, 30rem);
+  overflow: auto;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.55rem;
+}
+
+.dashboard-data-table {
+  width: 100%;
+  min-width: 32rem;
+  border-spacing: 0;
+  text-align: start;
+  font-size: 0.8125rem;
+}
+
+.dashboard-data-table th,
+.dashboard-data-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--color-edge);
+}
+
+.dashboard-data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-control);
+  text-align: start;
+}
+
+.dashboard-data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.dashboard-data-table input,
+.editable-data-table textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.45rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+.dashboard-data-table input[type='date'] {
+  min-width: 7.25rem;
+}
+
+.dashboard-data-table input[type='number'] {
+  min-width: 4.5rem;
+}
+
+.dashboard-data-remove {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.dashboard-data-remove:hover {
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+}
+
+.table-data-dialog {
+  width: min(58rem, calc(100% - 2rem));
+}
+
+.editable-data-table {
+  min-width: 100%;
+}
+
+.editable-data-table .editable-data-row-number {
+  width: 2.25rem;
+  min-width: 2.25rem;
+  color: var(--color-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.editable-data-table tbody th {
+  position: static;
+  font-weight: 500;
+}
+
+.editable-data-table input,
+.editable-data-table textarea {
+  min-width: 6.5rem;
+}
+
+.editable-data-table textarea {
+  display: block;
+  min-height: 2rem;
+  resize: vertical;
+  color: inherit;
+  font: inherit;
+  line-height: 1.3;
+}
+
+.workbook-import {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.workbook-import-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.65rem;
+  padding: 0.65rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.55rem;
+  background: var(--color-control);
+}
+
+.workbook-import-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.workbook-import-field select,
+.workbook-import-field input {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+}
+
+.workbook-import-field input {
+  width: 5rem;
+}

@@ -1,0 +1,41 @@
+{
+  "name": "@ui-builder/landing-pages",
+  "version": "0.1.0",
+  "description": "Marketing page blocks and testimonials for UI Builder.",
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json"
+  ],
+  "type": "module",
+  "exports": {
+    "./testimonials": {
+      "types": {
+        "ui-builder-source": "./src/library/testimonials.ts",
+        "default": "./dist/library/testimonials.d.ts"
+      },
+      "import": "./dist/library/testimonials.js"
+    },
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/library/landing-templates.ts",
+        "default": "./dist/library/landing-templates.d.ts"
+      },
+      "import": "./dist/library/landing-templates.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

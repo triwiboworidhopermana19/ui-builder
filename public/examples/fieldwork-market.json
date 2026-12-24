@@ -1,0 +1,2691 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "fieldwork-promotion-strip",
+      "name": "Shipping announcement",
+      "type": "container",
+      "props": {
+        "text": "",
+        "sectionAnchor": "top",
+        "gap": 0,
+        "padding": 7,
+        "background": "#d7e8ce"
+      },
+      "children": [
+        {
+          "id": "fieldwork-shipping-notice",
+          "name": "Shipping message",
+          "type": "text",
+          "props": {
+            "text": "Free delivery on orders $100 and up",
+            "size": "small",
+            "align": "center"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-header",
+      "name": "Storefront search and bag",
+      "type": "container",
+      "props": {
+        "text": "",
+        "layout": "storeHeader",
+        "landmark": "header",
+        "gap": 12,
+        "padding": 12,
+        "background": "#f9faf6"
+      },
+      "children": [
+        {
+          "id": "fieldwork-header-layer-1",
+          "name": "Brand",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "inline",
+            "gap": 8,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-header-layer-2",
+              "name": "Store icon",
+              "type": "storeIcon",
+              "props": {
+                "text": "storefront"
+              }
+            },
+            {
+              "id": "fieldwork-header-layer-3",
+              "name": "Store name",
+              "type": "heading",
+              "props": {
+                "text": "Fieldwork Market",
+                "headingLevel": "h1",
+                "size": "small"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fieldwork-header-layer-4",
+          "name": "Store search",
+          "type": "storeSearch",
+          "props": {
+            "text": "Search mugs, cushions, and makers"
+          }
+        },
+        {
+          "id": "fieldwork-header-layer-5",
+          "name": "Shopping bag",
+          "type": "button",
+          "props": {
+            "text": "Bag",
+            "action": { "kind": "openBag" },
+            "buttonIcon": "shopping-bag",
+            "buttonStyle": "outline",
+            "size": "small",
+            "bagCounter": "inline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-feature-1",
+      "name": "Marketplace feature row",
+      "type": "container",
+      "props": {
+        "text": "",
+        "layout": "split",
+        "landmark": "section",
+        "gap": 12,
+        "padding": 0
+      },
+      "children": [
+        {
+          "id": "fieldwork-feature-1-1",
+          "name": "Featured collections carousel",
+          "type": "container",
+          "props": {
+            "text": "Featured collections",
+            "layout": "carousel",
+            "gap": 10,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-feature-1-2",
+              "name": "The studio edit campaign slide",
+              "style": {
+                "base": {
+                  "gradient": {
+                    "angle": 126,
+                    "stops": [
+                      {
+                        "color": "#e7f2df",
+                        "position": 0
+                      },
+                      {
+                        "color": "#c9dfbd",
+                        "position": 100
+                      }
+                    ]
+                  }
+                },
+                "wide": {
+                  "height": 324
+                }
+              },
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "stackOnMobile": true,
+                "gap": 10,
+                "padding": 14
+              },
+              "children": [
+                {
+                  "id": "fieldwork-feature-1-3",
+                  "name": "Campaign copy",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "gap": 12,
+                    "padding": 14
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-feature-1-4",
+                      "name": "Campaign label",
+                      "type": "badge",
+                      "props": {
+                        "text": "The studio edit",
+                        "tone": "neutral"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-5",
+                      "name": "Campaign headline",
+                      "type": "heading",
+                      "props": {
+                        "text": "Everyday objects, made with care",
+                        "headingLevel": "h2",
+                        "size": "large",
+                        "mobileHeadingSize": "30px"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-6",
+                      "name": "Campaign description",
+                      "type": "text",
+                      "props": {
+                        "text": "Shop home goods in clay, linen, and wood from independent studios."
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-7",
+                      "name": "Campaign CTA",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Shop the collection"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-feature-1-8",
+                  "name": "Campaign image",
+                  "style": {
+                    "base": {
+                      "width": {
+                        "unit": "px",
+                        "value": 212
+                      },
+                      "alignment": "center"
+                    },
+                    "wide": {
+                      "width": {
+                        "unit": "px",
+                        "value": 286
+                      },
+                      "alignment": "center"
+                    }
+                  },
+                  "type": "image",
+                  "props": {
+                    "text": "A terracotta vase, striped linen, and a blue stoneware bowl",
+                    "imageSource": "/library/marketplace/studio-edit.webp",
+                    "imageRatio": "square",
+                    "imageFit": "contain",
+                    "transparentImage": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-feature-1-9",
+              "name": "Rook Ceramics campaign slide",
+              "style": {
+                "base": {
+                  "gradient": {
+                    "angle": 126,
+                    "stops": [
+                      {
+                        "color": "#f7ece0",
+                        "position": 0
+                      },
+                      {
+                        "color": "#eed6c5",
+                        "position": 100
+                      }
+                    ]
+                  }
+                },
+                "wide": {
+                  "height": 324
+                }
+              },
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "stackOnMobile": true,
+                "gap": 10,
+                "padding": 14
+              },
+              "children": [
+                {
+                  "id": "fieldwork-feature-1-10",
+                  "name": "Campaign copy",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "gap": 12,
+                    "padding": 14
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-feature-1-11",
+                      "name": "Campaign label",
+                      "type": "badge",
+                      "props": {
+                        "text": "Rook Ceramics",
+                        "tone": "neutral"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-12",
+                      "name": "Campaign headline",
+                      "type": "heading",
+                      "props": {
+                        "text": "Made to gather around",
+                        "headingLevel": "h2",
+                        "size": "large",
+                        "mobileHeadingSize": "30px"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-13",
+                      "name": "Campaign description",
+                      "type": "text",
+                      "props": {
+                        "text": "Hand-thrown stoneware for quiet mornings and meals shared with friends."
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-14",
+                      "name": "Campaign CTA",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Shop ceramics",
+                        "targetCategory": "Ceramics"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-feature-1-15",
+                  "name": "Campaign image",
+                  "style": {
+                    "base": {
+                      "width": {
+                        "unit": "px",
+                        "value": 212
+                      },
+                      "alignment": "center"
+                    },
+                    "wide": {
+                      "width": {
+                        "unit": "px",
+                        "value": 286
+                      },
+                      "alignment": "center"
+                    }
+                  },
+                  "type": "image",
+                  "props": {
+                    "text": "A blue and ivory stoneware serving bowl",
+                    "imageSource": "/library/marketplace/cutouts/indigo-bowl.webp",
+                    "imageRatio": "square",
+                    "imageFit": "contain",
+                    "transparentImage": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-feature-1-16",
+              "name": "Still Loom campaign slide",
+              "style": {
+                "base": {
+                  "gradient": {
+                    "angle": 126,
+                    "stops": [
+                      {
+                        "color": "#e8f0f4",
+                        "position": 0
+                      },
+                      {
+                        "color": "#cddfe8",
+                        "position": 100
+                      }
+                    ]
+                  }
+                },
+                "wide": {
+                  "height": 324
+                }
+              },
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "stackOnMobile": true,
+                "gap": 10,
+                "padding": 14
+              },
+              "children": [
+                {
+                  "id": "fieldwork-feature-1-17",
+                  "name": "Campaign copy",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "gap": 12,
+                    "padding": 14
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-feature-1-18",
+                      "name": "Campaign label",
+                      "type": "badge",
+                      "props": {
+                        "text": "Still Loom",
+                        "tone": "neutral"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-19",
+                      "name": "Campaign headline",
+                      "type": "heading",
+                      "props": {
+                        "text": "Soft layers for slower days",
+                        "headingLevel": "h2",
+                        "size": "large",
+                        "mobileHeadingSize": "30px"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-20",
+                      "name": "Campaign description",
+                      "type": "text",
+                      "props": {
+                        "text": "Natural textures and easy colors for the places you settle in."
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-21",
+                      "name": "Campaign CTA",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Shop textiles",
+                        "targetCategory": "Textiles"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-feature-1-22",
+                  "name": "Campaign image",
+                  "style": {
+                    "base": {
+                      "width": {
+                        "unit": "px",
+                        "value": 212
+                      },
+                      "alignment": "center"
+                    },
+                    "wide": {
+                      "width": {
+                        "unit": "px",
+                        "value": 286
+                      },
+                      "alignment": "center"
+                    }
+                  },
+                  "type": "image",
+                  "props": {
+                    "text": "A folded cream and tan linen throw",
+                    "imageSource": "/library/marketplace/cutouts/dune-throw.webp",
+                    "imageRatio": "square",
+                    "imageFit": "contain",
+                    "transparentImage": true
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fieldwork-feature-1-23",
+          "name": "Featured shopping categories",
+          "type": "container",
+          "props": {
+            "text": "",
+            "gap": 12,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-feature-1-24",
+              "name": "Ceramics collection tile",
+              "style": {
+                "wide": {
+                  "height": 156
+                }
+              },
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "gap": 8,
+                "padding": 12,
+                "background": "#f4ded1"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-feature-1-25",
+                  "name": "Ceramics collection copy",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "gap": 5,
+                    "padding": 4
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-feature-1-26",
+                      "name": "Ceramics title",
+                      "type": "heading",
+                      "props": {
+                        "text": "Ceramics",
+                        "headingLevel": "h2",
+                        "size": "small",
+                        "mobileHeadingSize": "20px"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-27",
+                      "name": "Ceramics description",
+                      "type": "text",
+                      "props": {
+                        "text": "Hand-thrown bowls, mugs, and vases.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-28",
+                      "name": "Browse Ceramics",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Shop ceramics",
+                        "targetCategory": "Ceramics",
+                        "buttonStyle": "secondary"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-feature-1-29",
+                  "name": "Ceramics image",
+                  "style": {
+                    "base": {
+                      "width": {
+                        "unit": "px",
+                        "value": 132
+                      },
+                      "alignment": "end"
+                    }
+                  },
+                  "type": "image",
+                  "props": {
+                    "text": "A shallow stoneware bowl with a cobalt and ivory glaze",
+                    "imageSource": "/library/marketplace/indigo-bowl.webp",
+                    "imageRatio": "square"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-feature-1-30",
+              "name": "Textiles collection tile",
+              "style": {
+                "wide": {
+                  "height": 156
+                }
+              },
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "gap": 8,
+                "padding": 12,
+                "background": "#deebf2"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-feature-1-31",
+                  "name": "Textiles collection copy",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "gap": 5,
+                    "padding": 4
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-feature-1-32",
+                      "name": "Textiles title",
+                      "type": "heading",
+                      "props": {
+                        "text": "Textiles",
+                        "headingLevel": "h2",
+                        "size": "small",
+                        "mobileHeadingSize": "20px"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-33",
+                      "name": "Textiles description",
+                      "type": "text",
+                      "props": {
+                        "text": "Soft layers in linen and cotton.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-feature-1-34",
+                      "name": "Browse Textiles",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Shop textiles",
+                        "targetCategory": "Textiles",
+                        "buttonStyle": "secondary"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-feature-1-35",
+                  "name": "Textiles image",
+                  "style": {
+                    "base": {
+                      "width": {
+                        "unit": "px",
+                        "value": 132
+                      },
+                      "alignment": "end"
+                    }
+                  },
+                  "type": "image",
+                  "props": {
+                    "text": "A folded woven throw with cream and sand-colored stripes",
+                    "imageSource": "/library/marketplace/dune-throw.webp",
+                    "imageRatio": "square"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-collection",
+      "name": "Shop the collection",
+      "type": "container",
+      "props": {
+        "text": "",
+        "sectionAnchor": "shop",
+        "landmark": "section",
+        "gap": 12,
+        "padding": 16
+      },
+      "children": [
+        {
+          "id": "fieldwork-catalog",
+          "name": "Marketplace catalog",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "catalog",
+            "catalogDense": true,
+            "catalogEditorial": true,
+            "gap": 32,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-catalog-layer-1",
+              "name": "Catalog search",
+              "type": "storeSearch",
+              "props": {
+                "text": "Name, maker, or material"
+              }
+            },
+            {
+              "id": "fieldwork-catalog-layer-2",
+              "name": "Category filters",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "inline",
+                "inlineOverflow": "mobile",
+                "gap": 8,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-catalog-layer-3",
+                  "name": "All products",
+                  "type": "catalogCategory",
+                  "props": {
+                    "text": "All products"
+                  }
+                },
+                {
+                  "id": "fieldwork-catalog-layer-4",
+                  "name": "Filter · Ceramics",
+                  "type": "catalogCategory",
+                  "props": {
+                    "text": "Ceramics",
+                    "targetCategory": "Ceramics"
+                  }
+                },
+                {
+                  "id": "fieldwork-catalog-layer-5",
+                  "name": "Filter · Lighting",
+                  "type": "catalogCategory",
+                  "props": {
+                    "text": "Lighting",
+                    "targetCategory": "Lighting"
+                  }
+                },
+                {
+                  "id": "fieldwork-catalog-layer-6",
+                  "name": "Filter · Textiles",
+                  "type": "catalogCategory",
+                  "props": {
+                    "text": "Textiles",
+                    "targetCategory": "Textiles"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-catalog-layer-7",
+              "name": "Collection information",
+              "type": "container",
+              "props": {
+                "text": "",
+                "gap": 8,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-catalog-layer-8",
+                  "name": "Collection heading",
+                  "type": "heading",
+                  "props": {
+                    "text": "Shop the collection",
+                    "headingLevel": "h2",
+                    "align": "center"
+                  }
+                },
+                {
+                  "id": "fieldwork-catalog-layer-9",
+                  "name": "Results and view all",
+                  "type": "catalogResults",
+                  "props": {
+                    "text": "View all"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-listing-2",
+              "name": "Moss Glaze Mug",
+              "type": "container",
+              "props": {
+                "text": "",
+                "productPresentation": "gallery",
+                "layout": "product",
+                "gap": 4,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-listing-2-layer-1",
+                  "name": "Product photo",
+                  "type": "image",
+                  "props": {
+                    "text": "A moss-green ceramic mug with a rounded handle",
+                    "imageSource": "/library/marketplace/cutouts/moss-mug.webp",
+                    "imageRatio": "gallery",
+                    "imageFit": "contain",
+                    "opensProductDetails": true
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-2-layer-2",
+                  "name": "Product badge",
+                  "type": "badge",
+                  "props": {
+                    "text": "Bestseller"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-2-layer-3",
+                  "name": "Name and price",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 4,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-2-layer-4",
+                      "name": "Product name",
+                      "type": "heading",
+                      "props": {
+                        "text": "Moss Glaze Mug",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-2-layer-5",
+                      "name": "Product price",
+                      "type": "productPrice",
+                      "props": {
+                        "text": "$32"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-listing-2-layer-6",
+                  "name": "Maker",
+                  "type": "text",
+                  "props": {
+                    "text": "Rook Ceramics",
+                    "size": "small",
+                    "textStyle": "muted",
+                    "productField": "maker"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-2-layer-7",
+                  "name": "Category",
+                  "type": "productCategory",
+                  "props": {
+                    "text": "Ceramics"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-2-layer-8",
+                  "name": "Product details",
+                  "type": "container",
+                  "props": {
+                    "text": "Product details",
+                    "layout": "productDetails",
+                    "gap": 8,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-2-layer-9",
+                      "name": "Product description",
+                      "type": "text",
+                      "props": {
+                        "text": "Hand-glazed stoneware with a generous handle. Holds 330 ml.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-2-layer-10",
+                      "name": "Add to bag",
+                      "type": "productBuy",
+                      "props": {
+                        "text": "Add to bag",
+                        "sku": "moss-mug"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-2-gallery-setting",
+                      "name": "Gallery · Studio photo",
+                      "type": "image",
+                      "props": {
+                        "text": "A moss-green ceramic mug with a rounded handle in a studio setting",
+                        "imageSource": "/library/marketplace/moss-mug.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain",
+                        "productGalleryImage": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-2-review-1",
+                      "name": "Example review · Alex T.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The glaze has more depth in person, with a soft speckle where it catches the light.",
+                        "description": "Alex T.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-01",
+                        "reviewTopic": "Finish",
+                        "exampleReview": true,
+                        "imageSource": "/library/marketplace/moss-mug.webp"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-2-review-2",
+                      "name": "Example review · Jules R.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "A generous handle and a comfortable weight. It has become my morning coffee mug.",
+                        "description": "Jules R.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-05",
+                        "reviewTopic": "Everyday use",
+                        "exampleReview": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-2-review-3",
+                      "name": "Example review · Sam K.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "Nicely made. It feels a little smaller than my old mug, which suits a shorter coffee.",
+                        "description": "Sam K.",
+                        "reviewRating": "4",
+                        "reviewDate": "2026-12-10",
+                        "reviewTopic": "Size",
+                        "exampleReview": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-2-review-4",
+                      "name": "Example review · Leah M.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "It arrived snugly wrapped and made an easy gift. The green looks lovely on the shelf.",
+                        "description": "Leah M.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-13",
+                        "reviewTopic": "Packaging",
+                        "exampleReview": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-listing-3",
+              "name": "Dune Woven Throw",
+              "type": "container",
+              "props": {
+                "text": "",
+                "productPresentation": "gallery",
+                "layout": "product",
+                "gap": 4,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-listing-3-layer-1",
+                  "name": "Product photo",
+                  "type": "image",
+                  "props": {
+                    "text": "A folded linen throw with sand-colored stripes and fringe",
+                    "imageSource": "/library/marketplace/cutouts/dune-throw.webp",
+                    "imageRatio": "gallery",
+                    "imageFit": "contain",
+                    "opensProductDetails": true
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-3-layer-2",
+                  "name": "Name and price",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 4,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-3-layer-3",
+                      "name": "Product name",
+                      "type": "heading",
+                      "props": {
+                        "text": "Dune Woven Throw",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-3-layer-4",
+                      "name": "Product price",
+                      "type": "productPrice",
+                      "props": {
+                        "text": "$86"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-listing-3-layer-5",
+                  "name": "Maker",
+                  "type": "text",
+                  "props": {
+                    "text": "Still Loom",
+                    "size": "small",
+                    "textStyle": "muted",
+                    "productField": "maker"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-3-layer-6",
+                  "name": "Category",
+                  "type": "productCategory",
+                  "props": {
+                    "text": "Textiles"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-3-layer-7",
+                  "name": "Product details",
+                  "type": "container",
+                  "props": {
+                    "text": "Product details",
+                    "layout": "productDetails",
+                    "gap": 8,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-3-layer-8",
+                      "name": "Product description",
+                      "type": "text",
+                      "props": {
+                        "text": "A soft linen-cotton throw with woven stripes and knotted fringe. 130 × 170 cm.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-3-layer-9",
+                      "name": "Add to bag",
+                      "type": "productBuy",
+                      "props": {
+                        "text": "Add to bag",
+                        "sku": "dune-throw"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-3-gallery-setting",
+                      "name": "Gallery · Studio photo",
+                      "type": "image",
+                      "props": {
+                        "text": "A folded linen throw with sand-colored stripes and fringe in a studio setting",
+                        "imageSource": "/library/marketplace/dune-throw.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain",
+                        "productGalleryImage": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-3-review-1",
+                      "name": "Example review · Jamie R.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The linen blend feels airy. It works across the sofa without making it look crowded.",
+                        "description": "Jamie R.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-03",
+                        "reviewTopic": "Texture",
+                        "exampleReview": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-3-review-2",
+                      "name": "Example review · Avery P.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The muted stripe is just right. A few loose threads in the fringe were easy to trim.",
+                        "description": "Avery P.",
+                        "reviewRating": "4",
+                        "reviewDate": "2026-12-11",
+                        "reviewTopic": "Finish",
+                        "exampleReview": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-listing-4",
+              "name": "Ember Table Lamp",
+              "type": "container",
+              "props": {
+                "text": "",
+                "productPresentation": "gallery",
+                "layout": "product",
+                "gap": 4,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-listing-4-layer-1",
+                  "name": "Product photo",
+                  "type": "image",
+                  "props": {
+                    "text": "A lamp with a rounded wooden base and a cream fabric shade",
+                    "imageSource": "/library/marketplace/cutouts/ember-lamp.webp",
+                    "imageRatio": "gallery",
+                    "imageFit": "contain",
+                    "opensProductDetails": true
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-4-layer-2",
+                  "name": "Product badge",
+                  "type": "badge",
+                  "props": {
+                    "text": "Small batch"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-4-layer-3",
+                  "name": "Name and price",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 4,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-4-layer-4",
+                      "name": "Product name",
+                      "type": "heading",
+                      "props": {
+                        "text": "Ember Table Lamp",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-4-layer-5",
+                      "name": "Product price",
+                      "type": "productPrice",
+                      "props": {
+                        "text": "$148"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-listing-4-layer-6",
+                  "name": "Maker",
+                  "type": "text",
+                  "props": {
+                    "text": "Common Grain",
+                    "size": "small",
+                    "textStyle": "muted",
+                    "productField": "maker"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-4-layer-7",
+                  "name": "Category",
+                  "type": "productCategory",
+                  "props": {
+                    "text": "Lighting"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-4-layer-8",
+                  "name": "Product details",
+                  "type": "container",
+                  "props": {
+                    "text": "Product details",
+                    "layout": "productDetails",
+                    "gap": 8,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-4-layer-9",
+                      "name": "Product description",
+                      "type": "text",
+                      "props": {
+                        "text": "A turned wood base and an unbleached fabric shade. 42 cm tall.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-4-layer-10",
+                      "name": "Add to bag",
+                      "type": "productBuy",
+                      "props": {
+                        "text": "Add to bag",
+                        "sku": "ember-lamp"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-4-gallery-setting",
+                      "name": "Gallery · Studio photo",
+                      "type": "image",
+                      "props": {
+                        "text": "A lamp with a rounded wooden base and a cream fabric shade in a studio setting",
+                        "imageSource": "/library/marketplace/ember-lamp.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain",
+                        "productGalleryImage": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-4-review-1",
+                      "name": "Example review · Morgan L.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "It gives our reading corner a warm pool of light. The turned base feels solid.",
+                        "description": "Morgan L.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-04",
+                        "reviewTopic": "Lighting",
+                        "exampleReview": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-4-review-2",
+                      "name": "Example review · Noah D.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "A good fit for a small side table. I checked the height against our shelf before ordering.",
+                        "description": "Noah D.",
+                        "reviewRating": "4",
+                        "reviewDate": "2026-12-12",
+                        "reviewTopic": "Size",
+                        "exampleReview": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-listing-5",
+              "name": "Indigo Serving Bowl",
+              "type": "container",
+              "props": {
+                "text": "",
+                "productPresentation": "gallery",
+                "layout": "product",
+                "gap": 4,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-listing-5-layer-1",
+                  "name": "Product photo",
+                  "type": "image",
+                  "props": {
+                    "text": "A shallow stoneware bowl with a mottled blue and white glaze",
+                    "imageSource": "/library/marketplace/cutouts/indigo-bowl.webp",
+                    "imageRatio": "gallery",
+                    "imageFit": "contain",
+                    "opensProductDetails": true
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-5-layer-2",
+                  "name": "Name and price",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 4,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-5-layer-3",
+                      "name": "Product name",
+                      "type": "heading",
+                      "props": {
+                        "text": "Indigo Serving Bowl",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-5-layer-4",
+                      "name": "Product price",
+                      "type": "productPrice",
+                      "props": {
+                        "text": "$52"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-listing-5-layer-5",
+                  "name": "Maker",
+                  "type": "text",
+                  "props": {
+                    "text": "Rook Ceramics",
+                    "size": "small",
+                    "textStyle": "muted",
+                    "productField": "maker"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-5-layer-6",
+                  "name": "Category",
+                  "type": "productCategory",
+                  "props": {
+                    "text": "Ceramics"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-5-layer-7",
+                  "name": "Product details",
+                  "type": "container",
+                  "props": {
+                    "text": "Product details",
+                    "layout": "productDetails",
+                    "gap": 8,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-5-layer-8",
+                      "name": "Product description",
+                      "type": "text",
+                      "props": {
+                        "text": "A wide stoneware bowl for sharing dishes. Each cobalt glaze comes out a little differently.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-5-layer-9",
+                      "name": "Add to bag",
+                      "type": "productBuy",
+                      "props": {
+                        "text": "Add to bag",
+                        "sku": "indigo-bowl"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-5-gallery-setting",
+                      "name": "Gallery · Studio photo",
+                      "type": "image",
+                      "props": {
+                        "text": "A shallow stoneware bowl with a mottled blue and white glaze in a studio setting",
+                        "imageSource": "/library/marketplace/indigo-bowl.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain",
+                        "productGalleryImage": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-5-review-1",
+                      "name": "Example review · Riley P.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The cobalt pools around the rim in a way that makes the bowl feel handmade.",
+                        "description": "Riley P.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-07",
+                        "reviewTopic": "Finish",
+                        "exampleReview": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-5-review-2",
+                      "name": "Example review · Mel C.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "Useful for salads and shared sides. The shallow shape takes more room in my cupboard.",
+                        "description": "Mel C.",
+                        "reviewRating": "4",
+                        "reviewDate": "2026-12-14",
+                        "reviewTopic": "Size",
+                        "exampleReview": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-listing-6",
+              "name": "Tide Linen Cushion",
+              "type": "container",
+              "props": {
+                "text": "",
+                "productPresentation": "gallery",
+                "layout": "product",
+                "gap": 4,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-listing-6-layer-1",
+                  "name": "Product photo",
+                  "type": "image",
+                  "props": {
+                    "text": "A square, blue-gray linen cushion",
+                    "imageSource": "/library/marketplace/cutouts/tide-cushion.webp",
+                    "imageRatio": "gallery",
+                    "imageFit": "contain",
+                    "opensProductDetails": true
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-6-layer-2",
+                  "name": "Product badge",
+                  "type": "badge",
+                  "props": {
+                    "text": "New"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-6-layer-3",
+                  "name": "Name and price",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 4,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-6-layer-4",
+                      "name": "Product name",
+                      "type": "heading",
+                      "props": {
+                        "text": "Tide Linen Cushion",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-6-layer-5",
+                      "name": "Product price",
+                      "type": "productPrice",
+                      "props": {
+                        "text": "$46"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-listing-6-layer-6",
+                  "name": "Maker",
+                  "type": "text",
+                  "props": {
+                    "text": "Still Loom",
+                    "size": "small",
+                    "textStyle": "muted",
+                    "productField": "maker"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-6-layer-7",
+                  "name": "Category",
+                  "type": "productCategory",
+                  "props": {
+                    "text": "Textiles"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-6-layer-8",
+                  "name": "Product details",
+                  "type": "container",
+                  "props": {
+                    "text": "Product details",
+                    "layout": "productDetails",
+                    "gap": 8,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-6-layer-9",
+                      "name": "Product description",
+                      "type": "text",
+                      "props": {
+                        "text": "A 45 cm washed-linen cushion with a concealed zip. Insert included.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-6-layer-10",
+                      "name": "Add to bag",
+                      "type": "productBuy",
+                      "props": {
+                        "text": "Add to bag",
+                        "sku": "tide-cushion"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-6-gallery-setting",
+                      "name": "Gallery · Studio photo",
+                      "type": "image",
+                      "props": {
+                        "text": "A square, blue-gray linen cushion in a studio setting",
+                        "imageSource": "/library/marketplace/tide-cushion.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain",
+                        "productGalleryImage": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-6-review-1",
+                      "name": "Example review · Robin N.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The washed linen has a relaxed texture, and the insert keeps its shape on the sofa.",
+                        "description": "Robin N.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-02",
+                        "reviewTopic": "Texture",
+                        "exampleReview": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-6-review-2",
+                      "name": "Example review · Ellis G.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The blue-gray is quiet and works with our warm wood furniture.",
+                        "description": "Ellis G.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-11",
+                        "reviewTopic": "Finish",
+                        "exampleReview": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-listing-7",
+              "name": "Terra Stem Vase",
+              "type": "container",
+              "props": {
+                "text": "",
+                "productPresentation": "gallery",
+                "layout": "product",
+                "gap": 4,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-listing-7-layer-1",
+                  "name": "Product photo",
+                  "type": "image",
+                  "props": {
+                    "text": "A round terracotta vase holding dried stems",
+                    "imageSource": "/library/marketplace/cutouts/terra-vase.webp",
+                    "imageRatio": "gallery",
+                    "imageFit": "contain",
+                    "opensProductDetails": true
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-7-layer-2",
+                  "name": "Name and price",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 4,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-7-layer-3",
+                      "name": "Product name",
+                      "type": "heading",
+                      "props": {
+                        "text": "Terra Stem Vase",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-7-layer-4",
+                      "name": "Product price",
+                      "type": "productPrice",
+                      "props": {
+                        "text": "$58"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-listing-7-layer-5",
+                  "name": "Maker",
+                  "type": "text",
+                  "props": {
+                    "text": "Rook Ceramics",
+                    "size": "small",
+                    "textStyle": "muted",
+                    "productField": "maker"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-7-layer-6",
+                  "name": "Category",
+                  "type": "productCategory",
+                  "props": {
+                    "text": "Ceramics"
+                  }
+                },
+                {
+                  "id": "fieldwork-listing-7-layer-7",
+                  "name": "Product details",
+                  "type": "container",
+                  "props": {
+                    "text": "Product details",
+                    "layout": "productDetails",
+                    "gap": 8,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-listing-7-layer-8",
+                      "name": "Product description",
+                      "type": "text",
+                      "props": {
+                        "text": "A hand-thrown terracotta vase for dried stems, with a matte exterior and a narrow neck.",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-7-layer-9",
+                      "name": "Add to bag",
+                      "type": "productBuy",
+                      "props": {
+                        "text": "Add to bag",
+                        "sku": "terra-vase"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-7-gallery-setting",
+                      "name": "Gallery · Studio photo",
+                      "type": "image",
+                      "props": {
+                        "text": "A round terracotta vase holding dried stems in a studio setting",
+                        "imageSource": "/library/marketplace/terra-vase.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain",
+                        "productGalleryImage": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-7-review-1",
+                      "name": "Example review · Chris V.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The matte terracotta looks good even between bunches of dried stems.",
+                        "description": "Chris V.",
+                        "reviewRating": "5",
+                        "reviewDate": "2026-12-06",
+                        "reviewTopic": "Finish",
+                        "exampleReview": true
+                      }
+                    },
+                    {
+                      "id": "fieldwork-listing-7-review-2",
+                      "name": "Example review · Taylor B.",
+                      "type": "productReview",
+                      "props": {
+                        "text": "The narrow opening holds a few stems well. I keep it on a low shelf.",
+                        "description": "Taylor B.",
+                        "reviewRating": "4",
+                        "reviewDate": "2026-12-09",
+                        "reviewTopic": "Size",
+                        "exampleReview": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-services",
+      "name": "Shopping benefits",
+      "type": "container",
+      "props": {
+        "text": "",
+        "landmark": "section",
+        "gap": 14,
+        "padding": 18,
+        "background": "#f2f6ee"
+      },
+      "children": [
+        {
+          "id": "fieldwork-services-title",
+          "name": "Shopping benefits heading",
+          "type": "heading",
+          "props": {
+            "text": "Shopping with Fieldwork",
+            "headingLevel": "h2"
+          }
+        },
+        {
+          "id": "fieldwork-service-cards",
+          "name": "Service cards",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "row",
+            "stackOnMobile": true,
+            "matchRowHeights": true,
+            "gap": 12,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-delivery-card",
+              "name": "Delivery card",
+              "type": "container",
+              "props": {
+                "text": "",
+                "containerSurface": "panel",
+                "gap": 8,
+                "padding": 20,
+                "background": "#ffffff"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-delivery-card-layer-1",
+                  "name": "Card title",
+                  "type": "heading",
+                  "props": {
+                    "text": "Delivery",
+                    "size": "small"
+                  }
+                },
+                {
+                  "id": "fieldwork-delivery-card-layer-2",
+                  "name": "Card description",
+                  "type": "text",
+                  "props": {
+                    "text": "Standard delivery is $6 and free on orders of $100 or more.",
+                    "textStyle": "muted"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-payment-card",
+              "name": "Payment card",
+              "type": "container",
+              "props": {
+                "text": "",
+                "containerSurface": "panel",
+                "gap": 8,
+                "padding": 20,
+                "background": "#ffffff"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-payment-card-layer-1",
+                  "name": "Card title",
+                  "type": "heading",
+                  "props": {
+                    "text": "Pay on delivery",
+                    "size": "small"
+                  }
+                },
+                {
+                  "id": "fieldwork-payment-card-layer-2",
+                  "name": "Card description",
+                  "type": "text",
+                  "props": {
+                    "text": "Review the total at checkout and pay when the order arrives.",
+                    "textStyle": "muted"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-inventory-card",
+              "name": "Availability card",
+              "type": "container",
+              "props": {
+                "text": "",
+                "containerSurface": "panel",
+                "gap": 8,
+                "padding": 20,
+                "background": "#ffffff"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-inventory-card-layer-1",
+                  "name": "Card title",
+                  "type": "heading",
+                  "props": {
+                    "text": "Stock checked at checkout",
+                    "size": "small"
+                  }
+                },
+                {
+                  "id": "fieldwork-inventory-card-layer-2",
+                  "name": "Card description",
+                  "type": "text",
+                  "props": {
+                    "text": "Items are reserved when you place your order.",
+                    "textStyle": "muted"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-about",
+      "name": "Meet the makers",
+      "type": "container",
+      "props": {
+        "text": "",
+        "sectionAnchor": "makers",
+        "landmark": "section",
+        "gap": 12,
+        "padding": 20
+      },
+      "children": [
+        {
+          "id": "fieldwork-about-1",
+          "name": "Maker spotlight heading",
+          "type": "heading",
+          "props": {
+            "text": "Meet the makers",
+            "headingLevel": "h2",
+            "size": "large",
+            "mobileHeadingSize": "24px",
+            "align": "center"
+          }
+        },
+        {
+          "id": "fieldwork-about-2",
+          "name": "Maker spotlight introduction",
+          "type": "text",
+          "props": {
+            "text": "Three studios behind the objects in our collection.",
+            "align": "center",
+            "textStyle": "muted"
+          }
+        },
+        {
+          "id": "fieldwork-about-3",
+          "name": "Maker stories slider",
+          "type": "container",
+          "props": {
+            "text": "Maker stories",
+            "layout": "carousel",
+            "carouselColumns": 2,
+            "gap": 14,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-about-4",
+              "name": "Rook Ceramics slide",
+              "type": "container",
+              "props": {
+                "text": "",
+                "gap": 12,
+                "padding": 14,
+                "background": "#f1f5ef"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-about-5",
+                  "name": "Maker story and photo",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "row",
+                    "gap": 12,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-about-6",
+                      "name": "Maker story",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "gap": 6,
+                        "padding": 2
+                      },
+                      "children": [
+                        {
+                          "id": "fieldwork-about-7",
+                          "name": "Maker name",
+                          "type": "heading",
+                          "props": {
+                            "text": "Rook Ceramics",
+                            "size": "small"
+                          }
+                        },
+                        {
+                          "id": "fieldwork-about-8",
+                          "name": "Maker story text",
+                          "type": "text",
+                          "props": {
+                            "text": "Hand-thrown stoneware with glazes inspired by moss, tide pools, and iron-rich clay.",
+                            "size": "small"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "fieldwork-about-9",
+                      "name": "Maker product photo",
+                      "style": {
+                        "base": {
+                          "width": {
+                            "unit": "px",
+                            "value": 160
+                          },
+                          "alignment": "end"
+                        }
+                      },
+                      "type": "image",
+                      "props": {
+                        "text": "Moss-green ceramic mug made by Rook Ceramics",
+                        "imageSource": "/library/marketplace/cutouts/moss-mug.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-about-10",
+                  "name": "Shop maker collection",
+                  "type": "sectionLink",
+                  "props": {
+                    "text": "Shop ceramics",
+                    "targetCategory": "Ceramics",
+                    "buttonStyle": "secondary"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-about-11",
+              "name": "Still Loom slide",
+              "type": "container",
+              "props": {
+                "text": "",
+                "gap": 12,
+                "padding": 14,
+                "background": "#f1f5ef"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-about-12",
+                  "name": "Maker story and photo",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "row",
+                    "gap": 12,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-about-13",
+                      "name": "Maker story",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "gap": 6,
+                        "padding": 2
+                      },
+                      "children": [
+                        {
+                          "id": "fieldwork-about-14",
+                          "name": "Maker name",
+                          "type": "heading",
+                          "props": {
+                            "text": "Still Loom",
+                            "size": "small"
+                          }
+                        },
+                        {
+                          "id": "fieldwork-about-15",
+                          "name": "Maker story text",
+                          "type": "text",
+                          "props": {
+                            "text": "Woven linens with quiet colors, generous seams, and textures made for daily use.",
+                            "size": "small"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "fieldwork-about-16",
+                      "name": "Maker product photo",
+                      "style": {
+                        "base": {
+                          "width": {
+                            "unit": "px",
+                            "value": 160
+                          },
+                          "alignment": "end"
+                        }
+                      },
+                      "type": "image",
+                      "props": {
+                        "text": "Blue-gray linen cushion made by Still Loom",
+                        "imageSource": "/library/marketplace/cutouts/tide-cushion.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-about-17",
+                  "name": "Shop maker collection",
+                  "type": "sectionLink",
+                  "props": {
+                    "text": "Shop textiles",
+                    "targetCategory": "Textiles",
+                    "buttonStyle": "secondary"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-about-18",
+              "name": "Common Grain slide",
+              "type": "container",
+              "props": {
+                "text": "",
+                "gap": 12,
+                "padding": 14,
+                "background": "#f1f5ef"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-about-19",
+                  "name": "Maker story and photo",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "row",
+                    "gap": 12,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-about-20",
+                      "name": "Maker story",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "gap": 6,
+                        "padding": 2
+                      },
+                      "children": [
+                        {
+                          "id": "fieldwork-about-21",
+                          "name": "Maker name",
+                          "type": "heading",
+                          "props": {
+                            "text": "Common Grain",
+                            "size": "small"
+                          }
+                        },
+                        {
+                          "id": "fieldwork-about-22",
+                          "name": "Maker story text",
+                          "type": "text",
+                          "props": {
+                            "text": "Small-batch lighting in turned wood and undyed fabrics.",
+                            "size": "small"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "fieldwork-about-23",
+                      "name": "Maker product photo",
+                      "style": {
+                        "base": {
+                          "width": {
+                            "unit": "px",
+                            "value": 160
+                          },
+                          "alignment": "end"
+                        }
+                      },
+                      "type": "image",
+                      "props": {
+                        "text": "Wooden lamp with a linen shade made by Common Grain",
+                        "imageSource": "/library/marketplace/cutouts/ember-lamp.webp",
+                        "imageRatio": "square",
+                        "imageFit": "contain"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-about-24",
+                  "name": "Shop maker collection",
+                  "type": "sectionLink",
+                  "props": {
+                    "text": "Shop lighting",
+                    "targetCategory": "Lighting",
+                    "buttonStyle": "secondary"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-testimonial-1",
+      "name": "Testimonial grid",
+      "type": "container",
+      "props": {
+        "text": "",
+        "landmark": "section",
+        "gap": 18,
+        "padding": 24,
+        "background": "#f5f7f2"
+      },
+      "children": [
+        {
+          "id": "fieldwork-testimonial-2",
+          "name": "Testimonials heading",
+          "type": "heading",
+          "props": {
+            "text": "What shoppers are saying",
+            "headingLevel": "h2",
+            "align": "center"
+          }
+        },
+        {
+          "id": "fieldwork-testimonial-3",
+          "name": "Sample testimonial notice",
+          "type": "text",
+          "props": {
+            "text": "Example testimonials for this demo.",
+            "size": "small",
+            "align": "center",
+            "textStyle": "muted"
+          }
+        },
+        {
+          "id": "fieldwork-testimonial-4",
+          "name": "Customer quotes",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "row",
+            "stackOnMobile": true,
+            "matchRowHeights": true,
+            "gap": 12,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-testimonial-5",
+              "name": "Sample testimonial from Alex T.",
+              "type": "container",
+              "props": {
+                "text": "",
+                "containerSurface": "panel",
+                "gap": 14,
+                "padding": 20,
+                "background": "#ffffff"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-testimonial-5-layer-1",
+                  "name": "Quote",
+                  "type": "quote",
+                  "props": {
+                    "text": "The moss glaze has so much depth. This is the mug I reach for every morning.",
+                    "description": "",
+                    "quoteStyle": "bare"
+                  }
+                },
+                {
+                  "id": "fieldwork-testimonial-5-layer-2",
+                  "name": "Attribution divider",
+                  "type": "divider",
+                  "props": {
+                    "text": ""
+                  }
+                },
+                {
+                  "id": "fieldwork-testimonial-5-layer-3",
+                  "name": "Customer attribution",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 12,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-testimonial-5-layer-4",
+                      "name": "Customer avatar",
+                      "type": "avatar",
+                      "props": {
+                        "text": "AT",
+                        "imageSource": "/library/testimonials/alex.webp"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-testimonial-5-layer-5",
+                      "name": "Customer details",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "gap": 2,
+                        "padding": 0
+                      },
+                      "children": [
+                        {
+                          "id": "fieldwork-testimonial-5-layer-6",
+                          "name": "Customer name",
+                          "type": "text",
+                          "props": {
+                            "text": "Alex T.",
+                            "size": "small"
+                          }
+                        },
+                        {
+                          "id": "fieldwork-testimonial-5-layer-7",
+                          "name": "Product purchased",
+                          "type": "text",
+                          "props": {
+                            "text": "Moss Glaze Mug",
+                            "size": "small",
+                            "textStyle": "muted"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-testimonial-6",
+              "name": "Sample testimonial from Jamie R.",
+              "type": "container",
+              "props": {
+                "text": "",
+                "containerSurface": "panel",
+                "gap": 14,
+                "padding": 20,
+                "background": "#ffffff"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-testimonial-6-layer-1",
+                  "name": "Quote",
+                  "type": "quote",
+                  "props": {
+                    "text": "The woven throw is light enough to use year-round and soft enough to leave on the sofa.",
+                    "description": "",
+                    "quoteStyle": "bare"
+                  }
+                },
+                {
+                  "id": "fieldwork-testimonial-6-layer-2",
+                  "name": "Attribution divider",
+                  "type": "divider",
+                  "props": {
+                    "text": ""
+                  }
+                },
+                {
+                  "id": "fieldwork-testimonial-6-layer-3",
+                  "name": "Customer attribution",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 12,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-testimonial-6-layer-4",
+                      "name": "Customer avatar",
+                      "type": "avatar",
+                      "props": {
+                        "text": "JR",
+                        "imageSource": "/library/testimonials/jamie.webp"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-testimonial-6-layer-5",
+                      "name": "Customer details",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "gap": 2,
+                        "padding": 0
+                      },
+                      "children": [
+                        {
+                          "id": "fieldwork-testimonial-6-layer-6",
+                          "name": "Customer name",
+                          "type": "text",
+                          "props": {
+                            "text": "Jamie R.",
+                            "size": "small"
+                          }
+                        },
+                        {
+                          "id": "fieldwork-testimonial-6-layer-7",
+                          "name": "Product purchased",
+                          "type": "text",
+                          "props": {
+                            "text": "Dune Woven Throw",
+                            "size": "small",
+                            "textStyle": "muted"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-testimonial-7",
+              "name": "Sample testimonial from Morgan L.",
+              "type": "container",
+              "props": {
+                "text": "",
+                "containerSurface": "panel",
+                "gap": 14,
+                "padding": 20,
+                "background": "#ffffff"
+              },
+              "children": [
+                {
+                  "id": "fieldwork-testimonial-7-layer-1",
+                  "name": "Quote",
+                  "type": "quote",
+                  "props": {
+                    "text": "The table lamp gives our reading corner a warm light, and the wood grain is beautiful.",
+                    "description": "",
+                    "quoteStyle": "bare"
+                  }
+                },
+                {
+                  "id": "fieldwork-testimonial-7-layer-2",
+                  "name": "Attribution divider",
+                  "type": "divider",
+                  "props": {
+                    "text": ""
+                  }
+                },
+                {
+                  "id": "fieldwork-testimonial-7-layer-3",
+                  "name": "Customer attribution",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "inline",
+                    "gap": 12,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-testimonial-7-layer-4",
+                      "name": "Customer avatar",
+                      "type": "avatar",
+                      "props": {
+                        "text": "ML",
+                        "imageSource": "/library/testimonials/morgan.webp"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-testimonial-7-layer-5",
+                      "name": "Customer details",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "gap": 2,
+                        "padding": 0
+                      },
+                      "children": [
+                        {
+                          "id": "fieldwork-testimonial-7-layer-6",
+                          "name": "Customer name",
+                          "type": "text",
+                          "props": {
+                            "text": "Morgan L.",
+                            "size": "small"
+                          }
+                        },
+                        {
+                          "id": "fieldwork-testimonial-7-layer-7",
+                          "name": "Product purchased",
+                          "type": "text",
+                          "props": {
+                            "text": "Ember Table Lamp",
+                            "size": "small",
+                            "textStyle": "muted"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-help",
+      "name": "Delivery & order help",
+      "type": "container",
+      "props": {
+        "text": "",
+        "sectionAnchor": "help",
+        "landmark": "section",
+        "gap": 10,
+        "padding": 18,
+        "background": "#f6f7f1"
+      },
+      "children": [
+        {
+          "id": "fieldwork-help-heading",
+          "name": "Delivery & orders heading",
+          "type": "heading",
+          "props": {
+            "text": "Delivery & orders",
+            "headingLevel": "h2"
+          }
+        },
+        {
+          "id": "fieldwork-delivery-faq",
+          "name": "Delivery cost FAQ",
+          "type": "container",
+          "props": {
+            "text": "What does delivery cost?",
+            "initiallyOpen": false,
+            "layout": "disclosure",
+            "gap": 8,
+            "padding": 12,
+            "background": "#ffffff"
+          },
+          "children": [
+            {
+              "id": "fieldwork-delivery-faq-layer-1",
+              "name": "Answer",
+              "type": "text",
+              "props": {
+                "text": "Standard delivery is $6. Orders of $100 or more qualify for free delivery. The bag shows the delivery charge before you place an order.",
+                "size": "small",
+                "textStyle": "muted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fieldwork-payment-faq",
+          "name": "Payment FAQ",
+          "type": "container",
+          "props": {
+            "text": "How do I pay for my order?",
+            "initiallyOpen": false,
+            "layout": "disclosure",
+            "gap": 8,
+            "padding": 12,
+            "background": "#ffffff"
+          },
+          "children": [
+            {
+              "id": "fieldwork-payment-faq-layer-1",
+              "name": "Answer",
+              "type": "text",
+              "props": {
+                "text": "Choose pay on delivery at checkout. Your confirmation shows your order number and the amount due.",
+                "size": "small",
+                "textStyle": "muted"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fieldwork-stock-faq",
+          "name": "Availability FAQ",
+          "type": "container",
+          "props": {
+            "text": "When is an item reserved?",
+            "initiallyOpen": false,
+            "layout": "disclosure",
+            "gap": 8,
+            "padding": 12,
+            "background": "#ffffff"
+          },
+          "children": [
+            {
+              "id": "fieldwork-stock-faq-layer-1",
+              "name": "Answer",
+              "type": "text",
+              "props": {
+                "text": "Stock is reserved when your order is placed. If an item sells out while it is in your bag, checkout will ask you to adjust the quantity.",
+                "size": "small",
+                "textStyle": "muted"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fieldwork-footer",
+      "name": "Storefront footer",
+      "type": "container",
+      "props": {
+        "text": "",
+        "darkFooter": true,
+        "landmark": "footer",
+        "gap": 12,
+        "padding": 26
+      },
+      "children": [
+        {
+          "id": "fieldwork-footer-1",
+          "name": "Footer main columns",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "split",
+            "gap": 26,
+            "padding": 0
+          },
+          "children": [
+            {
+              "id": "fieldwork-footer-2",
+              "name": "Footer brand",
+              "type": "container",
+              "props": {
+                "text": "",
+                "gap": 8,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-footer-3",
+                  "name": "Store name",
+                  "type": "heading",
+                  "props": {
+                    "text": "Fieldwork Market",
+                    "headingLevel": "h2"
+                  }
+                },
+                {
+                  "id": "fieldwork-footer-4",
+                  "name": "Store description",
+                  "type": "text",
+                  "props": {
+                    "text": "Home goods in clay, linen, and wood from independent studios.",
+                    "textStyle": "muted"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "fieldwork-footer-5",
+              "name": "Footer link groups",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "gap": 16,
+                "padding": 0
+              },
+              "children": [
+                {
+                  "id": "fieldwork-footer-6",
+                  "name": "Shop links",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "gap": 1,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-footer-7",
+                      "name": "Shop",
+                      "type": "heading",
+                      "props": {
+                        "text": "Shop",
+                        "headingLevel": "h2",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-footer-8",
+                      "name": "Ceramics",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Ceramics",
+                        "targetCategory": "Ceramics",
+                        "buttonStyle": "secondary"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-footer-9",
+                      "name": "Textiles",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Textiles",
+                        "targetCategory": "Textiles",
+                        "buttonStyle": "secondary"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-footer-10",
+                      "name": "Lighting",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Lighting",
+                        "targetCategory": "Lighting",
+                        "buttonStyle": "secondary"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "fieldwork-footer-11",
+                  "name": "Information links",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "gap": 1,
+                    "padding": 0
+                  },
+                  "children": [
+                    {
+                      "id": "fieldwork-footer-12",
+                      "name": "Information",
+                      "type": "heading",
+                      "props": {
+                        "text": "Information",
+                        "headingLevel": "h2",
+                        "size": "small"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-footer-13",
+                      "name": "Meet the makers",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Meet the makers",
+                        "sectionTarget": "makers",
+                        "buttonStyle": "secondary"
+                      }
+                    },
+                    {
+                      "id": "fieldwork-footer-14",
+                      "name": "Delivery & orders",
+                      "type": "sectionLink",
+                      "props": {
+                        "text": "Delivery & orders",
+                        "sectionTarget": "help",
+                        "buttonStyle": "secondary"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fieldwork-footer-15",
+          "name": "Footer divider",
+          "type": "divider",
+          "props": {
+            "text": ""
+          }
+        },
+        {
+          "id": "fieldwork-footer-16",
+          "name": "Back to top ↑",
+          "style": {
+            "base": {
+              "alignment": "end"
+            }
+          },
+          "type": "sectionLink",
+          "props": {
+            "text": "Back to top ↑",
+            "sectionTarget": "top",
+            "buttonStyle": "secondary"
+          }
+        }
+      ]
+    }
+  ]
+}

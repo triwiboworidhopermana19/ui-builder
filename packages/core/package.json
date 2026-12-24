@@ -1,0 +1,151 @@
+{
+  "name": "@ui-builder/core",
+  "version": "0.1.0",
+  "description": "Project schema, layout operations, and reusable components for UI Builder.",
+  "keywords": [
+    "layout",
+    "schema",
+    "ui-builder"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/index.ts",
+        "default": "./dist/index.d.ts"
+      },
+      "import": "./dist/index.js"
+    },
+    "./componentDefinitions": {
+      "types": {
+        "ui-builder-source": "./src/components/component-definitions.ts",
+        "default": "./dist/components/component-definitions.d.ts"
+      },
+      "import": "./dist/components/component-definitions.js"
+    },
+    "./containerStyle": {
+      "types": {
+        "ui-builder-source": "./src/appearance/container-style.ts",
+        "default": "./dist/appearance/container-style.d.ts"
+      },
+      "import": "./dist/appearance/container-style.js"
+    },
+    "./customCss": {
+      "types": {
+        "ui-builder-source": "./src/appearance/custom-css.ts",
+        "default": "./dist/appearance/custom-css.d.ts"
+      },
+      "import": "./dist/appearance/custom-css.js"
+    },
+    "./layerDrop": {
+      "types": {
+        "ui-builder-source": "./src/layout/layer-drop.ts",
+        "default": "./dist/layout/layer-drop.d.ts"
+      },
+      "import": "./dist/layout/layer-drop.js"
+    },
+    "./layerStyle": {
+      "types": {
+        "ui-builder-source": "./src/appearance/layer-style.ts",
+        "default": "./dist/appearance/layer-style.d.ts"
+      },
+      "import": "./dist/appearance/layer-style.js"
+    },
+    "./layout": {
+      "types": {
+        "ui-builder-source": "./src/layout/layout.ts",
+        "default": "./dist/layout/layout.d.ts"
+      },
+      "import": "./dist/layout/layout.js"
+    },
+    "./library": {
+      "types": {
+        "ui-builder-source": "./src/library/library.ts",
+        "default": "./dist/library/library.d.ts"
+      },
+      "import": "./dist/library/library.js"
+    },
+    "./pageActions": {
+      "types": {
+        "ui-builder-source": "./src/navigation/page-actions.ts",
+        "default": "./dist/navigation/page-actions.d.ts"
+      },
+      "import": "./dist/navigation/page-actions.js"
+    },
+    "./pageArrival": {
+      "types": {
+        "ui-builder-source": "./src/navigation/page-arrival.ts",
+        "default": "./dist/navigation/page-arrival.d.ts"
+      },
+      "import": "./dist/navigation/page-arrival.js"
+    },
+    "./project": {
+      "types": {
+        "ui-builder-source": "./src/project/project.ts",
+        "default": "./dist/project/project.d.ts"
+      },
+      "import": "./dist/project/project.js"
+    },
+    "./reusableComponents": {
+      "types": {
+        "ui-builder-source": "./src/library/reusable-components.ts",
+        "default": "./dist/library/reusable-components.d.ts"
+      },
+      "import": "./dist/library/reusable-components.js"
+    },
+    "./urlSlug": {
+      "types": {
+        "ui-builder-source": "./src/project/url-slug.ts",
+        "default": "./dist/project/url-slug.d.ts"
+      },
+      "import": "./dist/project/url-slug.js"
+    },
+    "./validation": {
+      "types": {
+        "ui-builder-source": "./src/validation.ts",
+        "default": "./dist/validation.d.ts"
+      },
+      "import": "./dist/validation.js"
+    },
+    "./componentFields": {
+      "types": {
+        "ui-builder-source": "./src/components/component-field-metadata.ts",
+        "default": "./dist/components/component-field-metadata.d.ts"
+      },
+      "import": "./dist/components/component-field-metadata.js"
+    },
+    "./componentRegistry": {
+      "types": {
+        "ui-builder-source": "./src/components/component-definition-registry.ts",
+        "default": "./dist/components/component-definition-registry.d.ts"
+      },
+      "import": "./dist/components/component-definition-registry.js"
+    },
+    "./navigationIcons": {
+      "types": {
+        "ui-builder-source": "./src/components/navigation-icons.ts",
+        "default": "./dist/components/navigation-icons.d.ts"
+      },
+      "import": "./dist/components/navigation-icons.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "valibot": "1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

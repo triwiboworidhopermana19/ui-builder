@@ -1,0 +1,245 @@
+{
+  "name": "@ui-builder/commerce",
+  "version": "0.1.0",
+  "description": "Catalog, storefront components, and checkout contracts for UI Builder.",
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json"
+  ],
+  "type": "module",
+  "exports": {
+    "./catalogFiltering": {
+      "types": {
+        "ui-builder-source": "./src/catalog/catalog-filtering.ts",
+        "default": "./dist/catalog/catalog-filtering.d.ts"
+      },
+      "import": "./dist/catalog/catalog-filtering.js"
+    },
+    "./catalogProducts": {
+      "types": {
+        "ui-builder-source": "./src/catalog/catalog-products.ts",
+        "default": "./dist/catalog/catalog-products.d.ts"
+      },
+      "import": "./dist/catalog/catalog-products.js"
+    },
+    "./checkoutLayers": {
+      "types": {
+        "ui-builder-source": "./src/storefront/checkout-layers.ts",
+        "default": "./dist/storefront/checkout-layers.d.ts"
+      },
+      "import": "./dist/storefront/checkout-layers.js"
+    },
+    "./marketplaceFeatures": {
+      "types": {
+        "ui-builder-source": "./src/storefront/marketplace-features.ts",
+        "default": "./dist/storefront/marketplace-features.d.ts"
+      },
+      "import": "./dist/storefront/marketplace-features.js"
+    },
+    "./marketplaceLayers": {
+      "types": {
+        "ui-builder-source": "./src/storefront/marketplace-layers.ts",
+        "default": "./dist/storefront/marketplace-layers.d.ts"
+      },
+      "import": "./dist/storefront/marketplace-layers.js"
+    },
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/commerce/index.ts",
+        "default": "./dist/commerce/index.d.ts"
+      },
+      "import": "./dist/commerce/index.js"
+    },
+    "./contract": {
+      "types": {
+        "ui-builder-source": "./src/commerce/contract.ts",
+        "default": "./dist/commerce/contract.d.ts"
+      },
+      "import": "./dist/commerce/contract.js"
+    },
+    "./checkoutInventory": {
+      "types": {
+        "ui-builder-source": "./src/commerce/checkout/checkout-inventory.ts",
+        "default": "./dist/commerce/checkout/checkout-inventory.d.ts"
+      },
+      "import": "./dist/commerce/checkout/checkout-inventory.js"
+    },
+    "./checkoutRetry": {
+      "types": {
+        "ui-builder-source": "./src/commerce/checkout/checkout-retry.ts",
+        "default": "./dist/commerce/checkout/checkout-retry.d.ts"
+      },
+      "import": "./dist/commerce/checkout/checkout-retry.js"
+    },
+    "./deliveryFields": {
+      "types": {
+        "ui-builder-source": "./src/commerce/checkout/delivery-fields.ts",
+        "default": "./dist/commerce/checkout/delivery-fields.d.ts"
+      },
+      "import": "./dist/commerce/checkout/delivery-fields.js"
+    },
+    "./orderList": {
+      "types": {
+        "ui-builder-source": "./src/commerce/orders/order-list.ts",
+        "default": "./dist/commerce/orders/order-list.d.ts"
+      },
+      "import": "./dist/commerce/orders/order-list.js"
+    },
+    "./orderPayment": {
+      "types": {
+        "ui-builder-source": "./src/commerce/payments/order-payment.ts",
+        "default": "./dist/commerce/payments/order-payment.d.ts"
+      },
+      "import": "./dist/commerce/payments/order-payment.js"
+    },
+    "./orderRefund": {
+      "types": {
+        "ui-builder-source": "./src/commerce/payments/order-refund.ts",
+        "default": "./dist/commerce/payments/order-refund.d.ts"
+      },
+      "import": "./dist/commerce/payments/order-refund.js"
+    },
+    "./orderResponses": {
+      "types": {
+        "ui-builder-source": "./src/commerce/orders/order-responses.ts",
+        "default": "./dist/commerce/orders/order-responses.d.ts"
+      },
+      "import": "./dist/commerce/orders/order-responses.js"
+    },
+    "./orders": {
+      "types": {
+        "ui-builder-source": "./src/commerce/orders/orders.ts",
+        "default": "./dist/commerce/orders/orders.d.ts"
+      },
+      "import": "./dist/commerce/orders/orders.js"
+    },
+    "./prototype-checkout": {
+      "types": {
+        "ui-builder-source": "./src/commerce/checkout/prototype-checkout.ts",
+        "default": "./dist/commerce/checkout/prototype-checkout.d.ts"
+      },
+      "import": "./dist/commerce/checkout/prototype-checkout.js"
+    },
+    "./shippingPolicy": {
+      "types": {
+        "ui-builder-source": "./src/commerce/checkout/shipping-policy.ts",
+        "default": "./dist/commerce/checkout/shipping-policy.d.ts"
+      },
+      "import": "./dist/commerce/checkout/shipping-policy.js"
+    },
+    "./shoppingBag": {
+      "types": {
+        "ui-builder-source": "./src/commerce/checkout/shopping-bag.ts",
+        "default": "./dist/commerce/checkout/shopping-bag.d.ts"
+      },
+      "import": "./dist/commerce/checkout/shopping-bag.js"
+    },
+    "./refundTimeline": {
+      "types": {
+        "ui-builder-source": "./src/commerce/payments/refund-timeline.ts",
+        "default": "./dist/commerce/payments/refund-timeline.d.ts"
+      },
+      "import": "./dist/commerce/payments/refund-timeline.js"
+    },
+    "./validation": {
+      "types": {
+        "ui-builder-source": "./src/commerce/validation.ts",
+        "default": "./dist/commerce/validation.d.ts"
+      },
+      "import": "./dist/commerce/validation.js"
+    },
+    "./catalogSchema": {
+      "types": {
+        "ui-builder-source": "./src/catalog/catalog-schema.ts",
+        "default": "./dist/catalog/catalog-schema.d.ts"
+      },
+      "import": "./dist/catalog/catalog-schema.js"
+    },
+    "./components": {
+      "types": {
+        "ui-builder-source": "./src/components/component-definition-commerce.ts",
+        "default": "./dist/components/component-definition-commerce.d.ts"
+      },
+      "import": "./dist/components/component-definition-commerce.js"
+    },
+    "./storefrontTemplates": {
+      "types": {
+        "ui-builder-source": "./src/library/built-in-storefront-defaults.ts",
+        "default": "./dist/library/built-in-storefront-defaults.d.ts"
+      },
+      "import": "./dist/library/built-in-storefront-defaults.js"
+    },
+    "./marketplaceTemplates": {
+      "types": {
+        "ui-builder-source": "./src/library/built-in-marketplace-templates.ts",
+        "default": "./dist/library/built-in-marketplace-templates.d.ts"
+      },
+      "import": "./dist/library/built-in-marketplace-templates.js"
+    },
+    "./templateBuilders": {
+      "types": {
+        "ui-builder-source": "./src/storefront/marketplace-template-builders.ts",
+        "default": "./dist/storefront/marketplace-template-builders.d.ts"
+      },
+      "import": "./dist/storefront/marketplace-template-builders.js"
+    },
+    "./templates": {
+      "types": {
+        "ui-builder-source": "./src/library/commerce-templates.ts",
+        "default": "./dist/library/commerce-templates.d.ts"
+      },
+      "import": "./dist/library/commerce-templates.js"
+    },
+    "./container": {
+      "types": {
+        "ui-builder-source": "./src/storefront/storefront-container.ts",
+        "default": "./dist/storefront/storefront-container.d.ts"
+      },
+      "import": "./dist/storefront/storefront-container.js"
+    },
+    "./sharedProduct": {
+      "types": {
+        "ui-builder-source": "./src/catalog/shared-product.ts",
+        "default": "./dist/catalog/shared-product.d.ts"
+      },
+      "import": "./dist/catalog/shared-product.js"
+    },
+    "./navigation": {
+      "types": {
+        "ui-builder-source": "./src/storefront/navigation.ts",
+        "default": "./dist/storefront/navigation.d.ts"
+      },
+      "import": "./dist/storefront/navigation.js"
+    },
+    "./catalogIdentity": {
+      "types": {
+        "ui-builder-source": "./src/catalog/catalog-identity.ts",
+        "default": "./dist/catalog/catalog-identity.d.ts"
+      },
+      "import": "./dist/catalog/catalog-identity.js"
+    },
+    "./storeIcons": {
+      "types": {
+        "ui-builder-source": "./src/components/store-icons.ts",
+        "default": "./dist/components/store-icons.d.ts"
+      },
+      "import": "./dist/components/store-icons.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0",
+    "valibot": "1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

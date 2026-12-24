@@ -1,0 +1,131 @@
+.workspace-canvas {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.workspace-canvas-bar {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+  border-bottom: 1px solid var(--color-edge);
+  background: #fafbfe;
+}
+
+.workspace-canvas-bar :is(span, output) {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.workspace-canvas-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.workspace-canvas-tools output {
+  min-width: 3rem;
+  text-align: end;
+}
+
+.workspace-canvas-stage,
+.workspace-preview-stage {
+  min-height: 0;
+  flex: 1;
+  background-color: #edf0f7;
+  background-image: radial-gradient(#bcc5d6 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
+}
+
+.workspace-preview-stage {
+  overflow: auto;
+  padding: clamp(0.875rem, 2.4vw, 2.25rem);
+}
+
+.workspace-canvas-stage {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.workspace-canvas-frame {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.workspace-free-roam {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.workspace-free-roam.is-panning {
+  cursor: grabbing;
+}
+
+.workspace-free-roam:focus-visible {
+  outline-offset: -2px;
+}
+
+.workspace-canvas-navigation {
+  position: absolute;
+  z-index: 2;
+  right: 0.875rem;
+  bottom: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border: 1px solid var(--color-edge);
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 4px 16px #27345024;
+}
+
+.workspace-canvas-navigation > button {
+  display: grid;
+  width: 2.125rem;
+  height: 2.125rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.workspace-canvas-navigation > button:enabled:hover {
+  background: var(--color-control-hover);
+}
+
+.workspace-canvas-navigation > button[aria-pressed='true'] {
+  background: var(--color-control);
+  color: var(--color-accent);
+}
+
+.workspace-canvas-navigation > button:disabled {
+  color: var(--color-muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.workspace-canvas-navigation .workspace-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.workspace .page-frame {
+  border-radius: 0.375rem;
+  box-shadow:
+    0 0 0 1px #c4ccda,
+    0 12px 34px #27345019;
+}

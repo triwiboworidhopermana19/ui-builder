@@ -1,0 +1,92 @@
+.layout-catalog.container {
+  padding: 0;
+}
+.export-catalog-grid {
+  display: grid;
+  min-width: 0;
+  align-items: stretch;
+  gap: var(--gap);
+  padding: var(--pad);
+  grid-template-columns: minmax(0, 1fr);
+}
+.layout-catalog.dense > .export-catalog-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.layout-catalog.editorial > .export-catalog-grid {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+}
+.layout-split:has(> .layout-carousel) + .layout-catalog.editorial > .export-catalog-grid {
+  padding-block-start: 0;
+}
+.layout-catalog.editorial > .export-catalog-grid > :is(.container-title, .grid-full > h2) {
+  text-align: center;
+}
+.layout-catalog.editorial .grid-full h2 {
+  font-size: clamp(1.65rem, 4vw, 2rem);
+  letter-spacing: -0.025em;
+}
+.layout-catalog.editorial .layout-toolbar h2 {
+  font-size: clamp(1.125rem, 5vw, 1.65rem);
+}
+:where(.layout-product) {
+  --layer-row-gap: initial;
+  --product-card-row-gap: initial;
+}
+
+.container.layout-product {
+  row-gap: var(--layer-row-gap, var(--product-card-row-gap, var(--gap)));
+}
+
+.layout-product {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.layout-product:where(:not(.export-product-gallery)) {
+  border: 1px solid var(--color-edge, var(--edge));
+  border-radius: 0.65rem;
+  background-color: white;
+}
+.layout-product > .action:last-of-type {
+  align-self: start;
+  margin-block-start: auto;
+}
+.layout-product > .image:first-child + .badge {
+  position: absolute;
+  inset-block-start: calc(var(--pad) + 0.5rem);
+  inset-inline-start: calc(var(--pad) + 0.5rem);
+  max-inline-size: calc(100% - 2 * var(--pad) - 1rem);
+  pointer-events: none;
+}
+.layout-product > .layout-inline:has(> .product-price) {
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0.25rem 0.5rem;
+}
+.layout-product > .layout-inline:has(> .product-price) > .heading {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.layout-product > .layout-inline > .product-price {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+.product-price {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.product-category {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.layout-productDetails {
+  margin-block: 0.7rem;
+  border-top: 1px solid var(--edge);
+}

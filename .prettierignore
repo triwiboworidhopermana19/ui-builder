@@ -1,0 +1,19 @@
+# Generated files, lockfiles, and export templates with unexpanded placeholders.
+**/dist/
+**/coverage/
+**/src/generated/
+.data/
+.scannerwork/
+/public/library/*/
+package-lock.json
+packages/*/templates/
+
+# Third-party resources and generated fixture data.
+licenses/
+public/licenses/
+public/icons/
+public/examples/
+examples/*/project.json
+src/features/editor/inspector/lucide-catalog.json
+**/.nuxt/
+**/.output/

@@ -1,0 +1,1555 @@
+{
+  "version": 2,
+  "homePageId": "home",
+  "pages": [
+    {
+      "version": 1,
+      "id": "home",
+      "slug": "home",
+      "name": "UI Builder showcase",
+      "nodes": [
+        {
+          "sharedSectionId": "showcase-navigation"
+        },
+        {
+          "id": "guide-673",
+          "name": "Chapter introduction",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 34,
+            "landmark": "section",
+            "background": "#142e27"
+          },
+          "children": [
+            {
+              "id": "guide-671",
+              "name": "Built with UI Builder",
+              "type": "heading",
+              "props": {
+                "text": "Built with UI Builder",
+                "headingLevel": "h1"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 56,
+                  "fontWeight": 800,
+                  "textColor": "#ffffff"
+                },
+                "mobile": {
+                  "fontSize": 35
+                }
+              }
+            },
+            {
+              "id": "guide-672",
+              "name": "Chapter summary",
+              "type": "text",
+              "props": {
+                "text": "See how real Builder projects turn a layout idea into an interactive storefront, landing page, or reporting prototype."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#dbefe5",
+                  "fontSize": 19
+                }
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-676",
+          "name": "Project stories",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-675",
+              "name": "Project stories",
+              "type": "heading",
+              "props": {
+                "text": "Project stories",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-674",
+              "name": "Case studies",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "gap": 16,
+                "padding": 0,
+                "landmark": "div",
+                "stackOnMobile": true,
+                "matchRowHeights": true
+              },
+              "children": [
+                {
+                  "id": "guide-658",
+                  "name": "Pasar Sela",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "column",
+                    "gap": 10,
+                    "padding": 14,
+                    "landmark": "div",
+                    "background": "#f3f7f5"
+                  },
+                  "children": [
+                    {
+                      "id": "guide-654",
+                      "name": "Screenshot · showcase pasar",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "layout": "column",
+                        "gap": 12,
+                        "padding": 8,
+                        "landmark": "div",
+                        "background": "#f3f7f5"
+                      },
+                      "children": [
+                        {
+                          "id": "guide-653",
+                          "name": "Screenshot · showcase pasar",
+                          "type": "image",
+                          "props": {
+                            "text": "Pasar Sela website preview.",
+                            "imageSource": "/docs/ui-builder/showcase-pasar.webp",
+                            "imageRatio": "auto",
+                            "imageFit": "contain",
+                            "description": "",
+                            "transparentImage": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "guide-655",
+                      "name": "Pasar Sela",
+                      "type": "heading",
+                      "props": {
+                        "text": "Pasar Sela",
+                        "headingLevel": "h3"
+                      },
+                      "style": {
+                        "base": {
+                          "fontSize": 25,
+                          "fontWeight": 800,
+                          "textColor": "#142e27"
+                        }
+                      }
+                    },
+                    {
+                      "id": "guide-656",
+                      "name": "Paragraph",
+                      "type": "text",
+                      "props": {
+                        "text": "A responsive marketplace prototype with a shared catalog, product pages, and a demo bag."
+                      },
+                      "style": {
+                        "base": {
+                          "textColor": "#40554d",
+                          "fontSize": 16
+                        }
+                      }
+                    },
+                    {
+                      "id": "guide-657",
+                      "name": "Read the Pasar Sela story",
+                      "type": "button",
+                      "props": {
+                        "text": "Read the Pasar Sela story",
+                        "size": "small",
+                        "buttonStyle": "outline",
+                        "action": {
+                          "kind": "page",
+                          "target": "pasar-sela"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "guide-664",
+                  "name": "Tide & Timber",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "column",
+                    "gap": 10,
+                    "padding": 14,
+                    "landmark": "div",
+                    "background": "#f3f7f5"
+                  },
+                  "children": [
+                    {
+                      "id": "guide-660",
+                      "name": "Screenshot · showcase tide",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "layout": "column",
+                        "gap": 12,
+                        "padding": 8,
+                        "landmark": "div",
+                        "background": "#f3f7f5"
+                      },
+                      "children": [
+                        {
+                          "id": "guide-659",
+                          "name": "Screenshot · showcase tide",
+                          "type": "image",
+                          "props": {
+                            "text": "Tide & Timber website preview.",
+                            "imageSource": "/docs/ui-builder/showcase-tide.webp",
+                            "imageRatio": "auto",
+                            "imageFit": "contain",
+                            "description": "",
+                            "transparentImage": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "guide-661",
+                      "name": "Tide & Timber",
+                      "type": "heading",
+                      "props": {
+                        "text": "Tide & Timber",
+                        "headingLevel": "h3"
+                      },
+                      "style": {
+                        "base": {
+                          "fontSize": 25,
+                          "fontWeight": 800,
+                          "textColor": "#142e27"
+                        }
+                      }
+                    },
+                    {
+                      "id": "guide-662",
+                      "name": "Paragraph",
+                      "type": "text",
+                      "props": {
+                        "text": "A studio landing page built from a photo hero, feature sections, an FAQ, and contact content."
+                      },
+                      "style": {
+                        "base": {
+                          "textColor": "#40554d",
+                          "fontSize": 16
+                        }
+                      }
+                    },
+                    {
+                      "id": "guide-663",
+                      "name": "Read the Tide & Timber story",
+                      "type": "button",
+                      "props": {
+                        "text": "Read the Tide & Timber story",
+                        "size": "small",
+                        "buttonStyle": "outline",
+                        "action": {
+                          "kind": "page",
+                          "target": "tide-and-timber"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "guide-670",
+                  "name": "Store overview",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "column",
+                    "gap": 10,
+                    "padding": 14,
+                    "landmark": "div",
+                    "background": "#f3f7f5"
+                  },
+                  "children": [
+                    {
+                      "id": "guide-666",
+                      "name": "Screenshot · showcase dashboard",
+                      "type": "container",
+                      "props": {
+                        "text": "",
+                        "layout": "column",
+                        "gap": 12,
+                        "padding": 8,
+                        "landmark": "div",
+                        "background": "#f3f7f5"
+                      },
+                      "children": [
+                        {
+                          "id": "guide-665",
+                          "name": "Screenshot · showcase dashboard",
+                          "type": "image",
+                          "props": {
+                            "text": "Store overview website preview.",
+                            "imageSource": "/docs/ui-builder/showcase-dashboard.webp",
+                            "imageRatio": "auto",
+                            "imageFit": "contain",
+                            "description": "",
+                            "transparentImage": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "guide-667",
+                      "name": "Store overview",
+                      "type": "heading",
+                      "props": {
+                        "text": "Store overview",
+                        "headingLevel": "h3"
+                      },
+                      "style": {
+                        "base": {
+                          "fontSize": 25,
+                          "fontWeight": 800,
+                          "textColor": "#142e27"
+                        }
+                      }
+                    },
+                    {
+                      "id": "guide-668",
+                      "name": "Paragraph",
+                      "type": "text",
+                      "props": {
+                        "text": "An ecommerce reporting prototype with charts, sidebar navigation, and sample order data."
+                      },
+                      "style": {
+                        "base": {
+                          "textColor": "#40554d",
+                          "fontSize": 16
+                        }
+                      }
+                    },
+                    {
+                      "id": "guide-669",
+                      "name": "Read the Store overview story",
+                      "type": "button",
+                      "props": {
+                        "text": "Read the Store overview story",
+                        "size": "small",
+                        "buttonStyle": "outline",
+                        "action": {
+                          "kind": "page",
+                          "target": "store-overview"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "sharedSectionId": "showcase-footer"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "pasar-sela",
+      "slug": "pasar-sela",
+      "name": "Pasar Sela",
+      "nodes": [
+        {
+          "sharedSectionId": "showcase-navigation"
+        },
+        {
+          "id": "guide-679",
+          "name": "Chapter introduction",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 28,
+            "landmark": "section",
+            "background": "#142e27"
+          },
+          "children": [
+            {
+              "id": "guide-677",
+              "name": "Pasar Sela",
+              "type": "heading",
+              "props": {
+                "text": "Pasar Sela",
+                "headingLevel": "h1"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 42,
+                  "fontWeight": 800,
+                  "textColor": "#ffffff"
+                },
+                "mobile": {
+                  "fontSize": 35
+                }
+              }
+            },
+            {
+              "id": "guide-678",
+              "name": "Chapter summary",
+              "type": "text",
+              "props": {
+                "text": "A mobile-first Indonesian storefront built to test the whole path from finding a product to placing a sample order."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#dbefe5",
+                  "fontSize": 19
+                }
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-681",
+          "name": "Screenshot · showcase pasar",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 8,
+            "landmark": "div",
+            "background": "#f3f7f5"
+          },
+          "children": [
+            {
+              "id": "guide-680",
+              "name": "Screenshot · showcase pasar",
+              "type": "image",
+              "props": {
+                "text": "The Pasar Sela desktop site with a blue campaign hero, category shortcuts, and a product shelf.",
+                "imageSource": "/docs/ui-builder/showcase-pasar.webp",
+                "imageRatio": "auto",
+                "imageFit": "contain",
+                "description": "The desktop home page groups navigation, search, and categories above the products.",
+                "transparentImage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "guide-686",
+          "name": "Make browsing quick",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-685",
+              "name": "Make browsing quick",
+              "type": "heading",
+              "props": {
+                "text": "Make browsing quick",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-682",
+              "name": "Paragraph",
+              "type": "text",
+              "props": {
+                "text": "Pasar Sela puts search and the shopping bag in a shared header. The first row of category pills leads into the catalog, while the promo section uses a carousel. The shorter hero on mobile leaves room for shoppers to see products sooner."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#40554d",
+                  "fontSize": 17
+                }
+              }
+            },
+            {
+              "id": "guide-684",
+              "name": "Screenshot · showcase pasar mobile",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "column",
+                "gap": 12,
+                "padding": 8,
+                "landmark": "div",
+                "background": "#f3f7f5"
+              },
+              "children": [
+                {
+                  "id": "guide-683",
+                  "name": "Screenshot · showcase pasar mobile",
+                  "type": "image",
+                  "props": {
+                    "text": "The Pasar Sela storefront on mobile with its compact blue hero and category pills.",
+                    "imageSource": "/docs/ui-builder/showcase-pasar-mobile.webp",
+                    "imageRatio": "auto",
+                    "imageFit": "contain",
+                    "description": "On mobile the promo carousel uses touch scrolling and the product cards keep a compact title and price.",
+                    "transparentImage": true
+                  }
+                }
+              ]
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-690",
+          "name": "Use one design with several products",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-689",
+              "name": "Use one design with several products",
+              "type": "heading",
+              "props": {
+                "text": "Use one design with several products",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-687",
+              "name": "Paragraph",
+              "type": "text",
+              "props": {
+                "text": "Product records supply the title, price, and images. Linked cards share the same design, and detail routes use a common layout. The demo bag and checkout let you test the flow with sample data."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#40554d",
+                  "fontSize": 17
+                }
+              }
+            },
+            {
+              "id": "guide-688",
+              "name": "Paragraph",
+              "type": "text",
+              "props": {
+                "text": "Try it in the editor. Import pasar-sela.json, open Preview, choose a category, and add a product to the bag."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#40554d",
+                  "fontSize": 17
+                }
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-10643",
+          "name": "What we tested in the storefront",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-10642",
+              "name": "What we tested in the storefront",
+              "type": "heading",
+              "props": {
+                "text": "What we tested in the storefront",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-10639",
+              "name": "Shopping flow",
+              "type": "list",
+              "props": {
+                "text": "Navigation uses a shared header and category destinations. The category link opens a listing with the relevant filter selected.\nThe promo shelf keeps images and prices visible on narrow screens, and the mobile carousel is swipeable.\nThe bag shows product thumbnails, quantity controls, and totals. The resulting checkout is a local prototype with sample data.\nOne shared product detail template keeps the layout consistent as the catalog grows.",
+                "listStyle": "bullets"
+              }
+            },
+            {
+              "id": "guide-10641",
+              "name": "Screenshot · designer catalog",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "column",
+                "gap": 12,
+                "padding": 8,
+                "landmark": "div",
+                "background": "#f3f7f5"
+              },
+              "children": [
+                {
+                  "id": "guide-10640",
+                  "name": "Screenshot · designer catalog",
+                  "type": "image",
+                  "props": {
+                    "text": "Pasar Sela’s product record editor is open for a catalog product.",
+                    "imageSource": "/docs/ui-builder/designer-catalog.webp",
+                    "imageRatio": "auto",
+                    "imageFit": "contain",
+                    "description": "The catalog editor handles product values. Reusable cards handle the presentation.",
+                    "transparentImage": true
+                  }
+                }
+              ]
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-10646",
+          "name": "Try the flow yourself",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-10645",
+              "name": "Try the flow yourself",
+              "type": "heading",
+              "props": {
+                "text": "Try the flow yourself",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-10644",
+              "name": "Try the flow yourself steps",
+              "type": "list",
+              "props": {
+                "text": "Import pasar-sela.json, switch to Mobile, and open Website preview.\nChoose a category, open a product, select a quantity, and add it to the bag. Examine its thumbnail and totals.\nBack in the editor, change the main product card heading style and verify the shared layout on the home page and listing.\nUse Project Checks, then open the extracted HTML or run the Vue ZIP. Repeat the same shopping flow.",
+                "listStyle": "numbers"
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "sharedSectionId": "showcase-footer"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "tide-and-timber",
+      "slug": "tide-and-timber",
+      "name": "Tide & Timber",
+      "nodes": [
+        {
+          "sharedSectionId": "showcase-navigation"
+        },
+        {
+          "id": "guide-693",
+          "name": "Chapter introduction",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 28,
+            "landmark": "section",
+            "background": "#142e27"
+          },
+          "children": [
+            {
+              "id": "guide-691",
+              "name": "Tide & Timber",
+              "type": "heading",
+              "props": {
+                "text": "Tide & Timber",
+                "headingLevel": "h1"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 42,
+                  "fontWeight": 800,
+                  "textColor": "#ffffff"
+                },
+                "mobile": {
+                  "fontSize": 35
+                }
+              }
+            },
+            {
+              "id": "guide-692",
+              "name": "Chapter summary",
+              "type": "text",
+              "props": {
+                "text": "A fictional coastal design studio uses a photo-led landing page to explain its services and invite a project inquiry."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#dbefe5",
+                  "fontSize": 19
+                }
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-695",
+          "name": "Screenshot · showcase tide",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 8,
+            "landmark": "div",
+            "background": "#f3f7f5"
+          },
+          "children": [
+            {
+              "id": "guide-694",
+              "name": "Screenshot · showcase tide",
+              "type": "image",
+              "props": {
+                "text": "The Tide & Timber desktop landing page has a coastal photograph and a dark green editorial hero.",
+                "imageSource": "/docs/ui-builder/showcase-tide.webp",
+                "imageRatio": "auto",
+                "imageFit": "contain",
+                "description": "The hero pairs a photo with a clear introduction and a contact action.",
+                "transparentImage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "guide-700",
+          "name": "Give one page a clear path",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-699",
+              "name": "Give one page a clear path",
+              "type": "heading",
+              "props": {
+                "text": "Give one page a clear path",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-696",
+              "name": "Paragraph",
+              "type": "text",
+              "props": {
+                "text": "The page moves from the studio introduction to its services, work, common questions, and contact section. Section links connect the header and hero actions to the content below. The hero’s gradient and motion appear as editable styles in Properties."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#40554d",
+                  "fontSize": 17
+                }
+              }
+            },
+            {
+              "id": "guide-698",
+              "name": "Screenshot · showcase tide mobile",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "column",
+                "gap": 12,
+                "padding": 8,
+                "landmark": "div",
+                "background": "#f3f7f5"
+              },
+              "children": [
+                {
+                  "id": "guide-697",
+                  "name": "Screenshot · showcase tide mobile",
+                  "type": "image",
+                  "props": {
+                    "text": "The Tide & Timber landing page stacks its headline and hero content on mobile.",
+                    "imageSource": "/docs/ui-builder/showcase-tide-mobile.webp",
+                    "imageRatio": "auto",
+                    "imageFit": "contain",
+                    "description": "Mobile uses the same editable sections with the photo stacked below the copy.",
+                    "transparentImage": true
+                  }
+                }
+              ]
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-703",
+          "name": "Try the same pattern",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-702",
+              "name": "Try the same pattern",
+              "type": "heading",
+              "props": {
+                "text": "Try the same pattern",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-701",
+              "name": "Paragraph",
+              "type": "text",
+              "props": {
+                "text": "Import tide-and-timber.json. Select the hero and change its gradient or spacing, then check the contact destination, accordion, and mobile layout in Preview."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#40554d",
+                  "fontSize": 17
+                }
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-10649",
+          "name": "How the page is composed",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-10648",
+              "name": "How the page is composed",
+              "type": "heading",
+              "props": {
+                "text": "How the page is composed",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-10647",
+              "name": "Landing page structure",
+              "type": "list",
+              "props": {
+                "text": "The hero combines a visual intro, photo, and section link. Its gradient and motion are editable from Design.\nFeature cards explain the studio’s services. The FAQ uses accordion components so the landing page remains easy to scan.\nLinks jump to sections for services and contact. The contact section gives visitors one destination for an inquiry.",
+                "listStyle": "bullets"
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-10652",
+          "name": "Make a version for your studio",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-10651",
+              "name": "Make a version for your studio",
+              "type": "heading",
+              "props": {
+                "text": "Make a version for your studio",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-10650",
+              "name": "Make a version for your studio steps",
+              "type": "list",
+              "props": {
+                "text": "Replace the hero copy and image, give the new photo useful alternative text, and check both desktop and mobile crops.\nUpdate the services, contact content, and section links. In Preview, follow the links and check that the accordion opens with the keyboard.\nExport HTML for a static landing page or Vue if you intend to connect the form to a service.",
+                "listStyle": "numbers"
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "sharedSectionId": "showcase-footer"
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "store-overview",
+      "slug": "store-overview",
+      "name": "Store overview",
+      "nodes": [
+        {
+          "sharedSectionId": "showcase-navigation"
+        },
+        {
+          "id": "guide-706",
+          "name": "Chapter introduction",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 28,
+            "landmark": "section",
+            "background": "#142e27"
+          },
+          "children": [
+            {
+              "id": "guide-704",
+              "name": "Store overview",
+              "type": "heading",
+              "props": {
+                "text": "Store overview",
+                "headingLevel": "h1"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 42,
+                  "fontWeight": 800,
+                  "textColor": "#ffffff"
+                },
+                "mobile": {
+                  "fontSize": 35
+                }
+              }
+            },
+            {
+              "id": "guide-705",
+              "name": "Chapter summary",
+              "type": "text",
+              "props": {
+                "text": "An editable reporting workspace for exploring how a sidebar, metrics, charts, and sample orders fit together."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#dbefe5",
+                  "fontSize": 19
+                }
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-708",
+          "name": "Screenshot · showcase dashboard",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 8,
+            "landmark": "div",
+            "background": "#f3f7f5"
+          },
+          "children": [
+            {
+              "id": "guide-707",
+              "name": "Screenshot · showcase dashboard",
+              "type": "image",
+              "props": {
+                "text": "Store overview renders a sidebar and summary cards with sales and order charts.",
+                "imageSource": "/docs/ui-builder/showcase-dashboard.webp",
+                "imageRatio": "auto",
+                "imageFit": "contain",
+                "description": "The Store dashboard block gives the prototype a consistent shell and sample data.",
+                "transparentImage": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "guide-713",
+          "name": "Give each view one job",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-712",
+              "name": "Give each view one job",
+              "type": "heading",
+              "props": {
+                "text": "Give each view one job",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-709",
+              "name": "Paragraph",
+              "type": "text",
+              "props": {
+                "text": "The overview shows a summary and trends in charts. The order table supports comparing records by column, while the navigation gives the prototype room to grow into separate pages."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#40554d",
+                  "fontSize": 17
+                }
+              }
+            },
+            {
+              "id": "guide-711",
+              "name": "Screenshot · designer dashboard table",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "column",
+                "gap": 12,
+                "padding": 8,
+                "landmark": "div",
+                "background": "#f3f7f5"
+              },
+              "children": [
+                {
+                  "id": "guide-710",
+                  "name": "Screenshot · designer dashboard table",
+                  "type": "image",
+                  "props": {
+                    "text": "The dashboard’s recent orders and channel tables appear beneath the reporting charts.",
+                    "imageSource": "/docs/ui-builder/designer-dashboard-table.webp",
+                    "imageRatio": "auto",
+                    "imageFit": "contain",
+                    "description": "A report can pair charts and tables in one overview so readers can inspect details after spotting a trend.",
+                    "transparentImage": true
+                  }
+                }
+              ]
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-716",
+          "name": "Make your own version",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-715",
+              "name": "Make your own version",
+              "type": "heading",
+              "props": {
+                "text": "Make your own version",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-714",
+              "name": "Paragraph",
+              "type": "text",
+              "props": {
+                "text": "Open Library → Blocks and insert Store dashboard. Edit the heading and sample values, then preview the layout at tablet and mobile sizes."
+              },
+              "style": {
+                "base": {
+                  "textColor": "#40554d",
+                  "fontSize": 17
+                }
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-10655",
+          "name": "From the overview to a useful prototype",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-10654",
+              "name": "From the overview to a useful prototype",
+              "type": "heading",
+              "props": {
+                "text": "From the overview to a useful prototype",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-10653",
+              "name": "Dashboard decisions",
+              "type": "list",
+              "props": {
+                "text": "Use metrics for summary values and charts to show a trend. Keep the navigation and heading separate from the record data.\nUse the order table when you need sortable, per-order details. The chart and table are editable Builder blocks with sample records.\nIf you create an Orders page, share the navigation and keep status filters, customer details, and totals in the dedicated view.",
+                "listStyle": "bullets"
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "id": "guide-10658",
+          "name": "Adapt the dashboard",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "column",
+            "gap": 12,
+            "padding": 20,
+            "landmark": "section"
+          },
+          "children": [
+            {
+              "id": "guide-10657",
+              "name": "Adapt the dashboard",
+              "type": "heading",
+              "props": {
+                "text": "Adapt the dashboard",
+                "headingLevel": "h2"
+              },
+              "style": {
+                "base": {
+                  "fontSize": 26,
+                  "fontWeight": 800,
+                  "textColor": "#142e27"
+                }
+              }
+            },
+            {
+              "id": "guide-10656",
+              "name": "Adapt the dashboard steps",
+              "type": "list",
+              "props": {
+                "text": "Add the Store dashboard block, then replace its sample labels and sales data with representative sample values.\nIn mobile preview, check the navigation, table columns, sorting controls, and the longest customer names.\nExport Vue to integrate with a reporting service, or HTML to publish a standalone prototype with its current data.",
+                "listStyle": "numbers"
+              }
+            }
+          ],
+          "style": {
+            "mobile": {
+              "padding": {
+                "top": 15,
+                "right": 15,
+                "bottom": 15,
+                "left": 15
+              }
+            }
+          }
+        },
+        {
+          "sharedSectionId": "showcase-footer"
+        }
+      ]
+    }
+  ],
+  "sharedSections": [
+    {
+      "id": "showcase-navigation",
+      "name": "Showcase navigation",
+      "type": "container",
+      "props": {
+        "text": "",
+        "layout": "inline",
+        "gap": 12,
+        "padding": 12,
+        "landmark": "nav",
+        "background": "#eaf6f0"
+      },
+      "children": [
+        {
+          "id": "guide-647",
+          "name": "UI Builder showcase",
+          "type": "button",
+          "props": {
+            "text": "UI Builder showcase",
+            "size": "small",
+            "buttonStyle": "outline",
+            "action": {
+              "kind": "page",
+              "target": "home"
+            }
+          }
+        },
+        {
+          "id": "guide-648",
+          "name": "Pasar Sela",
+          "type": "button",
+          "props": {
+            "text": "Pasar Sela",
+            "size": "small",
+            "buttonStyle": "text",
+            "action": {
+              "kind": "page",
+              "target": "pasar-sela"
+            }
+          }
+        },
+        {
+          "id": "guide-649",
+          "name": "Tide & Timber",
+          "type": "button",
+          "props": {
+            "text": "Tide & Timber",
+            "size": "small",
+            "buttonStyle": "text",
+            "action": {
+              "kind": "page",
+              "target": "tide-and-timber"
+            }
+          }
+        },
+        {
+          "id": "guide-650",
+          "name": "Store overview",
+          "type": "button",
+          "props": {
+            "text": "Store overview",
+            "size": "small",
+            "buttonStyle": "text",
+            "action": {
+              "kind": "page",
+              "target": "store-overview"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "showcase-footer",
+      "name": "Showcase footer",
+      "type": "container",
+      "props": {
+        "text": "",
+        "layout": "inline",
+        "gap": 12,
+        "padding": 12,
+        "landmark": "footer",
+        "background": "#eaf6f0"
+      },
+      "children": [
+        {
+          "id": "guide-651",
+          "name": "Showcase title",
+          "type": "text",
+          "props": {
+            "text": "UI Builder showcase"
+          },
+          "style": {
+            "base": {
+              "textColor": "#142e27",
+              "fontSize": 15
+            }
+          }
+        },
+        {
+          "id": "guide-652",
+          "name": "Back to all stories",
+          "type": "button",
+          "props": {
+            "text": "Back to all stories",
+            "size": "small",
+            "buttonStyle": "text",
+            "action": {
+              "kind": "page",
+              "target": "home"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "tide-hero",
+      "name": "Hero · Tide & Timber",
+      "type": "container",
+      "props": {
+        "text": "",
+        "layout": "row",
+        "stackOnMobile": true,
+        "padding": 24,
+        "gap": 20
+      },
+      "style": {
+        "base": {
+          "gradient": {
+            "angle": 125,
+            "stops": [
+              {
+                "color": "#e4f3ef",
+                "position": 0
+              },
+              {
+                "color": "#dcecf3",
+                "position": 53
+              },
+              {
+                "color": "#f6efdb",
+                "position": 100
+              }
+            ]
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "tide-hero-copy",
+          "name": "Hero copy",
+          "type": "container",
+          "props": {
+            "text": "",
+            "padding": 12,
+            "gap": 16
+          },
+          "children": [
+            {
+              "id": "tide-brand",
+              "name": "Studio name",
+              "type": "badge",
+              "props": {
+                "text": "Tide & Timber Studio",
+                "tone": "success"
+              }
+            },
+            {
+              "id": "tide-title",
+              "name": "Hero headline",
+              "type": "heading",
+              "props": {
+                "text": "A better future for changing coastlines",
+                "headingLevel": "h1",
+                "size": "large",
+                "mobileHeadingSize": "30px"
+              },
+              "style": {
+                "base": {
+                  "motion": {
+                    "preset": "rise",
+                    "duration": 520,
+                    "delay": 40
+                  }
+                }
+              }
+            },
+            {
+              "id": "tide-intro",
+              "name": "Hero introduction",
+              "type": "text",
+              "props": {
+                "text": "We design trails, waterfronts, and public spaces that welcome people and give coastal habitats room to thrive.",
+                "size": "large"
+              },
+              "style": {
+                "base": {
+                  "motion": {
+                    "preset": "rise",
+                    "duration": 520,
+                    "delay": 150
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "tide-photo",
+          "name": "Hero image · coastal boardwalk",
+          "type": "image",
+          "props": {
+            "text": "A boardwalk through coastal grasses above a blue cove",
+            "imageSource": "/library/coastal-trail.webp",
+            "imageRatio": "wide"
+          },
+          "style": {
+            "base": {
+              "motion": {
+                "preset": "scale",
+                "duration": 680,
+                "delay": 80
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tide-services",
+      "name": "Services · Feature grid",
+      "type": "container",
+      "props": {
+        "text": "",
+        "padding": 24,
+        "gap": 14,
+        "background": "#f4f7f5"
+      },
+      "children": [
+        {
+          "id": "tide-services-title",
+          "name": "Services heading",
+          "type": "heading",
+          "props": {
+            "text": "What we design",
+            "headingLevel": "h2"
+          }
+        },
+        {
+          "id": "tide-services-intro",
+          "name": "Services introduction",
+          "type": "text",
+          "props": {
+            "text": "From the first site walk to the finished public space.",
+            "textStyle": "muted"
+          }
+        },
+        {
+          "id": "tide-services-cards",
+          "name": "Service cards",
+          "type": "container",
+          "props": {
+            "text": "",
+            "layout": "row",
+            "stackOnMobile": true,
+            "padding": 0,
+            "gap": 12
+          },
+          "children": [
+            {
+              "id": "tide-waterfronts",
+              "name": "Waterfronts card",
+              "type": "card",
+              "props": {
+                "text": "Waterfronts",
+                "description": "Public spaces that stay welcoming as water levels and shorelines change, with safe access to the water.",
+                "size": "large"
+              }
+            },
+            {
+              "id": "tide-trails",
+              "name": "Trails & access card",
+              "type": "card",
+              "props": {
+                "text": "Trails & access",
+                "description": "Boardwalks, overlooks, and paths that bring people closer without disturbing sensitive ground.",
+                "size": "large"
+              }
+            },
+            {
+              "id": "tide-habitat",
+              "name": "Habitat restoration card",
+              "type": "card",
+              "props": {
+                "text": "Habitat restoration",
+                "description": "Planting plans and living shorelines that create room for wildlife and soften the water’s edge.",
+                "size": "large"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide-profile",
+      "name": "Company profile",
+      "type": "container",
+      "props": {
+        "text": "",
+        "layout": "row",
+        "stackOnMobile": true,
+        "padding": 20,
+        "gap": 20
+      },
+      "children": [
+        {
+          "id": "tide-profile-copy",
+          "name": "Studio introduction",
+          "type": "container",
+          "props": {
+            "text": "",
+            "padding": 0,
+            "gap": 12
+          },
+          "children": [
+            {
+              "id": "tide-profile-badge",
+              "name": "About label",
+              "type": "badge",
+              "props": {
+                "text": "About the studio",
+                "tone": "neutral"
+              }
+            },
+            {
+              "id": "tide-profile-title",
+              "name": "About heading",
+              "type": "heading",
+              "props": {
+                "text": "Small studio. Field-first practice.",
+                "headingLevel": "h2"
+              }
+            },
+            {
+              "id": "tide-profile-intro",
+              "name": "About copy",
+              "type": "text",
+              "props": {
+                "text": "We’re a team of landscape designers and ecologists. We start on foot, listening to the people who know the site and observing how water, plants, and visitors move through it."
+              }
+            }
+          ]
+        },
+        {
+          "id": "tide-profile-details",
+          "name": "Studio profile · Results summary",
+          "type": "container",
+          "props": {
+            "text": "",
+            "padding": 0,
+            "gap": 12
+          },
+          "children": [
+            {
+              "id": "tide-profile-details-title",
+              "name": "Studio details heading",
+              "type": "heading",
+              "props": {
+                "text": "How we work",
+                "headingLevel": "h3",
+                "size": "small"
+              }
+            },
+            {
+              "id": "tide-stats",
+              "name": "Studio statistics",
+              "type": "container",
+              "props": {
+                "text": "",
+                "layout": "row",
+                "stackOnMobile": true,
+                "padding": 0,
+                "gap": 10
+              },
+              "children": [
+                {
+                  "id": "tide-disciplines",
+                  "name": "Disciplines statistic",
+                  "type": "statistic",
+                  "props": {
+                    "text": "2",
+                    "description": "Design and ecology",
+                    "tone": "info"
+                  }
+                },
+                {
+                  "id": "tide-phases",
+                  "name": "Project phases statistic",
+                  "type": "statistic",
+                  "props": {
+                    "text": "3",
+                    "description": "Listen, design, deliver",
+                    "tone": "success"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tide-faq",
+      "name": "Project questions · FAQ section",
+      "type": "container",
+      "props": {
+        "text": "",
+        "padding": 24,
+        "gap": 12,
+        "background": "#f4f7f5"
+      },
+      "children": [
+        {
+          "id": "tide-faq-title",
+          "name": "FAQ heading",
+          "type": "heading",
+          "props": {
+            "text": "Before we begin",
+            "headingLevel": "h2"
+          }
+        },
+        {
+          "id": "tide-clients",
+          "name": "Who we work with",
+          "type": "accordion",
+          "props": {
+            "text": "Who do you work with?",
+            "description": "Public agencies, conservation groups, and community organizations planning work on coastal sites."
+          }
+        },
+        {
+          "id": "tide-timing",
+          "name": "When to get in touch",
+          "type": "accordion",
+          "props": {
+            "text": "How early should we reach out?",
+            "description": "As soon as you know the site or the challenge. An early conversation can help shape the scope before design starts."
+          }
+        },
+        {
+          "id": "tide-first-step",
+          "name": "What happens first",
+          "type": "accordion",
+          "props": {
+            "text": "What happens on the first call?",
+            "description": "We talk through your goals, what you know about the site, and which people should be involved. Then we agree on a useful next step."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tide-contact",
+      "name": "Contact · Project inquiry",
+      "type": "container",
+      "props": {
+        "text": "",
+        "padding": 28,
+        "gap": 12
+      },
+      "style": {
+        "base": {
+          "gradient": {
+            "angle": 145,
+            "stops": [
+              {
+                "color": "#f3eddb",
+                "position": 0
+              },
+              {
+                "color": "#e1f1e7",
+                "position": 100
+              }
+            ]
+          }
+        }
+      },
+      "children": [
+        {
+          "id": "tide-contact-title",
+          "name": "Contact heading",
+          "type": "heading",
+          "props": {
+            "text": "Tell us about your site",
+            "headingLevel": "h2",
+            "align": "center"
+          }
+        },
+        {
+          "id": "tide-contact-prompt",
+          "name": "Inquiry prompt",
+          "type": "text",
+          "props": {
+            "text": "Share the location, who uses it, and what you’d like to change.",
+            "align": "center"
+          }
+        },
+        {
+          "id": "tide-contact-address",
+          "name": "Sample email address",
+          "type": "text",
+          "props": {
+            "text": "hello@tideandtimber.example",
+            "align": "center",
+            "size": "large"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@ui-builder/export-web-vue",
+  "version": "0.1.0",
+  "description": "Vue source export adapter for UI Builder projects.",
+  "keywords": [
+    "export",
+    "ui-builder",
+    "vue"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "tsconfig.json",
+    "templates",
+    "!src/generated/"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": {
+        "ui-builder-source": "./src/index.ts",
+        "default": "./dist/index.d.ts"
+      },
+      "import": "./dist/index.js"
+    },
+    "./manifest": {
+      "types": {
+        "ui-builder-source": "./src/manifest.ts",
+        "default": "./dist/manifest.d.ts"
+      },
+      "import": "./dist/manifest.js"
+    }
+  },
+  "scripts": {
+    "build": "ui-builder-compile-templates && tsc -p tsconfig.json --noEmit false --rootDir src --customConditions node",
+    "prepack": "npm run build",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@ui-builder/codegen": "0.1.0",
+    "@ui-builder/export-web-shared": "0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": "^24.15.0"
+  }
+}

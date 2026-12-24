@@ -1,0 +1,23 @@
+{
+  "name": "@ui-builder/vue-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared Vue controls and page runtime for UI Builder integrations.",
+  "exports": {
+    "./extensions": "./extensions.ts",
+    "./icons": "./icons.ts",
+    "./page-runtime": "./page-runtime.ts",
+    "./search": "./search.ts",
+    "./workspace-icon.css": "./workspace-icon.css",
+    "./theme.css": "./theme.css",
+    "./preferences": "./preferences.ts"
+  },
+  "dependencies": {
+    "@ui-builder/core": "0.1.0",
+    "vue": "3.5.47"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}
