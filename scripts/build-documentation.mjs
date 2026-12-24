@@ -83,6 +83,8 @@ if (notices.length) {
   throw new Error(notices.map(({ message }) => message).join('\n'))
 }
 
+delete files['README.md']
+
 if (site === 'technical-docs') {
   files['assets/documentation-shell.js'] = await buildDocumentationShell()
   const documentationStyles = await readFile(
@@ -126,7 +128,6 @@ if (site === 'technical-docs') {
   await addDocumentationEditor(files)
 
   files['builder/technical-docs.json'] = contents
-  files['README.md'] = await readFile(new URL('../docs/site/README.md', import.meta.url), 'utf8')
 }
 
 const entries = Object.entries(files).map(([path, contents]) => [

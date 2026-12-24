@@ -18218,7 +18218,7 @@
                       "name": "Suite ownership",
                       "type": "list",
                       "props": {
-                        "text": "Test an individual package in its `test` folder. Run its workspace test command or use `npm run test:packages` for all packages.\nRun `npm run test:src` for editor state and commands under `src`.\nRun `npm run test:integration` when a change crosses package boundaries or changes an exported file.\nFor a workflow someone uses in the browser, build with `npm run check` and run `npm run test:browser -- --workers=1`.",
+                        "text": "Test an individual package in its `test` folder. Run its workspace test command or use `npm run test:packages` for all packages.\nRun `npm run test:src` for editor state and commands under `src`.\nRun `npm run test:integration` when a change crosses package boundaries or changes an exported file.\nFor a workflow someone uses in the browser, build with `npm run check` and run `npm run test:browser -- --workers=1`.\nFor coverage, install Chromium once with `npx playwright install chromium`, then run `npm run test:coverage`. Open `coverage/index.html` to see which lines the Node and browser tests exercised. GitHub Actions uploads the report and sends `coverage/lcov.info` to SonarQube Cloud.",
                         "listStyle": "bullets"
                       }
                     }
