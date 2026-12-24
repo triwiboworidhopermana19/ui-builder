@@ -35,6 +35,21 @@ test('Website preview matches the HTML and Vue header on mobile and opens the ba
   await expect(home).toHaveCSS('display', 'grid')
   await expect(bag).toHaveAttribute('data-storefront-bag', '')
 
+  // Only the editor parent should be able to request a project render.
+  await home.evaluate((element) => {
+    const browser = element.ownerDocument.defaultView
+
+    return new Promise((resolve) => {
+      browser.addEventListener('message', () => resolve(), { once: true })
+      browser.postMessage(
+        { type: 'ui-builder:website-preview', project: '', pageId: 'home', styles: '' },
+        browser.location.origin,
+      )
+    })
+  })
+
+  await expect(preview.getByRole('alert')).toHaveCount(0)
+
   const headerText = await header.innerText()
   const bagLeft = await leftEdge(bag)
 

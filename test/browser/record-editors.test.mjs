@@ -70,14 +70,17 @@ test('table editor pastes TSV into the draft and saves it', async ({ page }) => 
   const dialog = await openRecordEditor(page, 'table', 'Channel | Sessions\nDirect | 20')
   await expect(dialog.getByRole('button', { name: 'Add column' })).toBeFocused()
 
-  await pasteText(dialog.getByLabel('Column 1 name'), 'Source\tVisits\nDirect\t25\nSearch\t40')
+  await pasteText(
+    dialog.getByLabel('Column 1 name'),
+    '"Traffic\nsource"\tVisits\nDirect\t25\nSearch\t40',
+  )
 
   await expect(dialog.getByLabel('Visits, record 2')).toHaveValue('40')
 
   await dialog.getByRole('button', { name: 'Save data' }).click()
   const table = page.frameLocator('iframe').getByRole('table', { name: 'Traffic sources' })
 
-  await expect(table.getByRole('columnheader', { name: 'Source' })).toBeVisible()
+  await expect(table.getByRole('columnheader', { name: 'Traffic source' })).toBeVisible()
   await expect(table.getByRole('row', { name: 'Search 40' })).toBeVisible()
 })
 

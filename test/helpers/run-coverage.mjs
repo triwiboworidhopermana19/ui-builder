@@ -111,7 +111,11 @@ try {
 
   runNpm(['run', 'assets:publish'], { NODE_V8_COVERAGE: nodeCoverage })
   runNpm(['run', 'build:packages'])
-  await build({ root: projectRoot, plugins: [packageSourceMaps], build: { sourcemap: 'inline' } })
+  await build({
+    root: projectRoot,
+    plugins: [packageSourceMaps],
+    build: { sourcemap: 'inline', minify: false },
+  })
   runNpm(['run', 'test:node'], { NODE_V8_COVERAGE: nodeCoverage })
   runNpm(['run', 'test:browser', '--', '--workers=1'], {
     UI_BUILDER_BROWSER_COVERAGE_DIR: browserCoverage,
