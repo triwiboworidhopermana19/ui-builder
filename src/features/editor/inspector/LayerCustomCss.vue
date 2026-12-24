@@ -24,7 +24,8 @@ const error = computed(() => {
 
   const invalid = parsed.entries.find(
     ([property, value]) =>
-      !property.startsWith('--') && !CSS.supports(property, value.replace(/\s*!important$/i, '')),
+      !property.startsWith('--') &&
+      !CSS.supports(property, value.replace(/!important$/i, '').trimEnd()),
   )
 
   if (invalid) {

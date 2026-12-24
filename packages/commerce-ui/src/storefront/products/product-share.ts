@@ -23,7 +23,7 @@ export async function createProductShareUrl({ product, node, brand }: ProductSha
   const encoded = btoa(String.fromCharCode(...bytes))
     .replaceAll('+', '-')
     .replaceAll('/', '_')
-    .replace(/=+$/, '')
+    .replaceAll('=', '')
   if (encoded.length > maxEncodedLength) throw new Error(shareSizeError)
 
   const url = new URL(window.location.href)

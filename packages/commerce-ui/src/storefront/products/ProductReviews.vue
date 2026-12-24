@@ -14,7 +14,12 @@ const page = ref(1)
 const helpful = ref(new Set<string>())
 const pageSize = 3
 const topics = computed(() =>
-  [...new Set(props.reviews.flatMap(({ props }) => props.reviewTopic?.trim() || []))].sort(),
+  [...new Set(props.reviews.flatMap(({ props }) => props.reviewTopic?.trim() || []))].sort(
+    (a, b) => {
+      if (a === b) return 0
+      return a < b ? -1 : 1
+    },
+  ),
 )
 const summary = computed(() => summarizeProductReviews(props.reviews))
 function reviewStyles(review: LayoutNode) {

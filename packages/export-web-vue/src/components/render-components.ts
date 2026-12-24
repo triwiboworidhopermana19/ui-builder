@@ -83,7 +83,12 @@ function renderAttributes(node: ElementNode, path: string, owner?: Variant) {
   }
 
   return [...keys]
-    .sort()
+    .sort((left, right) => {
+      if (left === right) {
+        return 0
+      }
+      return left < right ? -1 : 1
+    })
     .map((key) => {
       if (active && key === 'aria-current') {
         return binding(key, `${active} ? 'page' : undefined`)

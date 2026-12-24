@@ -68,6 +68,8 @@ async function pasteText(locator, text) {
 
 test('table editor pastes TSV into the draft and saves it', async ({ page }) => {
   const dialog = await openRecordEditor(page, 'table', 'Channel | Sessions\nDirect | 20')
+  await expect(dialog.getByRole('button', { name: 'Add column' })).toBeFocused()
+
   await pasteText(dialog.getByLabel('Column 1 name'), 'Source\tVisits\nDirect\t25\nSearch\t40')
 
   await expect(dialog.getByLabel('Visits, record 2')).toHaveValue('40')
@@ -81,6 +83,7 @@ test('table editor pastes TSV into the draft and saves it', async ({ page }) => 
 
 test('chart editor reports invalid workbook values and keeps the draft open', async ({ page }) => {
   const dialog = await openRecordEditor(page, 'chart', 'Direct | 20')
+  await expect(dialog.getByRole('button', { name: 'Add record' })).toBeFocused()
 
   const [chooser] = await Promise.all([
     page.waitForEvent('filechooser'),

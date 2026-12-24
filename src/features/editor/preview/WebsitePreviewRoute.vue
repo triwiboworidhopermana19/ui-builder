@@ -38,12 +38,8 @@ function handleKey(event: KeyboardEvent) {
   }
 }
 
-async function receive(event: MessageEvent<unknown>) {
-  if (event.source !== window.parent || event.origin !== location.origin) {
-    return
-  }
-
-  const request = readWebsitePreviewRequest(event.data)
+async function renderProject(message: unknown) {
+  const request = readWebsitePreviewRequest(message)
 
   if (!request) {
     return
@@ -80,7 +76,11 @@ async function receive(event: MessageEvent<unknown>) {
 }
 
 function handleMessage(event: MessageEvent<unknown>) {
-  void receive(event)
+  if (event.origin !== location.origin || event.source !== window.parent) {
+    return
+  }
+
+  void renderProject(event.data)
 }
 
 watch(

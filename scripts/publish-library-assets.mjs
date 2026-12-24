@@ -64,7 +64,12 @@ const packageNames = Object.keys({
   ...dependencies,
   ...devDependencies,
   ...optionalDependencies,
-}).sort()
+}).sort((left, right) => {
+  if (left === right) {
+    return 0
+  }
+  return left < right ? -1 : 1
+})
 const directories = collectDirectories(packageNames)
 
 for (const [name, { source }] of directories) {

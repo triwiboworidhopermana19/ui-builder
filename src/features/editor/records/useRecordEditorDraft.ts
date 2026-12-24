@@ -117,7 +117,9 @@ export function useRecordEditorDraft(
         const columnIndex = startColumn + cellIndex
 
         if (rowIndex === -1) {
-          columns.value[columnIndex].label = value.replace(/\s*\n\s*/g, ' ')
+          columns.value[columnIndex].label = value.replace(/\s+/g, (spacing) =>
+            spacing.includes('\n') ? ' ' : spacing,
+          )
         } else {
           records.value[rowIndex].cells[columnIndex] = value
         }

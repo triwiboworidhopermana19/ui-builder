@@ -23,9 +23,14 @@ export function renderProductReviews(
 
   const { scores, average } = summarizeProductReviews(reviews)
 
-  const topics = [
-    ...new Set(reviews.flatMap(({ props }) => props.reviewTopic?.trim() || [])),
-  ].sort()
+  const topics = [...new Set(reviews.flatMap(({ props }) => props.reviewTopic?.trim() || []))].sort(
+    (left, right) => {
+      if (left === right) {
+        return 0
+      }
+      return left < right ? -1 : 1
+    },
+  )
 
   const count = `${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}`
 

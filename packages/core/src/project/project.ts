@@ -11,8 +11,9 @@ export {
   readProjectJson,
 } from './project-restore.ts'
 
-export function createProject(layout: LayoutDocument = { version: 1, nodes: [] }): BuilderProject {
-  const home = { ...layout, id: 'home', name: 'Home', slug: 'home' }
+export function createProject(layout?: LayoutDocument): BuilderProject {
+  const initialLayout: LayoutDocument = layout === undefined ? { version: 1, nodes: [] } : layout
+  const home = { ...initialLayout, id: 'home', name: 'Home', slug: 'home' }
 
   return {
     version: 2,

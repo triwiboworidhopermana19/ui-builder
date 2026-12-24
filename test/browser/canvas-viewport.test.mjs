@@ -21,7 +21,7 @@ test('canvas zoom, keyboard pan, fit and focus work together', async ({ page }) 
   await expect(zoom).toHaveText(fitZoom)
 
   const roamButton = canvas.getByRole('button', { name: 'Free roam', exact: true })
-  await roamButton.click()
+  await roamButton.press('Enter')
   const surface = canvas.getByRole('region', { name: 'Free roam canvas' })
 
   await expect(surface).toBeFocused()

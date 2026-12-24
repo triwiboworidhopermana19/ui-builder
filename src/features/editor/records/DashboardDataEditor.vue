@@ -144,7 +144,6 @@ function saveRecords() {
       <button
         type="button"
         class="toolbar-button flex items-center gap-1 text-sm"
-        autofocus
         @click="addRecord"
         @paste="pasteRecords($event)"
       >

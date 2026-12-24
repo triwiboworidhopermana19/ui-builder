@@ -108,7 +108,12 @@ async function clearFilters() {
 
   await nextTick()
 
-  const focusTarget = statusFilters.value?.querySelector('button') ?? tableGrid.value
+  const sortControls = tableGrid.value?.querySelectorAll<HTMLElement>(
+    '.record-sort select, .data-table-sort',
+  )
+  const focusTarget =
+    statusFilters.value?.querySelector('button') ??
+    Array.from(sortControls ?? []).find((control) => control.getClientRects().length)
   focusTarget?.focus()
 }
 
@@ -258,7 +263,6 @@ const emptyMessage = computed(() => {
       v-if="sortedRows.length"
       ref="tableGrid"
       class="data-table-grid"
-      tabindex="0"
       role="region"
       :aria-labelledby="captionId"
     >
@@ -300,7 +304,6 @@ const emptyMessage = computed(() => {
             <td
               v-for="(cell, column) in row"
               :key="column"
-              role="cell"
               :data-primary="column === primaryColumn ? '' : undefined"
               :data-numeric="numericColumns[column] ? '' : undefined"
               :data-date="isoDate.test(cell) ? '' : undefined"

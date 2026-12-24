@@ -24,7 +24,7 @@ const fieldKeys = Object.keys(fields) as DeliveryField[]
 
 export const deliveryFields = fieldKeys.map((key) => ({ key, ...fields[key] }))
 
-const deliveryEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const deliveryEmailPattern = /^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/
 
 function requiredDeliveryText(field: DeliveryField) {
   return v.pipe(v.string(), v.trim(), v.nonEmpty(), v.maxLength(fields[field].max))

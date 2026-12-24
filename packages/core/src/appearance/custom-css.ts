@@ -85,6 +85,23 @@ const allowedFunctions = new Set([
   'steps',
 ])
 
+const cssValueWordPattern = /([\w-]+)(\s*\()?/g
+const leadingNonLetters = /^[\d_-]+/
+
+function findUnavailableFunction(value: string) {
+  // Consume each word so the matcher never retries from the middle of a word.
+  for (const [, word, openingParen] of value.matchAll(cssValueWordPattern)) {
+    if (!openingParen) {
+      continue
+    }
+
+    const name = word.replace(leadingNonLetters, '')
+    if (name && !allowedFunctions.has(name.toLowerCase())) {
+      return name
+    }
+  }
+}
+
 export function parseCustomCss(source: string) {
   if (source.length > maxCustomCssLength) {
     return { error: 'Use 5,000 characters or fewer.' }
@@ -112,10 +129,9 @@ export function parseCustomCss(source: string) {
       return { error: 'Use property: value; for each declaration.' }
     }
 
-    for (const [, name] of value.matchAll(/([a-z][\w-]*)\s*\(/gi)) {
-      if (!allowedFunctions.has(name.toLowerCase())) {
-        return { error: `The ${name}() function is unavailable in layer CSS.` }
-      }
+    const unavailableFunction = findUnavailableFunction(value)
+    if (unavailableFunction) {
+      return { error: `The ${unavailableFunction}() function is unavailable in layer CSS.` }
     }
 
     entries.push([property.startsWith('--') ? property : property.toLowerCase(), value])

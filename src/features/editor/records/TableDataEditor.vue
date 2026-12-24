@@ -59,8 +59,9 @@ const rowLabel = computed(() =>
 const dialog = useTemplateRef<InstanceType<typeof RecordEditorDialog>>('dialog')
 const table = useTemplateRef<HTMLTableElement>('table')
 
-function open() {
+async function open() {
   resetDraft()
+  await nextTick()
   dialog.value?.open()
 }
 
@@ -117,7 +118,6 @@ function save() {
           v-if="kind === 'table'"
           type="button"
           class="toolbar-button flex items-center gap-1 text-sm"
-          autofocus
           @click="addColumn"
         >
           <WorkspaceIcon name="plus" /> Add column
@@ -126,7 +126,6 @@ function save() {
           type="button"
           class="toolbar-button flex items-center gap-1 text-sm"
           :disabled="columns.length === 0"
-          :autofocus="kind !== 'table'"
           @click="addRecord"
           @paste="pasteCells($event, records.length, 0, true)"
         >

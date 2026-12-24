@@ -136,10 +136,9 @@ export function useBuilderEditor(initialProject?: BuilderProject) {
     }
   }
 
-  function insertLibraryItem(
-    item: LibraryItem,
-    target: DropTarget = { index: layout.value.nodes.length },
-  ) {
+  function insertLibraryItem(item: LibraryItem, target?: DropTarget) {
+    target ??= { index: layout.value.nodes.length }
+
     if (mainEdit.value) {
       if (item.kind === 'reusable') {
         return

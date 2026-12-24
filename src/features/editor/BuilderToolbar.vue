@@ -287,6 +287,7 @@ defineExpose({
           <input
             ref="importInput"
             type="file"
+            aria-label="Project JSON file"
             accept=".json,application/json"
             hidden
             @change="emit('import', $event)"

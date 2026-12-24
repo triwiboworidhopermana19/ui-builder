@@ -177,7 +177,7 @@ function insertIntoWebsite(event: DragEvent) {
         class="workspace-free-roam"
         :class="{ 'is-panning': pointer }"
         role="region"
-        tabindex="0"
+        tabindex="-1"
         aria-label="Free roam canvas"
         aria-describedby="free-roam-instructions"
         @wheel="navigateWheel"
