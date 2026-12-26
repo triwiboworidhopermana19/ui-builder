@@ -5,11 +5,10 @@ import { join } from 'node:path'
 
 const coverageDirectory = process.env.UI_BUILDER_BROWSER_COVERAGE_DIR
 
-function isAppScript({ url, source }, appAssets) {
+function isMappedScript({ url, source }, origin) {
   const script = URL.parse(url)
   return (
-    script?.origin === appAssets.origin &&
-    script.pathname.startsWith(appAssets.pathname) &&
+    script?.origin === origin &&
     script.pathname.endsWith('.js') &&
     source?.includes('\n//# sourceMappingURL=data:')
   )
@@ -20,20 +19,20 @@ export { expect }
 export const test = coverageDirectory
   ? base.extend({
       page: async ({ page, baseURL }, use) => {
-        const appAssets = new URL('/assets/', baseURL)
+        const { origin } = new URL(baseURL)
         await page.coverage.startJSCoverage({ resetOnNavigation: false })
 
         try {
           await use(page)
         } finally {
           const entries = await page.coverage.stopJSCoverage()
-          const appEntries = entries.filter((entry) => isAppScript(entry, appAssets))
+          const mappedScripts = entries.filter((entry) => isMappedScript(entry, origin))
 
-          if (appEntries.length) {
+          if (mappedScripts.length) {
             await mkdir(coverageDirectory, { recursive: true })
             await writeFile(
               join(coverageDirectory, `${randomUUID()}.json`),
-              JSON.stringify(appEntries),
+              JSON.stringify(mappedScripts),
             )
           }
         }

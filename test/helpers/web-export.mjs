@@ -1,8 +1,15 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { dirname, extname, join, relative } from 'node:path'
 import { build } from 'vite'
+import { addDocumentationEditor } from '../../scripts/build-docs-editor.mjs'
 
 const assetTypes = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }
+
+export function buildDocumentationEditor(files) {
+  return addDocumentationEditor(files, {
+    coverage: Boolean(process.env.UI_BUILDER_BROWSER_COVERAGE_DIR),
+  })
+}
 
 export async function writeExportFiles(files, root) {
   await Promise.all(

@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '../helpers/browser-coverage.mjs'
-import { addDocumentationEditor } from '../../scripts/build-docs-editor.mjs'
-import { openExport } from '../helpers/web-export.mjs'
+import { buildDocumentationEditor, openExport } from '../helpers/web-export.mjs'
 
 test('the technical guide uses the published presentation in the editable canvas', async ({
   page,
@@ -13,7 +12,7 @@ test('the technical guide uses the published presentation in the editable canvas
   )
   const files = { 'builder/technical-docs.json': project }
 
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files, 'builder/index.html?project=technical-docs')
 
   await expect(page.getByRole('combobox', { name: 'Page' })).toHaveValue('home')

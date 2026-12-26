@@ -1,14 +1,14 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { strFromU8, unzipSync } from 'fflate'
 import { expect, test } from '../helpers/browser-coverage.mjs'
-import { addDocumentationEditor } from '../../scripts/build-docs-editor.mjs'
 import { addDocumentationPlaygrounds } from '../../scripts/build-docs-playground.mjs'
 import {
   buildDocumentationShell,
   renderDocumentationCode,
 } from '../../scripts/build-docs-shell.mjs'
-import { openExport, writeExportFiles } from '../helpers/web-export.mjs'
+import { buildDocumentationEditor, openExport, writeExportFiles } from '../helpers/web-export.mjs'
 
 async function expectSpotlightAt(dialog, control) {
   const guide = dialog.locator('.docs-editor-walkthrough')
@@ -206,7 +206,7 @@ test('the documentation editor changes and resets an example without changing it
 
   await page.setViewportSize({ width: 1280, height: 800 })
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
   await page.getByRole('button', { name: 'Mobile', exact: true }).click()
   await page.getByRole('button', { name: 'Try in Builder' }).click()
@@ -269,6 +269,9 @@ test('the documentation editor changes and resets an example without changing it
   await workspace.getByRole('button', { name: 'Undo', exact: true }).click()
   await expect(heading).toHaveText('An edited heading')
 
+  const desktop = workspace.getByRole('button', { name: 'Desktop', exact: true })
+  await desktop.click()
+  await expect(desktop).toHaveAttribute('aria-pressed', 'true')
   const mobile = workspace.getByRole('button', { name: 'Mobile', exact: true })
   await mobile.click()
   await expect(mobile).toHaveAttribute('aria-pressed', 'true')
@@ -344,7 +347,7 @@ test('the configured editor shows only the requested panel tabs', async ({ page,
   }
 
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
   await page.getByRole('button', { name: 'Try in Builder' }).click()
 
@@ -377,7 +380,7 @@ test('Library guide links focus the matching insert action in the live editor', 
   }
 
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
 
   await expect(page.getByRole('button', { name: 'Try in Builder' })).toBeVisible()
@@ -431,7 +434,7 @@ for (const width of [1440, 390]) {
 
     await page.setViewportSize({ width, height: width === 390 ? 667 : 844 })
     await addDocumentationPlaygrounds(files)
-    await addDocumentationEditor(files)
+    await buildDocumentationEditor(files)
     await openExport(page, baseURL, files)
     await page.getByRole('button', { name: 'Try in Builder' }).click()
 
@@ -529,7 +532,7 @@ test('the Code panel walkthrough follows the newly added layer and starts over o
 
   await page.setViewportSize({ width: 390, height: 844 })
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
   await page.getByRole('button', { name: 'Try in Builder' }).click()
 
@@ -582,7 +585,7 @@ test('the mobile FAQ walkthrough guides each edit in the same workspace', async 
 
   await page.setViewportSize({ width: 390, height: 844 })
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
   await page.getByRole('button', { name: 'Try in Builder' }).click()
 
@@ -644,7 +647,7 @@ test('the Stock notice guide lets readers insert, edit, and save a registered co
   }
 
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
   await page.getByRole('link', { name: 'Find Stock notice in Library' }).click()
 
@@ -712,7 +715,7 @@ test('inline Stock notice links open and highlight each field in the Builder', a
   }
 
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
 
   await expect(page.getByRole('link', { name: 'Library → Elements', exact: true })).toHaveAttribute(
@@ -758,7 +761,7 @@ test('walkthrough links open a guided editor at the named control', async ({ pag
   }
 
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
 
   const example = page.getByRole('region', { name: 'Live example' })
@@ -831,7 +834,7 @@ test('prose on a chapter without a playground formats code and links to Builder 
   }
 
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
 
   expect(files['index.html']).toContain('<code class="docs-inline-code">inventoryDefinition</code>')
@@ -862,9 +865,16 @@ test('prose on a chapter without a playground formats code and links to Builder 
 
   await close.click()
   await page.getByRole('link', { name: 'Skeleton loader', exact: true }).click()
-  await expect(
-    workspace.getByRole('checkbox', { name: 'Skeleton loader', exact: true }),
-  ).toBeFocused()
+  const skeleton = workspace.getByRole('checkbox', { name: 'Skeleton loader', exact: true })
+  await expect(skeleton).toBeFocused()
+  await skeleton.check()
+
+  await playground.getByRole('button', { name: 'Next', exact: true }).click()
+  const showLoading = workspace.getByRole('checkbox', { name: 'Show loading states' })
+  await expect(showLoading).toBeFocused()
+  await showLoading.check()
+  const preview = workspace.frameLocator('iframe[title="Page preview"]')
+  await expect(preview.locator('[aria-busy="true"]').first()).toBeVisible()
 })
 
 test('documentation links focus layer properties and toolbar controls without editing the example', async ({
@@ -884,7 +894,7 @@ test('documentation links focus layer properties and toolbar controls without ed
   }
 
   await addDocumentationPlaygrounds(files)
-  await addDocumentationEditor(files)
+  await buildDocumentationEditor(files)
   await openExport(page, baseURL, files)
 
   await page.getByRole('link', { name: 'Change the destination' }).click()
@@ -921,4 +931,56 @@ test('documentation links focus layer properties and toolbar controls without ed
     'aria-disabled',
     'true',
   )
+})
+
+test('the export walkthrough can reopen the dialog and download the prepared site', async ({
+  page,
+  baseURL,
+}) => {
+  const files = {
+    'index.html':
+      '<!doctype html><html><head></head><body><section data-anchor="example-export"></section></body></html>',
+  }
+
+  await addDocumentationPlaygrounds(files)
+  await buildDocumentationEditor(files)
+  await openExport(page, baseURL, files)
+  await page.getByRole('button', { name: 'Try in Builder' }).click()
+
+  const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+  const next = playground.getByRole('button', { name: 'Next', exact: true })
+  const dialog = workspace.getByRole('dialog', { name: 'Export project' })
+
+  await workspace.getByRole('button', { name: 'Preview', exact: true }).click()
+  const website = workspace.frameLocator('iframe[title="Website preview"]')
+  const disclosure = website.getByText('What belongs to this container?', { exact: true })
+  await disclosure.click()
+
+  await next.click()
+  await expect(dialog.getByRole('heading', { name: 'Project checks' })).toBeFocused()
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click()
+
+  await next.click()
+  const prepare = dialog.getByRole('button', { name: 'Prepare export' })
+  await expect(prepare).toBeFocused()
+
+  await next.click()
+  await expect(playground.getByRole('button', { name: 'Done', exact: true })).toBeVisible()
+  await expect(prepare).toBeFocused()
+  await playground.getByRole('button', { name: 'Back', exact: true }).click()
+  await prepare.click()
+
+  const downloadButton = dialog.getByRole('button', { name: 'Download ZIP' })
+  await expect(downloadButton).toBeEnabled()
+  await downloadButton.press('Escape')
+  await expect(dialog).toBeHidden()
+
+  await next.click()
+  await expect(downloadButton).toBeFocused()
+  const [download] = await Promise.all([page.waitForEvent('download'), downloadButton.click()])
+
+  const archive = unzipSync(await readFile(await download.path()))
+  expect(strFromU8(archive['index.html'])).toContain('What belongs to this container?')
+  await expect(dialog).toBeHidden()
 })

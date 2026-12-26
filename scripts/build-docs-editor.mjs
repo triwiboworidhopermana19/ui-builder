@@ -6,7 +6,7 @@ import { build } from 'vite'
 const editorRoot = new URL('../docs/site/editor/', import.meta.url)
 const publicRoot = new URL('../public/', import.meta.url)
 
-export async function addDocumentationEditor(files) {
+export async function addDocumentationEditor(files, { coverage = false } = {}) {
   const bundle = await build({
     configFile: fileURLToPath(new URL('../vite.config.ts', import.meta.url)),
     root: fileURLToPath(editorRoot),
@@ -18,7 +18,12 @@ export async function addDocumentationEditor(files) {
         './host-extensions': fileURLToPath(new URL('host-extensions.ts', editorRoot)),
       },
     },
-    build: { license: true, write: false },
+    build: {
+      license: true,
+      write: false,
+      sourcemap: coverage ? 'inline' : false,
+      minify: coverage ? false : undefined,
+    },
   })
 
   for (const { output } of Array.isArray(bundle) ? bundle : [bundle]) {
