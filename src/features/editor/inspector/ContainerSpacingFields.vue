@@ -5,9 +5,7 @@ const spacingKeys = ['gap', 'padding'] as const
 type SpacingKey = (typeof spacingKeys)[number]
 type ContainerSpacing = Pick<ContainerProps, SpacingKey>
 
-const props = withDefaults(defineProps<{ settings: ContainerSpacing; paddingLabel?: string }>(), {
-  paddingLabel: 'Content padding',
-})
+const props = defineProps<{ settings: ContainerSpacing }>()
 const emit = defineEmits<{ change: [spacing: Partial<ContainerSpacing>] }>()
 
 function changeSpacing(event: Event, key: SpacingKey) {
@@ -26,7 +24,7 @@ function changeSpacing(event: Event, key: SpacingKey) {
 <template>
   <div class="style-pair container-spacing">
     <label v-for="key in spacingKeys" :key="key" class="style-field">
-      <span>{{ key === 'gap' ? 'Gap' : paddingLabel }}</span>
+      <span>{{ key === 'gap' ? 'Gap' : 'Content padding' }}</span>
       <span class="style-input">
         <input
           type="number"

@@ -21,9 +21,8 @@ test('a blank page starts with blocks in a single workspace', async ({ page }) =
   const sectionContent = properties.getByText('Section content', { exact: true })
   const body = properties.locator('.workspace-inspector-body')
   const bodyWidth = await body.evaluate((element) => element.clientWidth)
-  for (const header of [properties.getByRole('heading', { name: 'Spacing' }), sectionContent]) {
-    expect((await header.boundingBox()).width).toBeCloseTo(bodyWidth, 0)
-  }
+  expect((await sectionContent.boundingBox()).width).toBeCloseTo(bodyWidth, 0)
+  await expect(properties.getByRole('heading', { name: 'Spacing', exact: true })).toHaveCount(0)
 
   await sectionContent.click()
   await properties.getByRole('button', { name: 'Headline', exact: true }).click()
@@ -68,19 +67,24 @@ test('section content lets you edit a photo and its alt text', async ({ page }) 
   )
 })
 
-test('spacing in Content preserves responsive overrides from Design', async ({ page }) => {
+test('spacing is edited in Design and preserves responsive overrides', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Add Hero section', exact: true }).click()
   const properties = page.getByRole('region', { name: 'Properties', exact: true })
   const content = properties.getByRole('button', { name: 'Content', exact: true })
   const design = properties.getByRole('button', { name: 'Design', exact: true })
   const margin = properties.getByRole('spinbutton', { name: 'Margin on all sides' })
-  const padding = properties.getByRole('spinbutton', { name: 'Padding', exact: true })
+  const padding = properties.getByRole('spinbutton', { name: 'Content padding', exact: true })
   const gap = properties.getByRole('spinbutton', { name: 'Gap', exact: true })
+  const scope = properties.getByRole('combobox', { name: 'Apply styles to' })
   const canvas = page.frameLocator('iframe[title="Page canvas"]')
   const section = canvas.locator('[data-component="container"]')
   const contents = canvas.getByRole('list', { name: 'Container contents' })
 
+  await expect(margin).toHaveCount(0)
+  await expect(gap).toHaveCount(0)
+  await design.click()
+  await properties.getByText('Container settings', { exact: true }).click()
   await expect(padding).toHaveValue('24')
   await margin.fill('16')
   await margin.press('Tab')
@@ -92,16 +96,14 @@ test('spacing in Content preserves responsive overrides from Design', async ({ p
   await expect(contents).toHaveCSS('padding-top', '32px')
   await expect(contents).toHaveCSS('gap', '0px')
 
-  await design.click()
   await expect(margin).toHaveValue('16')
-  await properties.getByText('Container settings', { exact: true }).click()
-  await expect(properties.getByRole('spinbutton', { name: 'Content padding' })).toHaveValue('32')
+  await expect(padding).toHaveValue('32')
   await expect(gap).toHaveValue('0')
-  await properties.getByRole('combobox', { name: 'Apply styles to' }).selectOption('mobile')
+  await scope.selectOption('mobile')
   await margin.fill('7')
   await margin.press('Tab')
 
-  await content.click()
+  await scope.selectOption('base')
   await expect(margin).toHaveValue('16')
   await margin.fill('20')
   await margin.press('Tab')
@@ -109,9 +111,12 @@ test('spacing in Content preserves responsive overrides from Design', async ({ p
   await page.getByRole('button', { name: 'Desktop', exact: true }).click()
   await expect(section).toHaveCSS('margin-top', '20px')
 
+  await content.click()
   await properties.getByText('Section content', { exact: true }).click()
   await properties.getByRole('button', { name: 'Headline', exact: true }).click()
   const headingPadding = properties.getByRole('spinbutton', { name: 'Padding on all sides' })
+  await expect(headingPadding).toHaveCount(0)
+  await design.click()
   await headingPadding.fill('8')
   await headingPadding.press('Tab')
   await expect(canvas.locator('[data-component="heading"] .block-preview')).toHaveCSS(

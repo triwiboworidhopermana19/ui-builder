@@ -1787,7 +1787,7 @@
                       "name": "Add sections and edit properties",
                       "type": "text",
                       "props": {
-                        "text": "Find ready-made sections under Library → Blocks. Select a layer and open Properties to edit its content and adjust margin, padding, and gap. Use Design for responsive styles or Actions to set what a button does."
+                        "text": "Find ready-made sections under Library → Blocks. Select a layer and open Properties to edit its content. Use Design to adjust spacing and responsive styles, or Actions to set what a button does."
                       }
                     }
                   ]

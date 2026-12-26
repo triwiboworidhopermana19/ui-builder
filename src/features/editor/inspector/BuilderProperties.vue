@@ -15,9 +15,7 @@ import type { PageUsage } from '../library/project-usage'
 import BuilderInteractions from './BuilderInteractions.vue'
 import ComponentProperties from './ComponentProperties.vue'
 import ContainerProperties from './ContainerProperties.vue'
-import ContainerSpacingFields from './ContainerSpacingFields.vue'
 import LayerCustomCss from './LayerCustomCss.vue'
-import LayerSpacingField from './LayerSpacingField.vue'
 import LayerStyleInspector from './LayerStyleInspector.vue'
 import PropertySelection from './PropertySelection.vue'
 import RecordDetailsProperties from './RecordDetailsProperties.vue'
@@ -241,35 +239,6 @@ defineExpose({ focusDesign, focusHeading })
             @show-actions="tab = 'actions'"
           />
         </div>
-        <section
-          :key="selectedNode.id"
-          class="inspector-sections style-section"
-          aria-labelledby="layer-spacing"
-        >
-          <h3 id="layer-spacing" class="style-section-label">Spacing</h3>
-          <div class="style-section-content">
-            <div class="style-pair">
-              <LayerSpacingField
-                label="Margin"
-                :class="{ 'style-field-wide': selectedNode.type === 'container' }"
-                :value="selectedNode.style?.base?.margin"
-                @change="emit('updateLayerStyle', 'base', { margin: $event })"
-              />
-              <LayerSpacingField
-                v-if="selectedNode.type !== 'container'"
-                label="Padding"
-                :value="selectedNode.style?.base?.padding"
-                @change="emit('updateLayerStyle', 'base', { padding: $event })"
-              />
-            </div>
-            <ContainerSpacingFields
-              v-if="selectedNode.type === 'container'"
-              :settings="selectedNode.props"
-              padding-label="Padding"
-              @change="emit('updateContainerStyle', $event)"
-            />
-          </div>
-        </section>
         <details
           v-if="sectionContent.length"
           :key="`content-${selectedNode.id}`"
