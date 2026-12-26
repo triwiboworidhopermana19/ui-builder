@@ -290,6 +290,6 @@ function clearSearch(event: KeyboardEvent) {
 }
 
 .library-views :deep(.dock-tabs-track .workspace-button) {
-  padding-inline: 0.375rem;
+  padding-inline: 0.25rem;
 }
 </style>
