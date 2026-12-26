@@ -45,6 +45,10 @@ test('Vue routes generated catalog products through one page with a named catalo
 test('HTML catalog products share an editable page and a local catalog script', async () => {
   const { files } = await exportEditorProject(pasarSela, createHtmlAdapter(webResources))
 
+  assert.ok(files['serve.json'], 'Include configuration for serving the extracted HTML export')
+  const serveConfig = JSON.parse(files['serve.json'])
+  assert.equal(serveConfig.cleanUrls, false)
+  assert.deepEqual(serveConfig.rewrites, [{ source: '/', destination: '/index.html' }])
   assert.deepEqual(
     Object.keys(files).filter((path) => /^product.*\.html$/.test(path)),
     ['product.html'],

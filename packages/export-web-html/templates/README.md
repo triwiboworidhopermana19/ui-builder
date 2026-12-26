@@ -2,6 +2,8 @@
 
 Open `index.html` in a browser. Keep the other pages and the `assets` directory beside it. To deploy the site, publish the extracted directory to a static host.
 
+To preview over HTTP, run `npx serve` in the extracted folder. The included `serve.json` keeps the query strings used by product links.
+
 ## Edit the site
 
 | Path | Contents |

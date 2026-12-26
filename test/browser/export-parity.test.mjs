@@ -336,6 +336,20 @@ test('Pasar Sela category and purchase layouts match Preview in both exports', a
       view.getByText('Tas selempang ringan dengan saku ritsleting untuk membawa barang penting.'),
     ).toBeVisible()
 
+    const related = view.getByRole('region', { name: 'More from the store' })
+    const photos = related.locator('.product-related-card img')
+    await expect(photos).toHaveCount(4)
+    await expect(photos.first()).toHaveCSS('padding', '0px')
+
+    const footer = view.locator(
+      'footer:is([data-anchor="pasar-footer"], [data-section-anchor="pasar-footer"]):visible',
+    )
+    const relatedBox = await related.boundingBox()
+    const footerBox = await footer.boundingBox()
+    expect(footerBox.x).toBeCloseTo(relatedBox.x, 0)
+    expect(footerBox.width).toBeCloseTo(relatedBox.width, 0)
+    expect(footerBox.y - (relatedBox.y + relatedBox.height)).toBeGreaterThanOrEqual(16)
+
     const panel = view.getByRole('complementary', { name: 'Purchase options' })
 
     await expect(panel.getByRole('heading', { name: 'Order this item' })).toBeVisible()

@@ -95,7 +95,7 @@ defineExpose({ focusPage, readScrollPosition, restoreScrollPosition })
         :show-loading="showLoading"
         :viewport-width="width"
       />
-      <div v-if="productFooters.length" class="mt-auto pt-[0.65rem]">
+      <div v-if="productFooters.length" class="product-preview-footer mt-auto pt-[0.65rem]">
         <BuilderCanvasList
           :nodes="productFooters"
           :viewport-width="width"

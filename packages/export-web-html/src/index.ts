@@ -187,6 +187,7 @@ export function createHtmlAdapter(resources: WebExportResources): ExportAdapter 
         'assets/site.css': siteStyles,
         'assets/custom.css': customStyles,
         'README.md': templates['README.md'],
+        'serve.json': templates['serve.json'],
       }
 
       if (layoutStyles) {
