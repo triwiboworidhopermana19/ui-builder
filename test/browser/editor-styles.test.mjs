@@ -1,5 +1,31 @@
 import { expect, test } from '../helpers/browser-coverage.mjs'
 
+test.describe('touch selection', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+
+  test('tapping a canvas layer leaves it visible until Properties is opened', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Add Text', exact: true }).tap()
+
+    const tabs = page.getByRole('group', { name: 'Mobile workspace' })
+    const canvasTab = tabs.getByRole('button', { name: 'Canvas', exact: true })
+    const canvas = page.frameLocator('iframe[title="Page canvas"]')
+    const layer = canvas.locator('[data-component="text"]')
+
+    await layer.tap()
+    await expect(canvasTab).toHaveAttribute('aria-pressed', 'true')
+    await expect(layer).toBeVisible()
+
+    await tabs.getByRole('button', { name: 'Properties', exact: true }).tap()
+    const inspector = page.getByRole('region', { name: 'Properties', exact: true })
+    const text = inspector.getByRole('textbox', { name: 'Text', exact: true })
+    await text.fill('Edited on a phone')
+
+    await canvasTab.tap()
+    await expect(layer.getByText('Edited on a phone', { exact: true })).toBeVisible()
+  })
+})
+
 test('the editor layout and data dialog adapt to desktop, tablet, and mobile widths', async ({
   page,
 }) => {

@@ -3,10 +3,15 @@
     @apply pointer-events-none opacity-0;
   }
 
-  .canvas-item:hover:not(:has(.canvas-item:hover)) > .canvas-node-toolbar,
   .canvas-node-toolbar:focus-within,
   .canvas-node-toolbar-selected {
     @apply pointer-events-auto opacity-100;
+  }
+
+  @media (hover: hover) {
+    .canvas-item:hover:not(:has(.canvas-item:hover)) > .canvas-node-toolbar {
+      @apply pointer-events-auto opacity-100;
+    }
   }
 
   [data-preview-layer],

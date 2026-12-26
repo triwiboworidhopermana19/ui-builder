@@ -12039,10 +12039,10 @@
                     },
                     {
                       "id": "preview-modes-1",
-                      "name": "Select a layer on the canvas to edit it in Properties. Use the eye button labeled Preview to follow links or open disclosures as a visitor would. That preview uses the same web renderer as the HTML and Vue exports.",
+                      "name": "Select a layer on the canvas to edit it in Properties. On a phone, tap the Properties tab after selecting the layer. Use the eye button labeled Preview to follow links or open disclosures as a visitor would. That preview uses the same web renderer as the HTML and Vue exports.",
                       "type": "text",
                       "props": {
-                        "text": "Select a layer on the canvas to edit it in Properties. Use the eye button labeled Preview to follow links or open disclosures as a visitor would. That preview uses the same web renderer as the HTML and Vue exports."
+                        "text": "Select a layer on the canvas to edit it in Properties. On a phone, tap the Properties tab after selecting the layer. Use the eye button labeled Preview to follow links or open disclosures as a visitor would. That preview uses the same web renderer as the HTML and Vue exports."
                       }
                     },
                     {

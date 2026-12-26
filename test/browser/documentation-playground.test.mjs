@@ -318,6 +318,42 @@ test('the documentation editor changes and resets an example without changing it
   await expect(spotlight).toBeHidden()
 })
 
+test.describe('touch selection in the playground', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+
+  test('a tap on the studio text selects it and keeps the canvas open', async ({
+    page,
+    baseURL,
+  }) => {
+    const files = {
+      'index.html': `<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:16px"><section data-anchor="example-editor"></section></body></html>`,
+    }
+    await addDocumentationPlaygrounds(files)
+    await buildDocumentationEditor(files)
+    await openExport(page, baseURL, files)
+    await page.getByRole('button', { name: 'Try in Builder' }).tap()
+
+    const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+    const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+    const tabs = workspace.getByRole('group', { name: 'Mobile workspace' })
+    const canvasTab = tabs.getByRole('button', { name: 'Canvas', exact: true })
+    const propertiesTab = tabs.getByRole('button', { name: 'Properties', exact: true })
+    await expect(propertiesTab).toHaveAttribute('aria-pressed', 'true')
+    await playground.getByRole('button', { name: 'Hide walkthrough' }).tap()
+    await canvasTab.tap()
+
+    const canvas = workspace.frameLocator('iframe[title="Page canvas"]')
+    const intro = 'We design clear, welcoming websites for people doing thoughtful work.'
+    const layer = canvas.locator('[data-component="text"]').filter({ hasText: intro })
+    await layer.tap()
+    await expect(canvasTab).toHaveAttribute('aria-pressed', 'true')
+    await expect(layer).toBeVisible()
+
+    await propertiesTab.tap()
+    await expect(workspace.getByRole('textbox', { name: 'Text', exact: true })).toHaveValue(intro)
+  })
+})
+
 test('the code panel preserves whitespace and renders source as text', async ({
   page,
 }, testInfo) => {

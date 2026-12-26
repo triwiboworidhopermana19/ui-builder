@@ -360,11 +360,18 @@ function openReusableDialog() {
   reusableDialog.value?.open(node.name || componentRegistry[node.type].label)
 }
 
-function selectCanvasLayer(id?: string) {
+function selectWorkspaceLayer(id?: string) {
   selectNode(id)
 
   if (id) {
     dockPanel.value = 'layers'
+  }
+}
+
+function inspectLayer(id?: string) {
+  selectWorkspaceLayer(id)
+
+  if (id) {
     mobilePanel.value = 'properties'
   }
 }
@@ -409,7 +416,7 @@ async function focusLayerGuide(target: LayerGuideTarget) {
       selectWorkspacePage(page.id)
     }
 
-    selectCanvasLayer(layerId)
+    selectWorkspaceLayer(layerId)
   }
 
   mobilePanel.value =
@@ -490,7 +497,7 @@ watch(
 
 async function locateProjectCheck(issue: ProjectCheck) {
   selectWorkspacePage(issue.pageId)
-  selectCanvasLayer(issue.layerId)
+  inspectLayer(issue.layerId)
   layerSearch.value = ''
   inspectorView.value = issue.kind === 'navigation' ? 'actions' : 'content'
   await nextTick()
@@ -506,7 +513,7 @@ function selectComponentCopy() {
   const copy = reusable.selectedReusable.value?.root
 
   if (copy) {
-    selectCanvasLayer(copy.id)
+    inspectLayer(copy.id)
   }
 }
 
@@ -576,7 +583,7 @@ function editPreviewLayer(id: string, editLinked: boolean) {
   }
 
   pickingPreviewLayer.value = false
-  selectCanvasLayer(id)
+  inspectLayer(id)
   previewReturn.value = pauseForLayerEdit()
   layerSearch.value = ''
   inspectorView.value = 'design'
@@ -914,7 +921,7 @@ function updateDashboardData(id: string, source: string) {
           :shared-section-ids="sharedSectionIds"
           :fixed-root="Boolean(mainEdit)"
           :selected-id="selectedId"
-          @select="selectCanvasLayer"
+          @select="selectWorkspaceLayer"
           @move="moveComponent"
           @rename="renameSelectedLayer"
           @duplicate="duplicateFromLayers"
@@ -960,7 +967,7 @@ function updateDashboardData(id: string, source: string) {
         :canvas-message="canvasMessage"
         :dragged-library-item="draggedLibraryItem"
         :editing-main="Boolean(mainEdit)"
-        @select="selectCanvasLayer"
+        @select="selectWorkspaceLayer"
         @navigate="selectWorkspacePage"
         @move="moveComponent"
         @insert="insertLibraryItem"
