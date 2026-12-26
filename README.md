@@ -17,8 +17,6 @@ npm run dev
 
 Open [the local editor](http://127.0.0.1:5173). Run `npm run check` to validate the project.
 
-Use **Library → Template** to start with a storefront, admin dashboard, landing page, company profile, or Indonesian wedding invitation. Use **Blocks** to add a ready-made section and **Elements** to add one layer. Select a layer to edit its content and spacing in **Properties**. Use **Design** for responsive styling and **Actions** to set what a button does.
-
 ## Documentation
 
 The [technical documentation](https://ui-builder-docs.vercel.app/) covers editing pages, building components, and exporting sites. It includes interactive examples you can open in the Builder.
