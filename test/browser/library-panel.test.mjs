@@ -75,7 +75,9 @@ test('Library tabs fit on tablet and block insertion preserves history', async (
   const library = page.getByRole('region', { name: 'Library', exact: true })
   const tabs = library.getByRole('group', { name: 'Library view' })
 
-  await expect(tabs.getByRole('button', { name: 'Elements' })).toBeVisible()
+  for (const name of ['Elements', 'Blocks', 'Template']) {
+    await expect(tabs.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 0.98 })
+  }
   await expect(tabs.getByRole('button', { name: 'Scroll Library tabs right' })).toBeHidden()
 
   await tabs.getByRole('button', { name: 'Blocks', exact: true }).press('Enter')

@@ -289,7 +289,15 @@ function clearSearch(event: KeyboardEvent) {
   border-radius: 0.625rem;
 }
 
+.library-views :deep(.dock-tabs-track) {
+  width: 100%;
+}
+
 .library-views :deep(.dock-tabs-track .workspace-button) {
+  min-width: 0;
+  flex: 1;
   padding-inline: 0.25rem;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 </style>
