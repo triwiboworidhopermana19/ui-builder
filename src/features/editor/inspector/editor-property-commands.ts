@@ -32,19 +32,28 @@ export function createEditorPropertyCommands({
     session
 
   function updateSelectedField(key: EditorField['key'], value: string | boolean) {
+    updateSelectedFields({ [key]: value })
+  }
+
+  function updateSelectedFields(changes: Record<string, string | boolean>) {
     const node = selectedNode.value
+    const keys = Object.keys(changes)
 
-    if (!node || isCatalogField(key)) {
+    if (!node || keys.some(isCatalogField)) {
       return
     }
 
-    const next = readBlockProps(node.type, { ...node.props, [key]: value }, editorExtensions)
+    const next = readBlockProps(node.type, { ...node.props, ...changes }, editorExtensions)
 
-    if (!next || node.props[key] === next[key]) {
+    if (!next || keys.every((key) => node.props[key] === next[key])) {
       return
     }
 
-    const field = componentRegistry[node.type].fields.find((entry) => entry.key === key)
+    const [key] = keys
+    const field =
+      keys.length === 1
+        ? componentRegistry[node.type].fields.find((entry) => entry.key === key)
+        : undefined
     const editsText = field?.control === 'text' || field?.control === 'textarea'
     recordFieldChange(node.id, key, editsText)
     Object.assign(node.props, next)
@@ -184,6 +193,7 @@ export function createEditorPropertyCommands({
 
   return {
     updateSelectedField,
+    updateSelectedFields,
     updateContainerStyle,
     updateLayerStyle,
     renameSelectedLayer,

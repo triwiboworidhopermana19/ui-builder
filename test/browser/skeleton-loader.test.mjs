@@ -41,6 +41,7 @@ test('any container can show a saved loading state', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Layers', exact: true }).click()
   await page.getByRole('button', { name: /^Loading card Container/ }).click()
+  await page.getByRole('button', { name: 'Design', exact: true }).click()
   await page.getByText('Container settings', { exact: true }).click()
   await page.getByRole('checkbox', { name: 'Skeleton loader' }).check()
 

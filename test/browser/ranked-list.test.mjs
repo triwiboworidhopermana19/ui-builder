@@ -5,6 +5,7 @@ test('ranked lists insert from the Library and remain readable in a mobile previ
 }) => {
   await page.goto('/')
   const library = page.getByRole('region', { name: 'Library', exact: true })
+  await library.getByRole('button', { name: 'Elements', exact: true }).click()
   await library.getByRole('searchbox', { name: 'Search library' }).fill('Ranked list')
   const add = library.getByRole('button', { name: 'Add Ranked list' })
   const canvas = page.frameLocator('iframe[title="Page canvas"]')

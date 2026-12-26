@@ -2,6 +2,7 @@
 import { computed, TransitionGroup, useTemplateRef } from 'vue'
 import type { ContainerProps } from '@ui-builder/project-preset/containerStyle'
 import { findLayoutNode, type DropTarget, type LayoutNode } from '@ui-builder/core/layout'
+import { useDashboard } from '@ui-builder/dashboard-ui/dashboard-scope'
 import { componentRegistry } from '../component-registry'
 import { useCanvasCarousel } from './useCanvasCarousel'
 import { useCanvasCatalog } from './useCanvasCatalog'
@@ -43,6 +44,16 @@ const {
 } = useCanvasCatalog(props)
 
 const carouselViewport = useTemplateRef<HTMLElement>('carouselViewport')
+const dashboard = useDashboard()
+
+function showDashboardSection(node: LayoutNode) {
+  if (!props.preview || node.type !== 'container' || !node.props.dashboardReportView) {
+    return true
+  }
+
+  const view = dashboard?.value?.view.value
+  return !view || view === node.props.dashboardReportView
+}
 
 const {
   carousel,
@@ -63,6 +74,7 @@ const {
   pauseAutoplay,
   previewCarousel,
   scrollingTrack,
+  swipeNavigation,
   singleSlideIndex,
   slideTransition,
   slidesPerView,
@@ -189,6 +201,9 @@ function selectNode(event: MouseEvent, id: string) {
       carouselTrack ? 'carousel-viewport' : 'contents',
       { 'carousel-scroll-viewport': scrollingTrack },
     ]"
+    :tabindex="swipeNavigation && carouselPages > 1 ? 0 : undefined"
+    :role="swipeNavigation ? 'group' : undefined"
+    :aria-label="swipeNavigation ? carouselLabel : undefined"
     @scroll.passive="syncScrollPage"
     v-on="carouselViewportEvents"
   >
@@ -255,7 +270,7 @@ function selectNode(event: MouseEvent, id: string) {
       <component
         :is="preview ? 'div' : 'li'"
         v-for="{ node, styles, index } in styledNodes"
-        v-show="showListingNode(node)"
+        v-show="showListingNode(node) && showDashboardSection(node)"
         :key="node.id"
         v-skeleton-loading="
           Boolean(preview && showLoading && node.type === 'container' && node.props.skeleton)
@@ -334,7 +349,7 @@ function selectNode(event: MouseEvent, id: string) {
     </component>
   </div>
   <CarouselNavigation
-    v-if="carousel && carouselPages > 1"
+    v-if="carousel && carouselPages > 1 && !swipeNavigation"
     v-model="carouselPage"
     v-model:paused="autoplayPaused"
     :autoplay="autoplay"
@@ -348,4 +363,16 @@ function selectNode(event: MouseEvent, id: string) {
     :bounded="carouselTrack"
     @interact="pauseAutoplay"
   />
+  <span
+    v-else-if="swipeNavigation && carouselPages > 1"
+    class="sr-only"
+    role="status"
+    aria-live="polite"
+    data-carousel-count
+  >
+    <template v-if="slidesPerView > 1">
+      Slides {{ carouselPage + 1 }}–{{ carouselPage + slidesPerView }} of {{ nodes.length }}
+    </template>
+    <template v-else>Slide {{ carouselPage + 1 }} of {{ nodes.length }}</template>
+  </span>
 </template>

@@ -52,6 +52,9 @@ declare module '@ui-builder/core/componentFields' {
     metricChange?: string
     metricComparison?: string
     metricCurrency?: string
+    targetValue?: string
+    targetActual?: string
+    workspaceNotice?: string
     chartCurrency?: string
     rankingUnit?: string
     dataRows?: string

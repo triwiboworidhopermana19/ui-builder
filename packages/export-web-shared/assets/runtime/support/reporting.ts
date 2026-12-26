@@ -4,6 +4,8 @@ import type { ReportingSupport } from '../reporting/support-types.ts'
 export {
   conversion,
   formatDashboardRange,
+  formatDashboardComparison,
+  formatDashboardTarget,
   getDashboardReport,
   readDashboardRecords,
 } from '@ui-builder/dashboard/dashboardData'

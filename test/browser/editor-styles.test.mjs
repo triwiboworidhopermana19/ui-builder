@@ -5,6 +5,7 @@ test.describe('touch selection', () => {
 
   test('tapping a canvas layer leaves it visible until Properties is opened', async ({ page }) => {
     await page.goto('/')
+    await page.getByRole('button', { name: 'Elements', exact: true }).tap()
     await page.getByRole('button', { name: 'Add Text', exact: true }).tap()
 
     const tabs = page.getByRole('group', { name: 'Mobile workspace' })
@@ -98,6 +99,7 @@ test('the editor layout and data dialog adapt to desktop, tablet, and mobile wid
   await expect(save).toBeHidden()
   await expect(actions).toBeFocused()
 
+  await page.getByRole('button', { name: 'Elements', exact: true }).click()
   await page.getByRole('searchbox', { name: 'Search library' }).fill('data table')
   await page.getByRole('button', { name: 'Add Data table', exact: true }).click()
   await expect(canvas).toBeVisible()

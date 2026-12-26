@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import {
   conversion,
   formatDashboardRange,
@@ -23,9 +23,15 @@ const shortDate = new Intl.DateTimeFormat(undefined, {
 const number = new Intl.NumberFormat()
 const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 2 })
 
-export function useDashboardReport(source: () => string) {
+export function useDashboardReport(
+  source: () => string,
+  initialPeriod: () => DashboardPeriod = () => 'all',
+) {
   const view = ref<DashboardView>('Overview')
-  const period = ref<DashboardPeriod>('all')
+  const period = ref(initialPeriod())
+  watch(initialPeriod, (value) => {
+    period.value = value
+  })
 
   const rows = computed(() => readDashboardRows(source()))
   const report = computed(() => getDashboardReport(rows.value, period.value, view.value))

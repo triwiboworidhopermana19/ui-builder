@@ -23,12 +23,6 @@
   width: 0.75rem;
   height: 0.75rem;
 }
-.product-page a.product-text-link {
-  text-decoration: none;
-}
-.product-page a.product-text-link:hover {
-  text-decoration: underline;
-}
 .product-share-dialog {
   width: min(92vw, 30rem);
   padding: 1rem;
@@ -209,5 +203,5 @@
   text-decoration: none;
 }
 .export-product-link:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }

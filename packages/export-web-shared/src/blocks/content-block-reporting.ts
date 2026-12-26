@@ -4,6 +4,7 @@ import type { LayoutNode } from '@ui-builder/core/layout'
 import { element as el, type ElementNode } from '../markup.ts'
 import type { ExportRenderer, RenderContext } from '../render.ts'
 import { renderChart, renderDataTable } from '../reporting.ts'
+import { renderTargetProgress, renderWorkspaceBar } from './dashboard-workspace.ts'
 
 const viewIcons = {
   Overview: 'dashboard',
@@ -94,6 +95,24 @@ export function renderReportingBlock(
         text,
       )
 
+    case 'metricComparison':
+      return el(
+        'p',
+        {
+          class: 'dashboard-metric-comparison',
+          'data-metric-comparison': dashboardMetricName(props.dashboardMetric),
+          'data-comparison-fallback': text,
+          'data-tone': 'neutral',
+        },
+        text,
+      )
+
+    case 'targetProgress':
+      return renderTargetProgress(node, context)
+
+    case 'dashboardWorkspaceBar':
+      return renderWorkspaceBar(renderer, node, context)
+
     case 'dashboardNavLink':
       return el(
         'button',
@@ -147,7 +166,9 @@ export function renderReportingBlock(
         el(
           'select',
           { 'aria-label': text || 'Date range', 'data-dashboard-period': '' },
-          ...dashboardPeriods.map(({ value, label }) => el('option', { value }, label)),
+          ...dashboardPeriods.map(({ value, label }) =>
+            el('option', { value, selected: value === context.dashboardInitialPeriod }, label),
+          ),
         ),
       )
 

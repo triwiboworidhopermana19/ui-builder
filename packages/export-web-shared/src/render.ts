@@ -2,6 +2,7 @@ import { type ExportModel, type ExportNotice, type ExportPage } from '@ui-builde
 import { isExtensionComponentKey, type ExtensionComponentKey } from '@ui-builder/core'
 import { normalizeImageSource } from '@ui-builder/core/componentDefinitions'
 import type { readDashboardRows } from '@ui-builder/dashboard/dashboardData'
+import type { DashboardPeriod } from '@ui-builder/dashboard/dashboardOptions'
 import type { LayoutNode } from '@ui-builder/core/layout'
 import { pageRowsWithFooter } from '@ui-builder/core/layerStyle'
 import {
@@ -28,6 +29,7 @@ export interface RenderContext {
   includeReviewActions?: boolean
   productLink?: { href: string; titleLayerId?: string }
   dashboardRows?: ReturnType<typeof readDashboardRows>
+  dashboardInitialPeriod?: DashboardPeriod
   adminDashboard?: boolean
   catalogWithHeaderSearchId?: string
   inNavigation?: boolean

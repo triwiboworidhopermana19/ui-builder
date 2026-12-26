@@ -50,8 +50,6 @@ article.tone-success {
 }
 .dark-footer :is(a[data-section-link], a[data-page-link='outline']):hover {
   color: white;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 @media (min-width: 900px) {
   .dark-footer > .layout-split {

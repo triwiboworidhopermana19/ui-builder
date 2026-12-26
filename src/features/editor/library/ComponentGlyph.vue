@@ -13,6 +13,14 @@ const iconName = computed(() => {
     return 'container'
   }
 
+  if (type === 'metricComparison' || type === 'targetProgress') {
+    return 'metric'
+  }
+
+  if (type === 'dashboardWorkspaceBar') {
+    return 'dashboardHeader'
+  }
+
   return type === 'rankedList' ? 'list' : type
 })
 </script>

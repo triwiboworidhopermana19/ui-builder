@@ -9,6 +9,7 @@ import { useStoredPreference } from '@ui-builder/vue-runtime/preferences'
 function createDashboard(settings: Partial<ContainerStyle>) {
   const { view, period, report, periodLabel, metrics, trend, conversionTrend } = useDashboardReport(
     () => settings.dashboardRows ?? '',
+    () => settings.dashboardInitialPeriod ?? 'all',
   )
 
   const channels = computed(() => report.value.channels)
@@ -29,7 +30,18 @@ function createDashboard(settings: Partial<ContainerStyle>) {
     Orders: 'Orders',
   })
 
-  return { view, period, periodLabel, metrics, channels, trend, conversionTrend, palette, labels }
+  return {
+    view,
+    period,
+    report,
+    periodLabel,
+    metrics,
+    channels,
+    trend,
+    conversionTrend,
+    palette,
+    labels,
+  }
 }
 
 export const dashboardKey: InjectionKey<

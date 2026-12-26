@@ -36,6 +36,7 @@ await Promise.all([
       'catalog.css',
       'surfaces.css',
       'dashboard.css',
+      'dashboard-workspace.css',
       'dashboard-actions.css',
       'typography-and-controls.css',
       'content-blocks.css',

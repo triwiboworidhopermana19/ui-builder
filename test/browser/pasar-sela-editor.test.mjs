@@ -37,6 +37,10 @@ for (const [device, navigationAlignment] of [
     expect(await header.evaluate((element) => element.offsetHeight)).toBe(headerHeight)
 
     if (device === 'Mobile') {
+      const promo = canvas.locator('[data-section-anchor="pasar-home-promo"]')
+      await expect(promo.locator('.carousel-navigation')).toBeHidden()
+      await expect(promo.locator('[data-carousel-count]')).toHaveText(/^\s*Slide 1 of \d+\s*$/)
+
       const menuWidth = await dropdown
         .locator(':scope > .canvas-list-wrap')
         .evaluate((element) => element.offsetWidth)
@@ -81,6 +85,12 @@ test('Pasar Sela defaults to inline navigation and supports an optional drawer',
 
   await expect(preview.getByRole('link', { name: 'Beranda', exact: true })).toBeVisible()
   await expect(preview.getByRole('button', { name: 'Open menu' })).toBeHidden()
+
+  await preview.locator('summary', { hasText: 'Semua produk' }).click()
+  const bags = preview.getByRole('navigation').getByRole('link', { name: 'Tas', exact: true })
+  await expect(bags).toHaveCSS('text-decoration-line', 'none')
+  await bags.hover()
+  await expect(bags).toHaveCSS('text-decoration-line', 'none')
 
   await page.getByRole('button', { name: 'Back to editor' }).click()
   await canvas.locator('[data-node-id="sela-navigation"] .select-action').first().press('Enter')
@@ -420,6 +430,7 @@ test('Pasar Sela shares product card structure and keeps each instance’s catal
     .getByRole('button', { name: 'Edit main component for Pasar Sela product card' })
     .click()
   await page.getByRole('button', { name: 'Library', exact: true }).click()
+  await page.getByRole('button', { name: 'Elements', exact: true }).click()
   await page.getByRole('button', { name: 'Add Text', exact: true }).click()
   await page.getByRole('button', { name: 'Apply changes' }).click()
 
@@ -441,10 +452,14 @@ test('Bantuan includes an editable contact form with a local submission demo', a
   const canvas = page.frameLocator('iframe[title="Page canvas"]')
   const preview = page.frameLocator('iframe[title="Page preview"]')
 
+  await expect(canvas.getByPlaceholder('Cari headphone, sneakers, atau tumbler')).toBeHidden()
   await expect(canvas.getByRole('form', { name: 'Hubungi kami' }).getByLabel('Nama')).toBeDisabled()
 
   await page.getByRole('button', { name: 'Editor preview', exact: true }).click()
+  const search = preview.getByPlaceholder('Cari headphone, sneakers, atau tumbler')
+  await expect(search).toBeHidden()
   await page.getByRole('button', { name: 'Mobile', exact: true }).click()
+  await expect(search).toBeHidden()
 
   const form = preview.getByRole('form', { name: 'Hubungi kami' })
   await form.getByLabel('Nama').fill('Contoh')
@@ -460,4 +475,6 @@ test('Bantuan includes an editable contact form with a local submission demo', a
   await expect(form.getByRole('status')).toHaveText('Formulir berhasil diuji. Pesan tidak dikirim.')
   await expect(form.getByLabel('Pesan')).toHaveValue('')
   await expect(page).toHaveURL(/previewPage=about/)
+  await preview.getByRole('link', { name: 'Beranda', exact: true }).click()
+  await expect(search).toBeVisible()
 })

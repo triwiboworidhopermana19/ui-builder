@@ -215,7 +215,7 @@
 }
 
 .store-dashboard-breadcrumbs button:hover {
-  text-decoration: underline;
+  color: var(--dashboard-text, #251e3c);
 }
 
 .store-dashboard-breadcrumbs .workspace-icon {

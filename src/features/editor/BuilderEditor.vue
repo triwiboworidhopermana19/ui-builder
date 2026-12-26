@@ -5,12 +5,8 @@ import { catalogProductFromCard } from '@ui-builder/commerce/catalogProducts'
 import { componentRegistry } from './component-registry'
 import { extensionWebRenderers } from './builder-extensions'
 import type { LayerStyleScope } from '@ui-builder/core/layerStyle'
-import {
-  blockTemplates,
-  type LibraryItem,
-  type LibraryView,
-} from '@ui-builder/project-preset/library'
-import { findLayoutNode } from '@ui-builder/core/layout'
+import { blockTemplates, type LibraryItem } from '@ui-builder/project-preset/library'
+import { findLayoutNode, reusableInstanceRoot, type DropTarget } from '@ui-builder/core/layout'
 import { isProductCard } from '@ui-builder/commerce/marketplaceLayers'
 import type { BuilderProject } from '@ui-builder/project-preset'
 import { useStoredPreference } from '@ui-builder/vue-runtime/preferences'
@@ -31,6 +27,12 @@ import { useBuilderPreview } from './preview/useBuilderPreview'
 import { useBuilderShortcuts } from './useBuilderShortcuts'
 import { useCanvasStorage } from './pages/useCanvasStorage'
 import { useProjectImport } from './pages/useProjectImport'
+import {
+  createProjectTemplate,
+  projectTemplates,
+  type EditorLibraryView,
+  type ProjectTemplateId,
+} from './templates/project-templates'
 import BuilderCanvas from './canvas/BuilderCanvas.vue'
 import BuilderDockSwitcher from './BuilderDockSwitcher.vue'
 import BuilderLayers from './layers/BuilderLayers.vue'
@@ -47,6 +49,7 @@ import BuilderReusePanel from './library/BuilderReusePanel.vue'
 import ComponentUsage from './library/ComponentUsage.vue'
 import { collectProjectUsage, type PageUsage } from './library/project-usage'
 import BuilderToolbar from './BuilderToolbar.vue'
+import RecordEditorDialog from './records/RecordEditorDialog.vue'
 import { viewportDevices, type ViewportDevice } from './canvas/viewport-devices'
 import { layerTitle } from './layers/layer-labels'
 import '../../style.css'
@@ -97,9 +100,18 @@ const {
   updateInteraction,
   repairPageDestination,
   updateSelectedField,
+  updateSelectedFields,
   updateContainerStyle,
   updateLayerStyle,
 } = useBuilderEditor(props.initialProject, props.initialPageId)
+
+const selectedSectionId = computed(() => {
+  const id = selectedId.value
+
+  return id
+    ? layout.value.nodes.find((node) => node.type === 'container' && findLayoutNode([node], id))?.id
+    : undefined
+})
 
 const guidedLibraryItem = computed(() =>
   props.guideTarget?.kind === 'library' && props.panels?.library !== false
@@ -222,14 +234,17 @@ const handleEditorShortcut = useBuilderShortcuts(previewActive, {
   applyHistory,
 })
 
+function loadProject(document: BuilderProject) {
+  previewReturn.value = undefined
+  libraryParentId.value = undefined
+  resetStorefront()
+  replaceLayout(document)
+  dockPanel.value = layout.value.nodes.length ? 'layers' : 'library'
+  mobilePanel.value = layout.value.nodes.length ? 'canvas' : 'project'
+}
+
 const { importCanvas, importMessage, importing } = useProjectImport(
-  (document) => {
-    previewReturn.value = undefined
-    resetStorefront()
-    replaceLayout(document)
-    dockPanel.value = layout.value.nodes.length ? 'layers' : 'library'
-    mobilePanel.value = layout.value.nodes.length ? 'canvas' : 'project'
-  },
+  loadProject,
   () => project.value,
 )
 
@@ -285,12 +300,42 @@ watch([canPickPreviewLayer, () => layout.value.id], () => {
 })
 
 const draggedLibraryItem = ref<LibraryItem>()
-const libraryView = ref<LibraryView>(
-  guidedLibraryItem.value?.kind === 'block' ? 'blocks' : 'components',
+const libraryView = ref<EditorLibraryView>(
+  guidedLibraryItem.value?.kind === 'component' ? 'components' : 'blocks',
 )
 const librarySearch = ref(libraryItemLabel(guidedLibraryItem.value))
+const templateDialog = useTemplateRef('templateDialog')
+const pendingTemplate = shallowRef<(typeof projectTemplates)[number]>()
+const applyingTemplate = ref(false)
+const libraryParentId = ref<string>()
+const libraryParent = computed(() => {
+  const id = libraryParentId.value
+  const node = id ? findLayoutNode(layout.value.nodes, id)?.node : undefined
+
+  return node?.type === 'container' && !reusableInstanceRoot(layout.value.nodes, node.id)
+    ? node
+    : undefined
+})
+const canAddInside = computed(
+  () =>
+    props.panels?.library !== false &&
+    selectedNode.value?.type === 'container' &&
+    !reusableInstanceRoot(layout.value.nodes, selectedNode.value.id),
+)
 const layerExpansion = ref(new Map<string, boolean>())
 const layerSearch = ref('')
+
+watch([() => layout.value.id, mainEdit], () => {
+  libraryParentId.value = undefined
+  if (mainEdit.value && libraryView.value === 'templates') {
+    libraryView.value = 'blocks'
+  }
+})
+watch(libraryParent, (parent) => {
+  if (!parent) {
+    libraryParentId.value = undefined
+  }
+})
 
 function libraryItemLabel(item?: LibraryGuideItem) {
   if (!item) {
@@ -329,7 +374,8 @@ const styleScope = ref<LayerStyleScope>('base')
 const reusableDialog = useTemplateRef('reusableDialog')
 const mainComponentHeading = useTemplateRef('mainComponentHeading')
 let previousPanels:
-  { dock: typeof dockPanel.value; library: LibraryView; mobile: MobileWorkspacePanel } | undefined
+  | { dock: typeof dockPanel.value; library: EditorLibraryView; mobile: MobileWorkspacePanel }
+  | undefined
 
 const selectedInstance = computed(() => {
   const instance = reusable.selectedReusable.value
@@ -480,6 +526,7 @@ watch(
 
     if (target.kind === 'library') {
       if (guidedLibraryItem.value) {
+        libraryParentId.value = undefined
         dockPanel.value = 'library'
         mobilePanel.value = 'project'
         libraryView.value = target.item.kind === 'block' ? 'blocks' : 'components'
@@ -726,10 +773,80 @@ function selectSharedSection(id: string) {
   }
 }
 
-function insertFromProject(item: LibraryItem) {
-  if (insertLibraryItem(item)) {
+function openLibraryInside() {
+  if (!canAddInside.value) {
+    return
+  }
+
+  libraryParentId.value = selectedId.value
+  dockPanel.value = 'library'
+  mobilePanel.value = 'project'
+  libraryView.value = 'components'
+  librarySearch.value = ''
+}
+
+async function chooseProjectTemplate(id: ProjectTemplateId) {
+  if (mainEdit.value || importing.value || applyingTemplate.value) {
+    return
+  }
+
+  const template = projectTemplates.find((entry) => entry.id === id)
+  const { pages, products, reusableComponents, sharedSections } = project.value
+  const hasContent =
+    pages.length > 1 ||
+    pages.some(({ nodes, name, slug }) => nodes.length || name !== 'Home' || slug !== 'home') ||
+    products.length > 0 ||
+    reusableComponents.length > 0 ||
+    sharedSections.length > 0
+
+  pendingTemplate.value = template
+  if (!hasContent) {
+    await applyProjectTemplate()
+    return
+  }
+
+  await nextTick()
+  templateDialog.value?.open()
+}
+
+async function applyProjectTemplate() {
+  const template = pendingTemplate.value
+  if (!template || mainEdit.value || importing.value || applyingTemplate.value) {
+    return
+  }
+
+  const previousProject = project.value
+  applyingTemplate.value = true
+
+  try {
+    const nextProject = await createProjectTemplate(template.id)
+    if (project.value !== previousProject || mainEdit.value || importing.value) {
+      canvasMessage.value = 'The project changed. Choose the template again to replace it.'
+      return
+    }
+
+    loadProject(nextProject)
+    canvasMessage.value = `${template.label} template added.`
+  } catch {
+    canvasMessage.value = 'The template could not be opened.'
+  } finally {
+    applyingTemplate.value = false
+    pendingTemplate.value = undefined
+    templateDialog.value?.close()
+  }
+}
+
+function insertFromProject(item: LibraryItem, target?: DropTarget) {
+  if (insertLibraryItem(item, target)) {
     mobilePanel.value = 'canvas'
   }
+}
+
+function insertFromLibrary(item: LibraryItem) {
+  const parent = libraryParent.value
+  const target = parent ? { parentId: parent.id, index: parent.children.length } : undefined
+
+  insertFromProject(item, target)
 }
 
 function startLibraryDrag(event: DragEvent, item: LibraryItem) {
@@ -908,7 +1025,11 @@ function updateDashboardData(id: string, source: string) {
           v-model:view="libraryView"
           v-model:search="librarySearch"
           :highlighted-item="guidedLibraryItem"
-          @insert="insertFromProject"
+          :parent-label="libraryParent && layerTitle(libraryParent)"
+          :main-component="Boolean(mainEdit)"
+          @insert="insertFromLibrary"
+          @use-template="chooseProjectTemplate"
+          @clear-target="libraryParentId = undefined"
           @drag-start="startLibraryDrag"
           @drag-end="draggedLibraryItem = undefined"
         />
@@ -979,11 +1100,13 @@ function updateDashboardData(id: string, source: string) {
         v-model:view="inspectorView"
         :style-scope="styleScope"
         :selected-node="selectedNode"
+        :section-id="selectedSectionId"
         :shared-section="selectedSharedSection"
         :shared-usage="selectedSharedSection && projectUsage.sections.get(selectedSharedSection.id)"
         :can-share-section="pages.canShareSelection.value"
         :can-save-reusable="reusable.canSaveReusable.value"
         :can-delete="canChangeSelectedStructure"
+        :can-add-inside="canAddInside"
         :editing-main="Boolean(mainEdit)"
         :reusable="selectedInstance"
         :product-card-id="catalog.selectedProductCard.value?.id"
@@ -994,6 +1117,7 @@ function updateDashboardData(id: string, source: string) {
         :page-name="layout.name"
         :nodes="layout.nodes"
         @delete="deleteFromProperties"
+        @add-inside="openLibraryInside"
         @edit-catalog-product="editSelectedCatalogProduct"
         @link-catalog-product="catalog.changeCatalogProductLink"
         @manage-catalog="productPanel?.openCatalog()"
@@ -1003,18 +1127,30 @@ function updateDashboardData(id: string, source: string) {
         @detach-reusable="reusable.detachReusableComponent"
         @edit-main-component="beginMainComponent()"
         @select-component-copy="selectComponentCopy"
+        @select-content="selectWorkspaceLayer"
         @open-page="openUsagePage"
         @update:style-scope="changeStyleScope"
         @share-section="pages.shareSelection"
         @detach-section="pages.detachSharedSection"
         @update-interaction="updateInteraction"
         @update-field="updateSelectedField"
+        @update-fields="updateSelectedFields"
         @end-text-edit="endTextEdit"
         @update-container-style="updateContainerStyle"
         @update-dashboard-data="updateDashboardData"
         @update-layer-style="updateLayerStyle"
       />
     </div>
+    <RecordEditorDialog
+      ref="templateDialog"
+      :title="`Use ${pendingTemplate?.label ?? ''} template?`"
+      save-label="Use template"
+      @save="applyProjectTemplate"
+    >
+      <p class="m-0 text-sm text-muted">
+        This replaces the current project. You can restore your work with Undo.
+      </p>
+    </RecordEditorDialog>
     <CardEditScopeDialog
       ref="cardEditDialog"
       @choose="editPreviewLayer"

@@ -55,26 +55,20 @@ const thumbnail = computed(() => {
     (node) => node.type === 'container' && node.props.layout === 'carousel',
   )
 
-  const testimonials = nodes.flatMap((node) =>
-    node.type === 'avatar' ? [{ name: node.name, avatar: node.props.imageSource }] : [],
-  )
-
-  const images = nodes.flatMap((node) =>
-    node.type === 'image' && node.props.imageSource ? [node.props.imageSource] : [],
-  )
+  const testimonialCount = nodes.filter(({ type }) => type === 'avatar').length
+  const imageCount = nodes.filter(({ type }) => type === 'image').length
 
   return {
     kind: thumbnailKind(
       nodeTypes,
       { carousel, split: root?.layout === 'split', footer: root?.landmark === 'footer' },
-      images.length > 0,
-      testimonials.length > 0,
+      imageCount > 0,
+      testimonialCount > 0,
     ),
     carousel,
-    testimonials: testimonials.slice(0, carousel ? 2 : 3),
-    featuredImage: images[0],
-    promoImages: images.slice(-2),
-    productImages: images.slice(0, nodeTypes.has('productPrice') ? 3 : 2),
+    testimonials: Math.min(testimonialCount, carousel ? 2 : 3),
+    promos: Math.min(imageCount, 2),
+    products: Math.min(imageCount, nodeTypes.has('productPrice') ? 3 : 2),
     commerceIcon: nodeTypes.has('cartItems') ? 'cartItems' : 'checkoutForm',
     calloutIcon: nodeTypes.has('list') ? 'list' : 'alert',
     hasCards: nodeTypes.has('card') || nodeTypes.has('statistic') || nodeTypes.has('metricValue'),
@@ -139,16 +133,11 @@ const thumbnail = computed(() => {
   <span v-else-if="thumbnail.kind === 'testimonials'" class="block-thumb">
     <span class="thumb-heading thumb-center"></span>
     <span class="thumb-row">
-      <span
-        v-for="quote in thumbnail.testimonials"
-        :key="quote.name"
-        class="thumb-panel thumb-quote"
-      >
+      <span v-for="index in thumbnail.testimonials" :key="index" class="thumb-panel thumb-quote">
         <span class="thumb-mark">“</span>
         <span class="thumb-line"></span>
         <span class="thumb-author">
-          <img v-if="quote.avatar" :src="quote.avatar" alt="" draggable="false" />
-          <span v-else class="thumb-avatar"></span>
+          <span class="thumb-avatar"></span>
           <span class="thumb-line"></span>
         </span>
       </span>
@@ -163,12 +152,12 @@ const thumbnail = computed(() => {
         <span class="thumb-line"></span>
         <span class="thumb-cta"></span>
       </span>
-      <img :src="thumbnail.featuredImage" alt="" draggable="false" />
+      <span class="thumb-image"></span>
     </span>
     <span class="thumb-side">
-      <span v-for="src in thumbnail.promoImages" :key="src" class="thumb-panel thumb-promo">
+      <span v-for="index in thumbnail.promos" :key="index" class="thumb-panel thumb-promo">
         <span class="thumb-heading"></span>
-        <img :src="src" alt="" draggable="false" />
+        <span class="thumb-image"></span>
       </span>
     </span>
   </span>
@@ -176,8 +165,8 @@ const thumbnail = computed(() => {
   <span v-else-if="thumbnail.kind === 'products'" class="block-thumb">
     <span class="thumb-heading thumb-center"></span>
     <span class="thumb-row">
-      <span v-for="src in thumbnail.productImages" :key="src" class="thumb-panel thumb-product">
-        <img :src="src" alt="" draggable="false" />
+      <span v-for="index in thumbnail.products" :key="index" class="thumb-panel thumb-product">
+        <span class="thumb-image"></span>
         <span class="thumb-line"></span>
       </span>
     </span>
@@ -185,7 +174,7 @@ const thumbnail = computed(() => {
   </span>
 
   <span v-else-if="thumbnail.kind === 'spotlight'" class="block-thumb thumb-spotlight">
-    <img :src="thumbnail.featuredImage" alt="" draggable="false" />
+    <span class="thumb-image"></span>
     <span class="thumb-copy">
       <span class="thumb-heading"></span>
       <span class="thumb-line"></span>

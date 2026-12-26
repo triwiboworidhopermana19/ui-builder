@@ -9,10 +9,31 @@ import {
 } from '@ui-builder/dashboard/analyticsData'
 import {
   dashboardCountsFit,
+  formatDashboardComparison,
+  getDashboardReport,
   readDashboardRecord,
   readDashboardRows,
   readPastedDashboardRows,
 } from '@ui-builder/dashboard/dashboardData'
+
+test('report comparisons use the immediately preceding equal-length range', () => {
+  const rows = readDashboardRows('2026-02-23 | Direct | 100 | 5\n2026-03-08 | Direct | 200 | 20')
+  const report = getDashboardReport(rows, '7', 'Overview')
+  assert.deepEqual(report.previousTotals, { sessions: 100, orders: 5 })
+  assert.deepEqual(formatDashboardComparison(report.totals, report.previousTotals, 'orders'), {
+    text: '+300% vs previous period',
+    tone: 'positive',
+  })
+  assert.deepEqual(formatDashboardComparison(report.totals, report.previousTotals, 'conversion'), {
+    text: '+5 pp vs previous period',
+    tone: 'positive',
+  })
+  assert.equal(getDashboardReport(rows, '14', 'Overview').previousTotals, undefined)
+  assert.equal(
+    formatDashboardComparison(report.totals, { sessions: 100, orders: 0 }, 'orders'),
+    undefined,
+  )
+})
 
 test('spreadsheet paste preserves quoted tabs, multiline cells, and doubled quotes', () => {
   const text =

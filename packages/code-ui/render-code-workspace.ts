@@ -1,6 +1,7 @@
 import type { CodeElement } from './code-element.ts'
 import { normalizeFilePath, renderFileTree } from './file-tree.ts'
 import { renderCodePanel } from './render-code-panel.ts'
+import { readWorkspaceFiles } from './workspace-files.ts'
 
 export type CodeWorkspaceProps = {
   text: string
@@ -8,8 +9,6 @@ export type CodeWorkspaceProps = {
   initialPath?: string
   wrap?: boolean
 }
-
-type WorkspaceFile = { path: string; text: string; language: string }
 
 const languagesBySuffix: Readonly<Record<string, string>> = {
   ts: 'typescript',
@@ -22,66 +21,11 @@ const languagesBySuffix: Readonly<Record<string, string>> = {
   sh: 'bash',
 }
 
-function readWorkspaceFile(value: unknown): WorkspaceFile | undefined {
-  if (!value || typeof value !== 'object' || !('path' in value) || !('text' in value)) {
-    return
-  }
-
-  const { path, text } = value
-  if (typeof path !== 'string' || typeof text !== 'string' || /[\\/]$/.test(path.trim())) {
-    return
-  }
-
-  const normalized = normalizeFilePath(path)
-  if (!normalized) {
-    return
-  }
-
-  const suffix = normalized.split('.').at(-1)?.toLowerCase() ?? ''
-  const inferred = Object.hasOwn(languagesBySuffix, suffix) ? languagesBySuffix[suffix] : 'plain'
-  const language =
-    'language' in value && typeof value.language === 'string' ? value.language : inferred
-
-  return { path: normalized, text, language }
-}
-
-function readWorkspaceFiles(source: string) {
-  let entries: unknown
-
-  try {
-    entries = JSON.parse(source)
-  } catch {
-    return []
-  }
-
-  if (!Array.isArray(entries) || entries.length > 32) {
-    return []
-  }
-
-  const files = new Map<string, WorkspaceFile>()
-
-  for (const entry of entries) {
-    const file = readWorkspaceFile(entry)
-    if (!file || files.has(file.path)) {
-      return []
-    }
-
-    files.set(file.path, file)
-  }
-
-  const paths = [...files.keys()]
-  if (paths.some((path) => paths.some((other) => other.startsWith(path + '/')))) {
-    return []
-  }
-
-  return [...files.values()]
-}
-
 export function renderCodeWorkspace<Markup>(
   props: CodeWorkspaceProps,
   element: CodeElement<Markup>,
 ) {
-  const files = readWorkspaceFiles(props.text)
+  const files = readWorkspaceFiles(props.text) ?? []
   const initial = normalizeFilePath(props.initialPath ?? '')
   const selected = files.find(({ path }) => path === initial) ?? files[0]
   const caption = props.caption || 'Project files'
@@ -95,7 +39,7 @@ export function renderCodeWorkspace<Markup>(
       element(
         'p',
         { class: 'ui-code-workspace-empty' },
-        'Add files with a path and code in Properties.',
+        'Use Edit files in Properties to add a file.',
       ),
     )
   }
@@ -122,9 +66,11 @@ export function renderCodeWorkspace<Markup>(
   )
 
   const panels = files.map(({ path, text, language }) => {
+    const suffix = path.split('.').at(-1)?.toLowerCase() ?? ''
+    const inferred = Object.hasOwn(languagesBySuffix, suffix) ? languagesBySuffix[suffix] : 'plain'
     const copy = element('button', { type: 'button', 'data-workspace-copy': '' }, 'Copy code')
     const panel = renderCodePanel(
-      { text, caption: path, language, wrap: props.wrap },
+      { text, caption: path, language: language ?? inferred, wrap: props.wrap },
       element,
       copy,
     )

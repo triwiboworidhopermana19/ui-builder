@@ -47,6 +47,7 @@ function handleKey(event: KeyboardEvent) {
 
 <template>
   <div
+    class="carousel-navigation"
     :class="
       shared
         ? 'col-start-1 row-start-2 flex min-w-0 items-center justify-center gap-2 pt-3'
@@ -58,6 +59,7 @@ function handleKey(event: KeyboardEvent) {
     @click.stop
   >
     <div
+      class="carousel-arrows"
       :class="
         shared
           ? 'contents'

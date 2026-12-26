@@ -102,30 +102,48 @@ export function useCanvasCarousel(
   const editingCarousel = computed(() => carousel.value && !props.preview)
   const previewCarousel = computed(() => carousel.value && Boolean(props.preview))
   const mobile = computed(() => props.viewportWidth <= mobileStackMaxWidth)
+  const tablet = computed(() => props.viewportWidth < 1024)
   const carouselLabel = computed(() => props.containerStyle?.text || 'Featured slides')
   const carouselId = useId()
 
+  const swipeTabletColumns = computed(() => {
+    const viewport = viewportElement.value
+    const style = viewport?.ownerDocument.defaultView?.getComputedStyle(viewport)
+    const columns = Number(style?.getPropertyValue('--carousel-swipe-tablet-columns'))
+
+    return Number.isInteger(columns) && columns > 0 ? columns : undefined
+  })
+  const swipeNavigation = computed(
+    () => carousel.value && tablet.value && !!swipeTabletColumns.value,
+  )
+
   const slidesPerView = computed(() => {
     const columns = props.containerStyle?.carouselColumns ?? 1
-    let maximum = columns
+    let maximum: number = columns
 
     if (mobile.value) {
       maximum = 1
-    } else if (props.viewportWidth < 1024) {
-      maximum = 2
+    } else if (tablet.value) {
+      maximum = swipeTabletColumns.value ?? 2
     }
 
     return Math.max(1, Math.min(columns, maximum, props.nodes.length))
   })
 
   const multiSlideCarousel = computed(() => (props.containerStyle?.carouselColumns ?? 1) > 1)
-  const editingTrack = computed(() => editingCarousel.value && multiSlideCarousel.value)
+  const editingTrack = computed(
+    () => editingCarousel.value && (multiSlideCarousel.value || swipeNavigation.value),
+  )
   const singleSlideEditor = computed(() => editingCarousel.value && !editingTrack.value)
   const carouselPages = computed(() => Math.max(1, props.nodes.length - slidesPerView.value + 1))
   // Keep the whole slider in one grid row, even at breakpoints that show one card.
-  const slidingTrack = computed(() => previewCarousel.value && multiSlideCarousel.value)
+  const slidingTrack = computed(
+    () => previewCarousel.value && (multiSlideCarousel.value || swipeNavigation.value),
+  )
   const carouselTrack = computed(() => editingTrack.value || slidingTrack.value)
-  const nativePreview = computed(() => slidingTrack.value && mobile.value)
+  const nativePreview = computed(
+    () => slidingTrack.value && (mobile.value || swipeNavigation.value),
+  )
   const scrollingTrack = computed(() => editingTrack.value || nativePreview.value)
 
   const activeSlide = ref(0)
@@ -250,7 +268,7 @@ export function useCanvasCarousel(
   )
 
   watch(
-    [nativePreview, viewportElement],
+    [nativePreview, slidesPerView, viewportElement],
     ([enabled]) => {
       if (enabled) {
         scrollToTrackPage(carouselPage.value)
@@ -261,7 +279,10 @@ export function useCanvasCarousel(
 
   const autoplay = computed(() =>
     Boolean(
-      previewCarousel.value && props.containerStyle?.carouselAutoplay && carouselPages.value > 1,
+      previewCarousel.value &&
+      !swipeNavigation.value &&
+      props.containerStyle?.carouselAutoplay &&
+      carouselPages.value > 1,
     ),
   )
 
@@ -337,9 +358,38 @@ export function useCanvasCarousel(
 
   const mouseEvents = mouseSwipeEvents(moveBySwipe)
 
-  const carouselViewportEvents = computed(() =>
-    mobile.value && scrollingTrack.value && carouselPages.value > 1 ? mouseEvents : {},
-  )
+  function navigateTrack(event: KeyboardEvent) {
+    if (event.target !== event.currentTarget) {
+      return
+    }
+
+    switch (event.key) {
+      case 'ArrowLeft':
+      case 'ArrowRight':
+        moveBySwipe(event.key === 'ArrowLeft' ? -1 : 1)
+        break
+      case 'Home':
+      case 'End':
+        carouselPage.value = event.key === 'Home' ? 0 : carouselPages.value - 1
+        break
+      default:
+        return
+    }
+
+    event.preventDefault()
+  }
+
+  const carouselViewportEvents = computed(() => {
+    if (!scrollingTrack.value || carouselPages.value < 2) {
+      return {}
+    }
+
+    if (swipeNavigation.value) {
+      return { ...mouseEvents, keydown: navigateTrack }
+    }
+
+    return mobile.value ? mouseEvents : {}
+  })
 
   let swipeOrigin: { x: number; y: number } | undefined
 
@@ -463,6 +513,7 @@ export function useCanvasCarousel(
     pauseAutoplay,
     previewCarousel,
     scrollingTrack,
+    swipeNavigation,
     singleSlideIndex,
     slideTransition,
     slidesPerView,

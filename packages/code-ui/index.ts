@@ -3,6 +3,15 @@ import CodeWorkspace from './CodeWorkspace.vue'
 import FileTree from './FileTree.vue'
 import { codeDefinition, codeWebRenderers } from './definition.ts'
 
+export { codeLanguages } from './code-syntax.ts'
+export { normalizeFilePath } from './file-tree.ts'
+export {
+  maxWorkspaceFiles,
+  readWorkspaceFiles,
+  validateWorkspaceFiles,
+  type WorkspaceFile,
+} from './workspace-files.ts'
+
 export const codeUiExtension = {
   ...codeDefinition,
   components: {

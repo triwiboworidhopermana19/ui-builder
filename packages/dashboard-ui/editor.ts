@@ -7,11 +7,14 @@ import DashboardNavLinkBlock from './src/blocks/DashboardNavLinkBlock.vue'
 import DashboardPeriodBlock from './src/blocks/DashboardPeriodBlock.vue'
 import DashboardSidebarBlock from './src/blocks/DashboardSidebarBlock.vue'
 import DashboardSummaryBlock from './src/blocks/DashboardSummaryBlock.vue'
+import DashboardWorkspaceBarBlock from './src/blocks/DashboardWorkspaceBarBlock.vue'
 import DataTableBlock from './src/blocks/DataTableBlock.vue'
 import MetricBlock from './src/blocks/MetricBlock.vue'
 import MetricValueBlock from './src/blocks/MetricValueBlock.vue'
+import MetricComparisonBlock from './src/blocks/MetricComparisonBlock.vue'
 import RankedListBlock from './src/blocks/RankedListBlock.vue'
 import TableSearchBlock from './src/blocks/TableSearchBlock.vue'
+import TargetProgressBlock from './src/blocks/TargetProgressBlock.vue'
 
 export const dashboardBlockComponents = {
   chart: AnalyticsChartBlock,
@@ -23,9 +26,12 @@ export const dashboardBlockComponents = {
   dashboardPeriod: DashboardPeriodBlock,
   dashboardSidebar: DashboardSidebarBlock,
   dashboardSummary: DashboardSummaryBlock,
+  dashboardWorkspaceBar: DashboardWorkspaceBarBlock,
   dataTable: DataTableBlock,
   metric: MetricBlock,
+  metricComparison: MetricComparisonBlock,
   metricValue: MetricValueBlock,
   rankedList: RankedListBlock,
   tableSearch: TableSearchBlock,
+  targetProgress: TargetProgressBlock,
 }

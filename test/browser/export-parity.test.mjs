@@ -31,6 +31,7 @@ test('an authored Code panel preserves highlighting and source text in HTML and 
   await page.goto('/')
   const library = page.getByRole('region', { name: 'Library', exact: true })
 
+  await library.getByRole('button', { name: 'Elements', exact: true }).click()
   await library.getByRole('searchbox', { name: 'Search library' }).fill('Code panel')
   await library.getByRole('button', { name: 'Add Code panel' }).click()
 
@@ -151,7 +152,9 @@ async function verifyCatalog(view, catalog) {
 
   await expect(titles).toHaveCount(0)
 
-  await catalog.getByRole('button', { name: 'Clear filters' }).click()
+  const clearFilters = catalog.getByRole('button', { name: 'Clear filters' })
+  await expect(clearFilters).toHaveCSS('text-decoration-line', 'none')
+  await clearFilters.click()
 
   await expect(search).toHaveValue('')
   await expect(titles).toHaveCount(6)
@@ -312,6 +315,8 @@ test('Pasar Sela category and purchase layouts match Preview in both exports', a
   const preview = page.frameLocator('iframe[title="Page preview"]')
   await expectCategorySectionAboveProducts(preview)
   await expectDesktopStoreNavigation(preview)
+  await page.getByRole('button', { name: 'Tablet', exact: true }).click()
+  await verifyPasarSelaTabletCarousel(preview)
   await page.getByRole('button', { name: 'Mobile', exact: true }).click()
   await verifyPasarSelaMobileHome(preview, page)
   await verifyPasarSelaMobileShop(preview)
@@ -360,10 +365,27 @@ test('Pasar Sela category and purchase layouts match Preview in both exports', a
       await expectCategorySectionAboveProducts(viewer)
       await expectDesktopStoreNavigation(viewer)
       const desktopViewport = viewer.viewportSize()
+      await viewer.setViewportSize({ width: 768, height: 1024 })
+      await verifyPasarSelaTabletCarousel(viewer)
       await viewer.setViewportSize({ width: 390, height: 844 })
       await verifyPasarSelaMobileHome(viewer, viewer)
       await verifyPasarSelaMobileShop(viewer)
       await viewer.setViewportSize(desktopViewport)
+
+      await viewer.getByRole('link', { name: 'Bantuan', exact: true }).first().click()
+      await expect(
+        viewer
+          .locator('[data-anchor="pasar-help"]')
+          .getByRole('heading', { name: 'Bantuan pelanggan' }),
+      ).toBeVisible()
+      const search = viewer.getByPlaceholder('Cari headphone, sneakers, atau tumbler')
+      await expect(search).toBeHidden()
+      await viewer.setViewportSize({ width: 390, height: 844 })
+      await expect(search).toBeHidden()
+      await viewer.setViewportSize(desktopViewport)
+      await viewer.goBack()
+      await expect(search).toBeVisible()
+
       await viewer.getByRole('link', { name: 'View Saku Sling Pack' }).first().click()
 
       if (site === html) {
@@ -1073,6 +1095,35 @@ async function expectDesktopStoreNavigation(view) {
 
   await expect(nav.getByRole('link', { name: 'Beranda', exact: true })).toBeVisible()
   await expect(nav.getByRole('link', { name: 'Bantuan', exact: true })).toBeVisible()
+  await expect(
+    pasarPromo(view).getByRole('button', { name: 'Next slide', exact: true }),
+  ).toBeVisible()
+}
+
+function pasarPromo(view) {
+  return view.locator(
+    ':is([data-anchor="pasar-home-promo"], [data-section-anchor="pasar-home-promo"])',
+  )
+}
+
+async function verifyPasarSelaTabletCarousel(view) {
+  const promo = pasarPromo(view)
+  const track = promo.locator('.carousel-viewport, [data-carousel-strip]')
+  const nextProduct = promo.locator('h3', { hasText: 'Teduh Daily Sunscreen' })
+
+  await expect(promo.locator('.carousel-navigation')).toBeHidden()
+  await track.scrollIntoViewIfNeeded()
+
+  for (const name of ['Rona Wireless Headphones', 'Saku Sling Pack', 'Pagi Tumbler 500 ml']) {
+    await expect(promo.getByRole('heading', { name, exact: true })).toBeInViewport({ ratio: 0.95 })
+  }
+
+  await expect(nextProduct).not.toBeInViewport()
+  await track.press('ArrowRight')
+  await expect(nextProduct).toBeInViewport({ ratio: 0.95 })
+  await track.press('Home')
+  await expect(nextProduct).not.toBeInViewport()
+  await expect.poll(() => track.evaluate((strip) => strip.scrollLeft)).toBeLessThan(1)
 }
 
 async function verifyPasarSelaMobileHome(view, page) {
@@ -1108,6 +1159,9 @@ async function verifyPasarSelaMobileHome(view, page) {
   await categories.click()
 
   await expect(drawer.getByRole('link', { name: 'Lihat semua produk' })).toBeVisible()
+  const bags = drawer.getByRole('link', { name: 'Tas', exact: true })
+  await bags.hover()
+  await expect(bags).toHaveCSS('text-decoration-line', 'none')
 
   await categories.click()
   await drawer.getByRole('button', { name: 'Close menu' }).press('Escape')
@@ -1127,7 +1181,8 @@ async function verifyPasarSelaMobileHome(view, page) {
 
   const firstProduct = view.getByRole('heading', { name: 'Rona Wireless Headphones' }).first()
 
-  await expect(firstProduct).toHaveCSS('white-space', 'nowrap')
+  await expect(firstProduct).toHaveCSS('white-space', 'normal')
+  await expect(firstProduct).toHaveCSS('-webkit-line-clamp', '2')
   await expect(firstProduct).toHaveCSS('text-overflow', 'ellipsis')
   await expect(firstProduct).toHaveCSS('overflow-x', 'hidden')
 
@@ -1138,18 +1193,24 @@ async function verifyPasarSelaMobileHome(view, page) {
 
   expect(productAboveFold).toBe(true)
 
-  const promo = view.locator(
-    ':is([data-anchor="pasar-home-promo"], [data-section-anchor="pasar-home-promo"])',
-  )
+  const promo = pasarPromo(view)
 
   const photo = await promo.getByRole('img', { name: 'Rona Wireless Headphones' }).boundingBox()
   const title = await firstProduct.boundingBox()
 
+  expect(photo.width).toBeGreaterThanOrEqual(100)
+  expect(photo.width).toBeLessThanOrEqual(108)
   expect(title.x).toBeGreaterThanOrEqual(photo.x + photo.width)
 
   const card = promo.locator(':is(.layout-product, .product-card-layout)', {
     has: view.getByRole('heading', { name: 'Rona Wireless Headphones' }),
   })
+
+  const badge = await card.getByText('Pilihan audio', { exact: true }).boundingBox()
+  expect(badge.y - photo.y).toBeGreaterThanOrEqual(2)
+  expect(badge.x).toBeGreaterThan(photo.x)
+  expect(badge.x + badge.width).toBeLessThanOrEqual(photo.x + photo.width)
+  expect(badge.y + badge.height).toBeLessThanOrEqual(photo.y + photo.height)
 
   const price = await card.getByText('$39.00', { exact: true }).boundingBox()
   const maker = await card.getByText('Suara Rona', { exact: true }).boundingBox()
@@ -1158,18 +1219,42 @@ async function verifyPasarSelaMobileHome(view, page) {
   expect(price.y - (title.y + title.height)).toBeLessThan(8)
   expect(maker.y - (price.y + price.height)).toBeLessThan(8)
   expect(category.y - (maker.y + maker.height)).toBeLessThan(8)
-  await expect(promo.getByRole('button', { name: 'Next slide' })).not.toBeInViewport()
-  await expect(promo.getByRole('button', { name: 'Previous slide' })).not.toBeInViewport()
-
-  const track = await promo.locator('.carousel-viewport, [data-carousel-strip]').boundingBox()
-  const swipeArea = { ...track, y: photo.y, height: photo.height }
   const nextProduct = promo.getByRole('heading', { name: 'Saku Sling Pack' })
-  const input = await page.context().newCDPSession(page)
+  const viewport = promo.locator('.carousel-viewport, [data-carousel-strip]')
+  const status = promo.locator('[data-carousel-count]')
+  await expect(promo.locator('.carousel-navigation')).toBeHidden()
+  await expect(status).toHaveAttribute('aria-live', 'polite')
+  await viewport.press('ArrowRight')
+  await expect(nextProduct).toBeInViewport({ ratio: 0.9 })
+  await expect(status).toHaveText(/^\s*Slide 2 of \d+\s*$/)
+  await viewport.press('ArrowLeft')
+  await expect(firstProduct).toBeInViewport({ ratio: 0.9 })
 
+  const expectStart = () =>
+    expect.poll(() => viewport.evaluate((strip) => strip.scrollLeft)).toBeLessThan(4)
+  await viewport.scrollIntoViewIfNeeded()
+  await expectStart()
+  const track = await viewport.boundingBox()
+  const currentPhoto = await promo
+    .getByRole('img', { name: 'Rona Wireless Headphones' })
+    .boundingBox()
+  const swipeArea = { ...track, y: currentPhoto.y, height: currentPhoto.height }
+
+  if (view === page) {
+    const initialUrl = page.url()
+    await dragPromo(page, swipeArea, -1)
+    await expect(nextProduct).toBeInViewport({ ratio: 0.9 })
+    await dragPromo(page, swipeArea, 1)
+    await expect(firstProduct).toBeInViewport({ ratio: 0.9 })
+    await expectStart()
+    expect(page.url()).toBe(initialUrl)
+  }
+
+  const input = await page.context().newCDPSession(page)
   try {
     if (view !== page) {
       const x = track.x + track.width * 0.25
-      const y = photo.y + photo.height / 2
+      const y = swipeArea.y + swipeArea.height / 2
       await page.mouse.move(x, y)
       await page.mouse.wheel(track.width, 0)
 
@@ -1200,6 +1285,7 @@ async function verifyPasarSelaMobileHome(view, page) {
       })
 
       await expect(firstProduct).toBeInViewport({ ratio: 0.9 })
+      await expectStart()
     }
 
     await input.send('Emulation.setTouchEmulationEnabled', { enabled: true })
@@ -1214,6 +1300,16 @@ async function verifyPasarSelaMobileHome(view, page) {
     await input.send('Emulation.setTouchEmulationEnabled', { enabled: false })
     await input.detach()
   }
+}
+
+async function dragPromo(page, area, direction) {
+  const middle = area.x + area.width / 2
+  const offset = (area.width * 0.68 * direction) / 2
+  const y = area.y + area.height / 2
+  await page.mouse.move(middle - offset, y)
+  await page.mouse.down()
+  await page.mouse.move(middle + offset, y, { steps: 10 })
+  await page.mouse.up()
 }
 
 async function swipePromo(touch, page, area, direction) {

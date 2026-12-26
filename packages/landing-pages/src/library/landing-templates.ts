@@ -2,6 +2,28 @@ import { librarySampleImage, librarySampleImageAlt } from '@ui-builder/core/comp
 import type { BlockTemplate } from '@ui-builder/core/library'
 
 export const landingTemplates = {
+  hero: {
+    label: 'Hero section',
+    description: 'A page title, short introduction, and button.',
+    root: {
+      name: 'Hero section',
+      type: 'container',
+      props: { text: '', padding: 24, gap: 12, background: '#eef3ef', landmark: 'section' },
+      children: [
+        {
+          name: 'Headline',
+          type: 'heading',
+          props: { text: 'Welcome to our site', headingLevel: 'h1' },
+        },
+        {
+          name: 'Introduction',
+          type: 'text',
+          props: { text: 'Tell visitors what you do and how you can help.' },
+        },
+        { name: 'Call to action', type: 'button', props: { text: 'Learn more' } },
+      ],
+    },
+  },
   features: {
     label: 'Feature grid',
     description: 'An introduction and two side-by-side cards.',

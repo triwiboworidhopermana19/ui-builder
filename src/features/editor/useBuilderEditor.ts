@@ -10,7 +10,12 @@ import {
   type DropTarget,
   type LayoutNode,
 } from '@ui-builder/core/layout'
-import { blockTemplates, createBlock, type LibraryItem } from '@ui-builder/project-preset/library'
+import {
+  blockTemplates,
+  createBlock,
+  createLayoutElement,
+  type LibraryItem,
+} from '@ui-builder/project-preset/library'
 import { createReusableInstance } from '@ui-builder/core/reusableComponents'
 import { editorExtensions } from './builder-extensions'
 import { componentRegistry } from './component-registry'
@@ -85,6 +90,9 @@ export function useBuilderEditor(initialProject?: BuilderProject, initialPageId?
         node: createBlock(item.key, () => crypto.randomUUID()),
         label: blockTemplates[item.key].label,
       }
+    }
+    if (item.kind === 'layout') {
+      return createLayoutElement(item.key, () => crypto.randomUUID())
     }
 
     const component = componentsById.value.get(item.key)

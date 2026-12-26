@@ -166,7 +166,7 @@
 }
 
 .product-text-link:hover {
-  text-decoration: underline;
+  color: var(--color-ink, var(--ink));
 }
 
 .product-page-grid,

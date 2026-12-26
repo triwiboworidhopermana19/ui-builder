@@ -103,6 +103,13 @@ export function renderContainer(
     {
       ...attributes,
       id: kind === 'tablePanel' ? `panel-${node.id}` : undefined,
+      'data-dashboard-report-view': props.dashboardReportView,
+      hidden: Boolean(
+        context.dashboardRows &&
+        props.dashboardReportView &&
+        props.dashboardReportView !== 'Overview',
+      ),
+      tabindex: props.dashboardReportView ? '-1' : attributes.tabindex,
       ...(kind === 'dashboard' && {
         'data-dashboard': JSON.stringify(childContext.dashboardRows),
         'data-dashboard-id': node.id,
@@ -203,6 +210,7 @@ function containerChildContext(
     return {
       ...context,
       dashboardRows: readDashboardRows(node.props.dashboardRows ?? ''),
+      dashboardInitialPeriod: node.props.dashboardInitialPeriod,
       adminDashboard: node.props.dashboardTheme === 'admin',
     }
   }
@@ -262,58 +270,62 @@ function renderDashboardSidebar(
     { ...attributes, 'data-sidebar': '', 'data-admin-sidebar': '' },
     element(
       'div',
-      { class: 'export-dashboard-mobile-header' },
+      { class: 'export-dashboard-rail' },
+      element(
+        'div',
+        { class: 'export-dashboard-mobile-header' },
+        element(
+          'button',
+          {
+            type: 'button',
+            class: 'drawer-toggle export-dashboard-icon-button',
+            'data-drawer-toggle': '',
+            'aria-label': 'Open dashboard navigation',
+            'aria-controls': navigationId,
+            'aria-haspopup': 'dialog',
+            'aria-expanded': 'false',
+          },
+          renderer.navigationIcon('menu'),
+        ),
+        element('strong', {}, label),
+      ),
       element(
         'button',
         {
           type: 'button',
-          class: 'drawer-toggle export-dashboard-icon-button',
-          'data-drawer-toggle': '',
-          'aria-label': 'Open dashboard navigation',
+          class: 'admin-sidebar-toggle export-dashboard-icon-button',
+          'data-admin-sidebar-toggle': '',
           'aria-controls': navigationId,
-          'aria-haspopup': 'dialog',
-          'aria-expanded': 'false',
+          'aria-label': 'Collapse sidebar',
+          'aria-expanded': 'true',
         },
-        renderer.navigationIcon('menu'),
+        renderer.navigationIcon('dashboardSidebar'),
       ),
-      element('strong', {}, label),
-    ),
-    element(
-      'button',
-      {
-        type: 'button',
-        class: 'admin-sidebar-toggle export-dashboard-icon-button',
-        'data-admin-sidebar-toggle': '',
-        'aria-controls': navigationId,
-        'aria-label': 'Collapse sidebar',
-        'aria-expanded': 'true',
-      },
-      renderer.navigationIcon('dashboardSidebar'),
-    ),
-    element(
-      'dialog',
-      {
-        class: 'drawer-panel',
-        id: navigationId,
-        'data-drawer-panel': '',
-        'aria-label': 'Dashboard navigation',
-        open: true,
-      },
       element(
-        'button',
+        'dialog',
         {
-          type: 'button',
-          class: 'export-dashboard-icon-button',
-          'data-close-admin-drawer': '',
-          'aria-label': 'Close dashboard navigation',
-          autofocus: true,
+          class: 'drawer-panel',
+          id: navigationId,
+          'data-drawer-panel': '',
+          'aria-label': 'Dashboard navigation',
+          open: true,
         },
-        renderer.navigationIcon('close'),
-      ),
-      element(
-        'nav',
-        { class: 'export-dashboard-sidebar-links', 'aria-label': 'Dashboard views' },
-        ...children,
+        element(
+          'button',
+          {
+            type: 'button',
+            class: 'export-dashboard-icon-button',
+            'data-close-admin-drawer': '',
+            'aria-label': 'Close dashboard navigation',
+            autofocus: true,
+          },
+          renderer.navigationIcon('close'),
+        ),
+        element(
+          'nav',
+          { class: 'export-dashboard-sidebar-links', 'aria-label': 'Dashboard views' },
+          ...children,
+        ),
       ),
     ),
   )

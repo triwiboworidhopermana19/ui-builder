@@ -30,7 +30,7 @@ body {
 }
 a {
   color: var(--accent);
-  text-underline-offset: 0.14em;
+  text-decoration: none;
 }
 button,
 input,

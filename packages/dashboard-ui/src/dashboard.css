@@ -135,6 +135,30 @@
     grid-column: 2;
   }
 
+  .dashboard-shell[data-dashboard-theme='admin']
+    .dashboard-grid:not([data-dashboard-navigation='top'])
+    > .dashboard-sidebar-cell {
+    align-self: stretch;
+  }
+
+  .dashboard-shell[data-dashboard-theme='admin']
+    .dashboard-grid:not([data-dashboard-navigation='top'])
+    > .dashboard-sidebar-cell
+    > .block-preview {
+    block-size: 100%;
+  }
+
+  .dashboard-shell[data-dashboard-theme='admin']
+    .dashboard-grid:not([data-dashboard-navigation='top'])
+    > .dashboard-sidebar-cell
+    > .block-preview
+    > .dashboard-sidebar {
+    position: sticky;
+    top: 0;
+    max-block-size: 100dvh;
+    overflow: auto;
+  }
+
   .dashboard-grid > .dashboard-sidebar-cell {
     grid-column: 1;
     grid-row: 1;
@@ -146,6 +170,47 @@
 
 .dashboard-shell .dashboard-chart-cell {
   align-self: stretch;
+}
+
+.dashboard-shell [data-dashboard-report-view] {
+  scroll-margin-block-start: 4.5rem;
+}
+
+.dashboard-sidebar-cell:has([data-section-anchor='fieldwork-navigation']) {
+  background: #17363c;
+  color: #f0f8f6;
+}
+
+[data-section-anchor='fieldwork-navigation'] {
+  --dashboard-surface: #17363c;
+  --dashboard-panel: #17363c;
+  --color-edge: #426366;
+  --color-muted: #bbd0cf;
+  --color-accent: #a7f1dc;
+  --color-control-hover: #294f51;
+  color: #f0f8f6;
+}
+
+.dashboard-sidebar-cell:has([data-section-anchor='fieldwork-navigation']) .dashboard-icon-button {
+  border-color: #426366;
+  background-color: #17363c;
+  color: #f0f8f6;
+}
+
+.dashboard-metric-comparison {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-metric-comparison[data-tone='positive'] {
+  color: var(--dashboard-accent, #116650);
+}
+
+.dashboard-metric-comparison[data-tone='negative'] {
+  color: #a83e32;
 }
 
 .dashboard-shell .dashboard-chart-cell > .block-preview,
@@ -377,8 +442,11 @@
 
 .dashboard-breadcrumbs button {
   padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  color: var(--dashboard-accent);
+}
+
+.dashboard-breadcrumbs button:hover {
+  color: var(--dashboard-text);
 }
 
 .dashboard-breadcrumbs [aria-current='page'] {
@@ -457,6 +525,12 @@
 }
 
 @container dashboard-shell (width < 896px) {
+  .dashboard-shell[data-dashboard-theme='admin'] .dashboard-grid > .dashboard-sidebar-cell {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+  }
+
   .dashboard-sidebar {
     --dashboard-compact: 1;
   }

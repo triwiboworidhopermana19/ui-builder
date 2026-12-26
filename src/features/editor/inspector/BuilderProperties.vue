@@ -6,7 +6,7 @@ import type { EditorField } from '../builder-extensions'
 import { componentRegistry } from '../component-registry'
 import type { ContainerStyle } from '@ui-builder/project-preset/containerStyle'
 import type { LayerAppearance, LayerStyleScope } from '@ui-builder/core/layerStyle'
-import type { LayoutNode } from '@ui-builder/core/layout'
+import { flattenLayoutNodes, type LayoutNode } from '@ui-builder/core/layout'
 import type { BuilderPage, SharedSection } from '@ui-builder/project-preset'
 import { layerTitle } from '../layers/layer-labels'
 import ComponentGlyph from '../library/ComponentGlyph.vue'
@@ -15,7 +15,9 @@ import type { PageUsage } from '../library/project-usage'
 import BuilderInteractions from './BuilderInteractions.vue'
 import ComponentProperties from './ComponentProperties.vue'
 import ContainerProperties from './ContainerProperties.vue'
+import ContainerSpacingFields from './ContainerSpacingFields.vue'
 import LayerCustomCss from './LayerCustomCss.vue'
+import LayerSpacingField from './LayerSpacingField.vue'
 import LayerStyleInspector from './LayerStyleInspector.vue'
 import PropertySelection from './PropertySelection.vue'
 import RecordDetailsProperties from './RecordDetailsProperties.vue'
@@ -23,6 +25,7 @@ import { WorkspaceIcon } from '@ui-builder/vue-runtime/icons'
 
 const props = defineProps<{
   selectedNode?: LayoutNode
+  sectionId?: string
   nodes: LayoutNode[]
   pages: BuilderPage[]
   pageName: string
@@ -31,6 +34,7 @@ const props = defineProps<{
   canShareSection?: boolean
   canSaveReusable?: boolean
   canDelete?: boolean
+  canAddInside?: boolean
   reusable?: {
     name: string
     modified: boolean
@@ -48,6 +52,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   updateField: [key: EditorField['key'], value: string | boolean]
+  updateFields: [changes: Record<string, string | boolean>]
   endTextEdit: []
   updateInteraction: [changes: Pick<Partial<BlockProps>, 'action' | 'searchDelay' | 'searchTarget'>]
   shareSection: []
@@ -57,11 +62,13 @@ const emit = defineEmits<{
   manageCatalog: []
   saveReusable: []
   delete: []
+  addInside: []
   resetReusable: []
   publishReusable: []
   detachReusable: []
   editMainComponent: []
   selectComponentCopy: []
+  selectContent: [id: string]
   openPage: [page: PageUsage]
   updateContainerStyle: [changes: Partial<ContainerStyle>]
   updateDashboardData: [id: string, source: string]
@@ -74,22 +81,17 @@ const hasActions = computed(() =>
   ['button', 'tableSearch', 'storeSearch'].includes(props.selectedNode?.type ?? ''),
 )
 
-const defaultTab = computed(() => {
+const currentTab = computed(() =>
+  tab.value === 'auto' || (tab.value === 'actions' && !hasActions.value) ? 'content' : tab.value,
+)
+
+const sectionContent = computed(() => {
   const node = props.selectedNode
 
-  return node?.type === 'container' &&
-    node.props.layout !== 'catalog' &&
-    !props.reusable &&
-    node.id !== props.productCardId
-    ? 'design'
-    : 'content'
+  return node?.type === 'container'
+    ? flattenLayoutNodes(node.children).filter((layer) => layer.type !== 'container')
+    : []
 })
-
-const currentTab = computed(() =>
-  tab.value === 'auto' || (tab.value === 'actions' && !hasActions.value)
-    ? defaultTab.value
-    : tab.value,
-)
 
 const styleScope = defineModel<LayerStyleScope>('styleScope', { default: 'base' })
 
@@ -147,6 +149,23 @@ defineExpose({ focusDesign, focusHeading })
           @click="emit('delete')"
         >
           <WorkspaceIcon name="trash" />
+        </button>
+      </div>
+      <div
+        v-if="canAddInside || (sectionId && selectedNode?.id !== sectionId)"
+        class="mt-2 flex flex-wrap gap-1.5"
+      >
+        <button v-if="canAddInside" type="button" class="toolbar-button" @click="emit('addInside')">
+          <WorkspaceIcon name="plus" />
+          Add inside
+        </button>
+        <button
+          v-if="sectionId && selectedNode?.id !== sectionId"
+          class="toolbar-button"
+          type="button"
+          @click="emit('selectContent', sectionId)"
+        >
+          Back to section
         </button>
       </div>
       <ComponentUsage
@@ -209,6 +228,66 @@ defineExpose({ focusDesign, focusHeading })
     </div>
     <div v-if="selectedNode" class="workspace-inspector-body">
       <template v-if="currentTab === 'content'">
+        <div class="inspector-sections">
+          <ComponentProperties
+            :key="selectedNode.id"
+            :node="selectedNode"
+            :nodes="nodes"
+            :catalog-fields="catalogFields"
+            @update-field="(key, value) => emit('updateField', key, value)"
+            @update-fields="emit('updateFields', $event)"
+            @end-text-edit="emit('endTextEdit')"
+            @update-dashboard-data="(id, source) => emit('updateDashboardData', id, source)"
+            @show-actions="tab = 'actions'"
+          />
+        </div>
+        <section
+          :key="selectedNode.id"
+          class="inspector-sections style-section"
+          aria-labelledby="layer-spacing"
+        >
+          <h3 id="layer-spacing" class="style-section-label">Spacing</h3>
+          <div class="style-section-content">
+            <div class="style-pair">
+              <LayerSpacingField
+                label="Margin"
+                :class="{ 'style-field-wide': selectedNode.type === 'container' }"
+                :value="selectedNode.style?.base?.margin"
+                @change="emit('updateLayerStyle', 'base', { margin: $event })"
+              />
+              <LayerSpacingField
+                v-if="selectedNode.type !== 'container'"
+                label="Padding"
+                :value="selectedNode.style?.base?.padding"
+                @change="emit('updateLayerStyle', 'base', { padding: $event })"
+              />
+            </div>
+            <ContainerSpacingFields
+              v-if="selectedNode.type === 'container'"
+              :settings="selectedNode.props"
+              padding-label="Padding"
+              @change="emit('updateContainerStyle', $event)"
+            />
+          </div>
+        </section>
+        <details
+          v-if="sectionContent.length"
+          :key="`content-${selectedNode.id}`"
+          class="inspector-sections style-section"
+        >
+          <summary>Section content <WorkspaceIcon name="chevron" /></summary>
+          <div class="style-section-content grid gap-2">
+            <button
+              v-for="layer in sectionContent"
+              :key="layer.id"
+              class="toolbar-button text-left"
+              type="button"
+              @click="emit('selectContent', layer.id)"
+            >
+              {{ layerTitle(layer) }}
+            </button>
+          </div>
+        </details>
         <PropertySelection
           :selected-node="selectedNode"
           :has-shared-section="Boolean(sharedSection)"
@@ -230,18 +309,6 @@ defineExpose({ focusDesign, focusHeading })
           @publish-reusable="emit('publishReusable')"
           @detach-reusable="emit('detachReusable')"
         />
-        <div class="inspector-sections">
-          <ComponentProperties
-            :key="selectedNode.id"
-            :node="selectedNode"
-            :nodes="nodes"
-            :catalog-fields="catalogFields"
-            @update-field="(key, value) => emit('updateField', key, value)"
-            @end-text-edit="emit('endTextEdit')"
-            @update-dashboard-data="(id, source) => emit('updateDashboardData', id, source)"
-            @show-actions="tab = 'actions'"
-          />
-        </div>
       </template>
       <template v-else-if="currentTab === 'design'">
         <RecordDetailsProperties
@@ -261,7 +328,6 @@ defineExpose({ focusDesign, focusHeading })
           :layer-style="selectedNode.style"
           :layout="selectedNode.type === 'container' ? selectedNode.props.layout : undefined"
           :heading="selectedNode.type === 'heading'"
-          @change-layout="emit('updateContainerStyle', { layout: $event })"
           @change="(scope, changes) => emit('updateLayerStyle', scope, changes)"
         >
           <template #container>

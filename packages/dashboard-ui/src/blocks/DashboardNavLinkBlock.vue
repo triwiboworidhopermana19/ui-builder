@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watchEffect } from 'vue'
+import { nextTick, watchEffect } from 'vue'
 import { type DashboardView } from '@ui-builder/dashboard/dashboardOptions'
 import { useDashboard } from '../dashboard-scope'
 import { WorkspaceIcon } from '@ui-builder/vue-runtime/icons'
@@ -30,9 +30,21 @@ watchEffect((onCleanup) => {
   })
 })
 
-function navigate() {
-  if (dashboard?.value) {
-    dashboard.value.view.value = props.dashboardView
+async function navigate(event: MouseEvent) {
+  const scope = dashboard?.value
+  if (!scope || scope.view.value === props.dashboardView) {
+    return
+  }
+
+  const dashboardRoot = (event.currentTarget as HTMLButtonElement).closest('.dashboard-shell')
+  scope.view.value = props.dashboardView
+  await nextTick()
+  const panel = dashboardRoot?.querySelector<HTMLElement>(
+    `[data-dashboard-report-view="${props.dashboardView}"]`,
+  )
+  if (panel) {
+    panel.focus({ preventScroll: true })
+    dashboardRoot?.scrollIntoView({ block: 'start', behavior: 'instant' })
   }
 }
 </script>

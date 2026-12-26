@@ -11,6 +11,7 @@ test('a Code workspace switches files and stays together in the Builder and web 
   await page.goto('/')
 
   const library = page.getByRole('region', { name: 'Library', exact: true })
+  await library.getByRole('button', { name: 'Elements', exact: true }).click()
   await library.getByRole('searchbox', { name: 'Search library' }).fill('Code workspace')
   const addWorkspace = library.getByRole('button', { name: 'Add Code workspace' })
   await expect(addWorkspace).toBeVisible()
@@ -21,12 +22,47 @@ test('a Code workspace switches files and stays together in the Builder and web 
     { path: 'src/main.ts', text: 'const ready = true\n', language: 'typescript' },
     { path: 'scripts/start.sh', text: 'npm run dev\n', language: 'bash' },
   ]
-  await properties.getByRole('textbox', { name: 'Files (JSON)' }).fill(JSON.stringify(fileList))
+  await expect(properties.getByRole('textbox', { name: 'Files (JSON)' })).toHaveCount(0)
+  await expect(properties.getByText('Project files', { exact: true })).toBeVisible()
+  await properties.getByRole('button', { name: 'Edit files', exact: true }).click({ timeout: 3000 })
+  const dialog = page.getByRole('dialog', { name: 'Edit files' })
+  const editFile = dialog.getByRole('combobox', { name: 'File to edit' })
+  const path = dialog.getByRole('textbox', { name: 'File path' })
+  const code = dialog.getByRole('textbox', { name: 'Code', exact: true })
+  const language = dialog.getByRole('combobox', { name: 'Language' })
+  const openFirst = dialog.getByRole('combobox', { name: 'File to open first' })
+  const saveFiles = dialog.getByRole('button', { name: 'Save files' })
+
+  await code.fill(fileList[0].text)
+  await editFile.selectOption({ label: 'README.md' })
+  await dialog.getByRole('button', { name: 'Remove file' }).click()
+  await dialog.getByRole('button', { name: 'Add file' }).click()
+  await expect(path).toBeFocused()
+  await path.fill(fileList[0].path)
+  await saveFiles.click()
+  await expect(dialog.getByRole('alert')).toContainText('already exists')
+  await path.fill(fileList[1].path)
+  await code.fill(fileList[1].text)
+  await language.selectOption(fileList[1].language)
+  await openFirst.selectOption({ label: fileList[1].path })
+  await saveFiles.click()
+
+  const canvas = page.frameLocator('iframe[title="Page canvas"]')
+  const visibleCanvasCode = canvas.locator('.ui-code-workspace code:visible')
+  await expect(visibleCanvasCode).toHaveText('npm run dev')
+  await page.getByRole('button', { name: 'Undo', exact: true }).click()
+  await expect(visibleCanvasCode).toHaveText('export const appName = "My app"')
+  await page.getByRole('button', { name: 'Redo', exact: true }).click()
+  await expect(visibleCanvasCode).toHaveText('npm run dev')
+
+  await properties.getByRole('button', { name: 'Edit files', exact: true }).click()
+  await expect(path).toHaveValue(fileList[1].path)
+  await openFirst.selectOption({ label: fileList[0].path })
+  await saveFiles.click()
 
   const saved = await downloadProjectJson(page)
   await importJson(page, await readFile(await saved.path(), 'utf8'))
 
-  const canvas = page.frameLocator('iframe[title="Page canvas"]')
   await expect(canvas.locator('.ui-code-workspace code:visible')).toHaveText('const ready = true')
 
   async function switchFile(view) {

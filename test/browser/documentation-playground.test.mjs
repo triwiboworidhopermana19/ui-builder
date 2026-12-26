@@ -215,7 +215,7 @@ test('the documentation editor changes and resets an example without changing it
   const workspace = dialog.frameLocator('iframe[title="Builder workspace"]')
   const canvas = workspace.frameLocator('iframe[title="Page canvas"]')
   const heading = canvas.getByRole('heading', { level: 1 })
-  const headingLayer = workspace.locator('[data-layer-row="studio-title"]')
+  const headingLayer = canvas.locator('[data-node-id="studio-title"]')
 
   const walkthrough = dialog.getByRole('region', { name: 'Make your first edit', exact: true })
   const hideWalkthrough = walkthrough.getByRole('button', { name: 'Hide walkthrough', exact: true })
@@ -244,7 +244,7 @@ test('the documentation editor changes and resets an example without changing it
   const heroSurface = canvas.locator('[data-node-id="studio-hero"] > .block-preview')
   await expect(heroSurface).toHaveCSS('background-color', 'rgb(24, 40, 74)')
   await expect(heroSurface).toHaveCSS('padding-left', '20px')
-  await expect(headingLayer.getByRole('button', { name: /Hero heading/ })).toHaveAttribute(
+  await expect(headingLayer.getByRole('button', { name: /Select Heading/ })).toHaveAttribute(
     'aria-pressed',
     'true',
   )
@@ -787,9 +787,10 @@ test('walkthrough links open a guided editor at the named control', async ({ pag
       <section data-anchor="example-editor"></section>
       <article data-anchor="docs-article">
         <ol>
-          <li>In [Properties → Content](builder:example-editor/hero-heading), replace the heading.</li>
+          <li>In [Properties](builder:example-editor/hero-heading), replace the heading.</li>
           <li>Open [Library → Blocks](builder:example-editor/faq-section). Add the FAQ section.</li>
           <li>Choose [Preview](builder:example-editor/website-preview) to test the link.</li>
+          <li>[Style the heading](builder:example-editor/mobile-heading) on mobile.</li>
         </ol>
       </article>
     </body></html>`,
@@ -809,7 +810,7 @@ test('walkthrough links open a guided editor at the named control', async ({ pag
   )
 
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.getByRole('link', { name: 'Properties → Content', exact: true }).click()
+  await page.getByRole('link', { name: 'Properties', exact: true }).click()
   const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
   const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
   await expect(workspace.getByRole('note', { name: 'Editor guide' })).toContainText(
@@ -822,10 +823,6 @@ test('walkthrough links open a guided editor at the named control', async ({ pag
     'true',
   )
   await expect(workspace.getByRole('region', { name: 'Canvas', exact: true })).toBeHidden()
-  await expect(properties.getByRole('button', { name: 'Content', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  )
   const textField = properties.getByRole('textbox', { name: 'Text', exact: true })
   await expect(textField).toBeFocused()
   await expect(textField).toBeInViewport()
@@ -849,6 +846,14 @@ test('walkthrough links open a guided editor at the named control', async ({ pag
     'true',
   )
   await expect(library.getByRole('button', { name: 'Add FAQ section' })).toBeFocused()
+
+  await playground.getByRole('button', { name: 'Close editor' }).click()
+  await page.getByRole('link', { name: 'Style the heading', exact: true }).click()
+  await expect(properties.getByRole('button', { name: 'Design', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(properties.getByRole('combobox', { name: 'Apply styles to' })).toBeFocused()
 })
 
 test('prose on a chapter without a playground formats code and links to Builder destinations', async ({

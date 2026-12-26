@@ -19,8 +19,6 @@
 
 .storefront-footer-dark :is([data-section-link]:enabled, a[data-page-link='outline']):hover {
   color: white;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 
 .store-header {

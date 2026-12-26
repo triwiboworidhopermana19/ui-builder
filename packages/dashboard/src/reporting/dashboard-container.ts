@@ -1,6 +1,12 @@
 import * as v from 'valibot'
 import { hexColorSchema, numberBetween } from '@ui-builder/core/validation'
 import { sampleDashboardData } from './dashboard-data.ts'
+import {
+  dashboardPeriods,
+  dashboardViews,
+  type DashboardPeriod,
+  type DashboardView,
+} from './dashboard-options.ts'
 import { dashboardThemes, dashboardGlassControls, type DashboardTheme } from './dashboard-theme.ts'
 
 export interface DashboardContainerStyle {
@@ -10,6 +16,8 @@ export interface DashboardContainerStyle {
   dashboardAccent?: string | null
   dashboardTheme?: DashboardTheme
   dashboardNavigation?: 'side' | 'top'
+  dashboardInitialPeriod?: DashboardPeriod
+  dashboardReportView?: DashboardView
   dashboardRows?: string
   dashboardGlassOpacity?: number
   dashboardDrawerOpacity?: number
@@ -37,8 +45,13 @@ function glassSettingSchema(key: keyof typeof dashboardGlassControls) {
 
 const dashboardColorSchema = v.nullish(hexColorSchema, null)
 
+export const dashboardSectionEntries = {
+  dashboardReportView: v.optional(v.picklist(dashboardViews)),
+}
+
 export const dashboardStyleSchema = v.object({
   dashboardNavigation: v.optional(v.picklist(['side', 'top'])),
+  dashboardInitialPeriod: v.optional(v.picklist(dashboardPeriods.map(({ value }) => value))),
   dashboardGlassOpacity: glassSettingSchema('dashboardGlassOpacity'),
   dashboardDrawerOpacity: glassSettingSchema('dashboardDrawerOpacity'),
   dashboardDrawerBlur: glassSettingSchema('dashboardDrawerBlur'),

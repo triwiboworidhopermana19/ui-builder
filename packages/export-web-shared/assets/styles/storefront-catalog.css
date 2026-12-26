@@ -263,9 +263,8 @@
   text-align: start;
 }
 
-.commerce-text-link:is(a, button:enabled):hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+:where(.commerce-text-link:is(a, button:enabled)):hover {
+  color: var(--color-ink, var(--ink));
 }
 
 :is([data-section-anchor='featured-campaigns'], [data-anchor='featured-campaigns']) {

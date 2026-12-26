@@ -4,6 +4,7 @@
 @import '@ui-builder/export-web-shared/assets/storefront-listing.css';
 @import '@ui-builder/export-web-shared/assets/styles/ranked-report.css';
 @import '@ui-builder/export-web-shared/assets/styles/dashboard-actions.css';
+@import '@ui-builder/export-web-shared/assets/styles/dashboard-workspace.css';
 @import '@ui-builder/export-web-shared/assets/styles/contact-form.css';
 @import '@ui-builder/dashboard-ui/dashboard-shell.css';
 @import '@ui-builder/dashboard-ui/dashboard-report-view.css';
@@ -23,3 +24,9 @@
 @source '../packages/vue-runtime/src';
 
 @source '../packages/dashboard-ui/src';
+
+@layer base {
+  :where(a:any-link) {
+    text-decoration: none;
+  }
+}

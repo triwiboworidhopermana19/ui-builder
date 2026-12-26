@@ -18,6 +18,7 @@ interface DashboardRange {
 export interface DashboardReport {
   range: DashboardRange | undefined
   totals: DashboardTotals
+  previousTotals?: DashboardTotals
   channels: [string, DashboardTotals][]
   daily: [string, DashboardTotals][]
   conversionTrend: { date: string; value: number }[]
@@ -49,6 +50,27 @@ interface ChartOptions extends ChartFormatters {
 
 export interface ReportingSupport {
   conversion(this: void, sessions: number, orders: number): number | undefined
+  formatDashboardComparison(
+    this: void,
+    totals: DashboardTotals,
+    previous: DashboardTotals | undefined,
+    metric: 'sessions' | 'orders' | 'conversion',
+  ): { text: string; tone: string } | undefined
+  formatDashboardTarget(
+    this: void,
+    target: string,
+    actual: string,
+    metric: 'manual' | 'orders' | 'sessions' | 'conversion',
+    totals?: DashboardTotals,
+  ):
+    | {
+        value: number
+        percentage: string
+        actual: string
+        target: string
+        remaining: string
+      }
+    | undefined
   formatDashboardRange(
     this: void,
     range: DashboardRange | undefined,

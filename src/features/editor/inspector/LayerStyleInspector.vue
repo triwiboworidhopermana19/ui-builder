@@ -23,7 +23,6 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  changeLayout: [layout: ContainerStyle['layout']]
   change: [scope: LayerStyleScope, changes: LayerAppearance | undefined]
 }>()
 
@@ -103,9 +102,7 @@ function toggleGradient(event: Event) {
       :appearance="appearance"
       :layout="layout"
       :row-gap="scopedStyle?.rowGap"
-      :show-container-layout="scope === 'base'"
       @change="update"
-      @change-layout="emit('changeLayout', $event)"
     />
     <slot v-if="scope === 'base'" name="container" />
 

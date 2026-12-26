@@ -4,29 +4,44 @@ import { componentCategories } from '@ui-builder/project-preset/componentDefinit
 import { componentRegistry, type ComponentKey } from '../component-registry'
 import {
   blockTemplates,
+  layoutElements,
   type LibraryItem,
-  type LibraryView,
 } from '@ui-builder/project-preset/library'
 import type { LibraryGuideItem } from '../editor-guide'
 import BuilderDockSwitcher from '../BuilderDockSwitcher.vue'
 import ComponentGlyph from './ComponentGlyph.vue'
 import LibraryBlockThumbnail from './LibraryBlockThumbnail.vue'
 import { WorkspaceIcon } from '@ui-builder/vue-runtime/icons'
+import {
+  projectTemplates,
+  type EditorLibraryView,
+  type ProjectTemplateId,
+} from '../templates/project-templates'
 
-const props = defineProps<{ highlightedItem?: LibraryGuideItem }>()
+const props = defineProps<{
+  highlightedItem?: LibraryGuideItem
+  parentLabel?: string
+  mainComponent?: boolean
+}>()
 
 const emit = defineEmits<{
   insert: [item: LibraryItem]
+  clearTarget: []
   dragStart: [event: DragEvent, item: LibraryItem]
   dragEnd: []
+  useTemplate: [id: ProjectTemplateId]
 }>()
 
-const view = defineModel<LibraryView>('view', { default: 'components' })
+const view = defineModel<EditorLibraryView>('view', { default: 'components' })
 
-const libraryPanels: { id: LibraryView; label: string }[] = [
+const panels: { id: EditorLibraryView; label: string }[] = [
   { id: 'components', label: 'Elements' },
   { id: 'blocks', label: 'Blocks' },
+  { id: 'templates', label: 'Template' },
 ]
+const libraryPanels = computed(() =>
+  props.mainComponent ? panels.filter(({ id }) => id !== 'templates') : panels,
+)
 
 const search = defineModel<string>('search', { default: '' })
 const panel = useTemplateRef('panel')
@@ -46,25 +61,49 @@ const excludedComponentKeys = new Set([
 const componentKeys = (Object.keys(componentRegistry) as ComponentKey[]).filter(
   (key) => !excludedComponentKeys.has(key),
 )
+const palette = [
+  ...componentKeys.map((key) => ({
+    item: { kind: 'component', key } as const,
+    label: componentRegistry[key].label,
+    category: key === 'container' ? 'Layout' : componentRegistry[key].category,
+    glyph: key,
+  })),
+  ...layoutElements.map(({ key, label }) => ({
+    item: { kind: 'layout', key } as const,
+    label,
+    category: 'Layout',
+    glyph: 'container' as const,
+  })),
+]
 
-const blockKeys = Object.keys(blockTemplates) as (keyof typeof blockTemplates)[]
+type BlockKey = keyof typeof blockTemplates
+const starterSections = new Set<BlockKey>([
+  'hero',
+  'features',
+  'spotlight',
+  'faq',
+  'announcement',
+  'testimonialGrid',
+  'results',
+  'gettingStarted',
+])
+const blockKeys = [
+  ...starterSections,
+  ...(Object.keys(blockTemplates) as BlockKey[]).filter((key) => !starterSections.has(key)),
+]
 
 const groups = computed(() => {
-  const matchingComponents = componentKeys.filter((key) => {
-    const { category, label } = componentRegistry[key]
-
-    return matchesSearch(label, category)
-  })
-
+  const matches = palette.filter(({ label, category }) => matchesSearch(label, category))
   const categories = new Set([
+    'Layout',
     ...componentCategories,
-    ...matchingComponents.map((key) => componentRegistry[key].category),
+    ...matches.map(({ category }) => category),
   ])
 
   return [...categories].flatMap((category) => {
-    const keys = matchingComponents.filter((key) => componentRegistry[key].category === category)
+    const elements = matches.filter((element) => element.category === category)
 
-    return keys.length ? [{ category, keys }] : []
+    return elements.length ? [{ category, elements }] : []
   })
 })
 
@@ -75,8 +114,11 @@ const blocks = computed(() =>
     return matchesSearch(label, description)
   }),
 )
+const templates = computed(() =>
+  projectTemplates.filter(({ label, description }) => matchesSearch(label, description)),
+)
 
-function isHighlighted(kind: LibraryGuideItem['kind'], key: LibraryGuideItem['key']) {
+function isHighlighted(kind: LibraryItem['kind'], key: LibraryItem['key']) {
   return props.highlightedItem?.kind === kind && props.highlightedItem.key === key
 }
 
@@ -109,6 +151,17 @@ function clearSearch(event: KeyboardEvent) {
 <template>
   <section ref="panel" class="editor-panel min-w-0" aria-labelledby="library">
     <h2 id="library" class="sr-only">Library</h2>
+    <div
+      v-if="parentLabel && view !== 'templates'"
+      class="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs"
+      role="group"
+      aria-label="Insertion target"
+    >
+      <span class="min-w-0 truncate font-semibold" :title="parentLabel"
+        >Inside {{ parentLabel }}</span
+      >
+      <button type="button" class="toolbar-button" @click="emit('clearTarget')">Add to page</button>
+    </div>
     <BuilderDockSwitcher
       v-model="view"
       :panels="libraryPanels"
@@ -135,19 +188,19 @@ function clearSearch(event: KeyboardEvent) {
         </h3>
         <div class="palette grid gap-0.5">
           <button
-            v-for="key in group.keys"
-            :key="key"
+            v-for="{ item, label, glyph } in group.elements"
+            :key="`${item.kind}:${item.key}`"
             class="palette-action flex min-h-8 min-w-0 cursor-grab items-center gap-2 rounded-md border-0 bg-transparent px-1.5 py-1 text-left text-[0.8125rem] hover:bg-control-hover active:cursor-grabbing"
             type="button"
-            :aria-label="`Add ${componentRegistry[key].label}`"
-            :data-library-highlight="isHighlighted('component', key) || undefined"
+            :aria-label="`Add ${label}`"
+            :data-library-highlight="isHighlighted(item.kind, item.key) || undefined"
             draggable="true"
-            @click="emit('insert', { kind: 'component', key })"
-            @dragstart="emit('dragStart', $event, { kind: 'component', key })"
+            @click="emit('insert', item)"
+            @dragstart="emit('dragStart', $event, item)"
             @dragend="emit('dragEnd')"
           >
-            <ComponentGlyph :type="key" />
-            <span class="min-w-0 flex-1 truncate">{{ componentRegistry[key].label }}</span>
+            <ComponentGlyph :type="glyph" />
+            <span class="min-w-0 flex-1 truncate">{{ label }}</span>
             <WorkspaceIcon name="plus" class="text-muted" />
           </button>
         </div>
@@ -156,7 +209,7 @@ function clearSearch(event: KeyboardEvent) {
         No matching components.
       </p>
     </template>
-    <template v-else>
+    <template v-else-if="view === 'blocks'">
       <div v-if="blocks.length" class="mt-3 grid min-w-0 gap-2.5">
         <button
           v-for="key in blocks"
@@ -191,6 +244,34 @@ function clearSearch(event: KeyboardEvent) {
       </div>
       <p v-else class="mt-3 mb-0 text-sm text-muted" role="status">No matching blocks.</p>
     </template>
+    <template v-else-if="view === 'templates' && !mainComponent">
+      <div v-if="templates.length" class="mt-3 grid min-w-0 gap-2.5">
+        <button
+          v-for="template in templates"
+          :key="template.id"
+          class="workspace-block-card workspace-template-card min-w-0 cursor-pointer text-left"
+          type="button"
+          :data-template="template.id"
+          :aria-label="`Use ${template.label} template`"
+          :aria-description="template.description"
+          @click="emit('useTemplate', template.id)"
+        >
+          <span class="workspace-block-preview" aria-hidden="true">
+            <LibraryBlockThumbnail :node="blockTemplates[template.thumbnail].root" />
+          </span>
+          <span class="workspace-block-caption">
+            <span
+              class="flex items-center justify-between gap-2 text-sm leading-tight font-semibold"
+            >
+              {{ template.label }}
+              <WorkspaceIcon name="chevron" class="workspace-template-arrow" aria-hidden="true" />
+            </span>
+            <span class="text-xs leading-snug text-muted">{{ template.description }}</span>
+          </span>
+        </button>
+      </div>
+      <p v-else class="mt-3 mb-0 text-sm text-muted" role="status">No matching templates.</p>
+    </template>
   </section>
 </template>
 
@@ -206,5 +287,9 @@ function clearSearch(event: KeyboardEvent) {
   overflow: hidden;
   border: 1px solid var(--color-edge);
   border-radius: 0.625rem;
+}
+
+.library-views :deep(.dock-tabs-track .workspace-button) {
+  padding-inline: 0.375rem;
 }
 </style>

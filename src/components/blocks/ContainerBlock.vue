@@ -149,6 +149,8 @@ function closeNavigationDisclosure(event: KeyboardEvent) {
     :data-mobile-navigation="showMobileDrawer ? '' : undefined"
     :data-dashboard-theme="layout === 'dashboard' ? (dashboardTheme ?? 'dark') : undefined"
     :data-dashboard-navigation="layout === 'dashboard' ? dashboardNavigation : undefined"
+    :data-dashboard-report-view="dashboardReportView"
+    :tabindex="dashboardReportView ? -1 : anchorAttrs.tabindex"
     :data-dashboard-glass="
       layout === 'dashboard' && isGlassDashboardTheme(dashboardTheme) ? '' : undefined
     "

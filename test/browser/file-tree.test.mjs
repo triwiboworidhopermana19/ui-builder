@@ -11,6 +11,7 @@ test('a File tree preserves authored paths and collapses folders in both web exp
   await page.goto('/')
 
   const library = page.getByRole('region', { name: 'Library', exact: true })
+  await library.getByRole('button', { name: 'Elements', exact: true }).click()
   await library.getByRole('searchbox', { name: 'Search library' }).fill('File tree')
   await library.getByRole('button', { name: 'Add File tree' }).click()
 

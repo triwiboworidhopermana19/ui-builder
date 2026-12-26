@@ -412,6 +412,24 @@
   order: 0;
 }
 
+:root:has([data-anchor='pasar-help'], [data-section-anchor='pasar-help'])
+  :is(
+    [data-anchor='pasar-header'],
+    [data-section-anchor='pasar-header'] > .canvas-list-wrap > .store-header-layout
+  ) {
+  grid-template-areas: 'brand nav bag';
+  grid-template-rows: auto;
+
+  > :is(.store-search, [data-component='storeSearch']) {
+    display: none;
+  }
+
+  @media (max-width: 700px) {
+    grid-template-areas: 'brand bag' 'nav nav';
+    grid-template-rows: auto auto;
+  }
+}
+
 :is(
   [data-anchor='pasar-navigation'],
   [data-section-anchor='pasar-navigation'] > .canvas-list-wrap > .builder-inline-layout
@@ -597,8 +615,11 @@
   ) {
     :is([data-product].layout-product, .product-card-layout) {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      grid-template-rows: repeat(3, max-content) minmax(max-content, 1fr);
+      grid-template-columns: var(--pasar-product-columns, minmax(0, 2fr) minmax(0, 3fr));
+      grid-template-rows: var(
+        --pasar-product-rows,
+        repeat(3, max-content) minmax(max-content, 1fr)
+      );
       align-items: start;
       column-gap: 0.625rem !important;
       row-gap: var(--layer-row-gap, var(--product-card-row-gap, 0.2rem)) !important;
@@ -637,6 +658,34 @@
   }
 
   :is([data-anchor='pasar-home-promo'], [data-section-anchor='pasar-home-promo']) {
+    --pasar-product-columns: clamp(5.375rem, 33%, 6.5rem) minmax(0, 1fr);
+    --pasar-product-rows: repeat(4, max-content);
+
+    :is([data-product].layout-product, .product-card-layout) {
+      align-content: center;
+
+      > :is(.image, [data-component='image']):first-child + :is(.badge, [data-component='badge']) {
+        position: relative;
+        grid-column: 1;
+        grid-row: 1 / 5;
+        align-self: start;
+        justify-self: start;
+        inset: auto;
+        margin-block-start: 0.25rem;
+        margin-inline-start: 0.125rem;
+        max-inline-size: calc(100% - 0.25rem);
+      }
+
+      :is(.badge, [data-component='badge'] .block-preview > span) {
+        padding: 0.15rem;
+        overflow: hidden;
+        font-size: 0.65rem;
+        line-height: 1.25;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
     :is(.layout-toolbar, .builder-toolbar-layout) {
       flex-wrap: nowrap;
       gap: 0.4rem !important;
@@ -675,38 +724,48 @@
         }
       }
     }
+  }
+}
+
+:is([data-anchor='pasar-home-promo'], [data-section-anchor='pasar-home-promo'])
+  :is(.layout-carousel, .carousel-layout) {
+  --carousel-swipe-tablet-columns: 3;
+}
+
+@media (max-width: 1023px) {
+  :is([data-anchor='pasar-home-promo'], [data-section-anchor='pasar-home-promo']) {
+    :is([data-product].layout-product, .product-card-layout) {
+      > h3,
+      > [data-component='heading'] > .block-preview > h3 {
+        display: -webkit-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+
+        @media (min-width: 641px) {
+          min-block-size: 2lh;
+        }
+      }
+
+      :is(.product-price, [data-component='productPrice'] p) {
+        color: var(--pasar-blue);
+        text-align: start !important;
+        font-weight: 700;
+      }
+    }
+
+    .layout-carousel > .carousel-navigation {
+      display: none;
+    }
 
     [data-carousel-strip] > * {
       scroll-snap-stop: always;
     }
 
-    :is(.carousel-arrows, .carousel-layout [role='group']:has(> button[aria-controls])) {
-      grid-area: 2 / 1;
-      align-self: start;
-      justify-self: center;
-      margin: 0.4rem 0 0;
-      padding: 0;
-
-      &:not(:has(:focus-visible)) {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-      }
-
-      > button {
-        width: 2.5rem;
-        height: 2.5rem;
-      }
-    }
-
-    :is(.carousel-pages, .carousel-pagination > div) {
-      display: none;
-    }
-
-    .carousel-pagination {
-      display: contents;
+    :is([data-carousel-strip], .carousel-scroll-viewport[tabindex]):focus-visible {
+      outline: 2px solid var(--pasar-blue);
+      outline-offset: 2px;
     }
   }
 }

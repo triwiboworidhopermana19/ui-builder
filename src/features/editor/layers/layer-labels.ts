@@ -8,7 +8,8 @@ interface TextRange {
 
 function layerText(node: LayoutNode) {
   const typeLabel = componentRegistry[node.type].label
-  const name = node.name || node.props.text.trim() || typeLabel
+  const title = node.type === 'code/workspace' ? node.props.caption : node.props.text
+  const name = node.name || (typeof title === 'string' && title.trim()) || typeLabel
 
   return [name, name === typeLabel ? '' : typeLabel] as const
 }

@@ -2,7 +2,7 @@ import { expect, test } from '../helpers/browser-coverage.mjs'
 import { createProject } from '@ui-builder/project-preset'
 import { importProject } from '../helpers/project-files.mjs'
 
-async function importContainer(page) {
+async function importContainer(page, layout = 'row') {
   const project = createProject({
     version: 1,
     nodes: [
@@ -10,7 +10,7 @@ async function importContainer(page) {
         id: 'section',
         name: 'Feature section',
         type: 'container',
-        props: { text: '', layout: 'row', gap: 16, padding: 20 },
+        props: { text: '', layout, gap: 16, padding: 20 },
         children: [{ id: 'copy', type: 'text', props: { text: 'Feature copy' } }],
         style: { base: { width: { unit: 'px', value: 300 } } },
       },
@@ -21,19 +21,17 @@ async function importContainer(page) {
   await importProject(page, project, 'style-inspector.json')
   await page.getByRole('button', { name: 'Layers', exact: true }).click()
   await page.locator('[data-layer-row="section"] > button[aria-pressed]').click()
+  await page.getByRole('button', { name: 'Design', exact: true }).click()
 }
 
 test('container layout settings and responsive style overrides preserve base values and reset', async ({
   page,
 }) => {
-  await importContainer(page)
+  await importContainer(page, 'carousel')
 
   const inspector = page.getByRole('region', { name: 'Properties', exact: true })
-  const layout = inspector.getByRole('combobox', { name: 'Container layout' })
 
-  await expect(layout).toHaveValue('row')
-
-  await layout.selectOption('carousel')
+  await expect(inspector.getByText('Carousel', { exact: true })).toBeVisible()
   await inspector.getByText('Container settings', { exact: true }).click()
 
   await expect(inspector.getByLabel('Slides per view on Desktop')).toBeVisible()

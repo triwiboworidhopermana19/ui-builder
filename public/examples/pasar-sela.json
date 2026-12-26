@@ -5454,7 +5454,8 @@
             "landmark": "section",
             "background": "#eff6ff",
             "gap": 16,
-            "padding": 20
+            "padding": 20,
+            "sectionAnchor": "pasar-help"
           },
           "name": "Bantuan pelanggan",
           "children": [

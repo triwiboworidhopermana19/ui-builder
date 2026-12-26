@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-  maxContainerSpacing,
-  type ContainerProps,
-  type ContainerStyle,
-} from '@ui-builder/project-preset/containerStyle'
+import type { ContainerProps, ContainerStyle } from '@ui-builder/project-preset/containerStyle'
 
 import {
   dashboardColors,
@@ -15,8 +11,15 @@ import {
 } from '@ui-builder/dashboard/dashboardTheme'
 
 import { WorkspaceIcon } from '@ui-builder/vue-runtime/icons'
+import {
+  dashboardPeriods,
+  dashboardViews,
+  type DashboardPeriod,
+  type DashboardView,
+} from '@ui-builder/dashboard/dashboardOptions'
 import DashboardDataEditor from '../records/DashboardDataEditor.vue'
 import ContainerLayoutSettings from './ContainerLayoutSettings.vue'
+import ContainerSpacingFields from './ContainerSpacingFields.vue'
 
 const props = defineProps<{ settings: ContainerProps }>()
 
@@ -37,17 +40,6 @@ function changeGlassValue(event: Event, key: (typeof dashboardGlassKeys)[number]
   }
 
   emit('change', { [key]: value })
-}
-
-function changeSpacing(event: Event, key: 'gap' | 'padding') {
-  const input = event.currentTarget as HTMLInputElement
-  if (!input.validity.valid) {
-    input.value = String(props.settings[key])
-
-    return
-  }
-
-  emit('change', { [key]: input.valueAsNumber })
 }
 
 function changeAnchor(event: Event) {
@@ -82,7 +74,43 @@ function changeLandmark(event: Event) {
         />
         Skeleton loader
       </label>
+      <label
+        v-if="settings.landmark === 'section' && settings.layout !== 'dashboard'"
+        class="grid gap-1 font-semibold"
+      >
+        Dashboard view
+        <select
+          :class="fieldClass"
+          :value="settings.dashboardReportView ?? ''"
+          @change="
+            emit('change', {
+              dashboardReportView: (($event.currentTarget as HTMLSelectElement).value ||
+                undefined) as DashboardView | undefined,
+            })
+          "
+        >
+          <option value="">All views</option>
+          <option v-for="view in dashboardViews" :key="view">{{ view }}</option>
+        </select>
+      </label>
       <template v-if="settings.layout === 'dashboard'">
+        <label class="grid gap-1 font-semibold">
+          Default date range
+          <select
+            :class="fieldClass"
+            :value="settings.dashboardInitialPeriod ?? 'all'"
+            @change="
+              emit('change', {
+                dashboardInitialPeriod: ($event.currentTarget as HTMLSelectElement)
+                  .value as DashboardPeriod,
+              })
+            "
+          >
+            <option v-for="{ value, label } in dashboardPeriods" :key="value" :value="value">
+              {{ label }}
+            </option>
+          </select>
+        </label>
         <label class="grid gap-1 font-semibold">
           Navigation position
           <select
@@ -203,39 +231,7 @@ function changeLandmark(event: Event) {
 
       <ContainerLayoutSettings :settings="settings" @change="emit('change', $event)" />
 
-      <div class="style-pair container-spacing">
-        <label class="style-field">
-          <span>Gap</span>
-          <span class="style-input">
-            <input
-              type="number"
-              min="0"
-              :max="maxContainerSpacing"
-              step="any"
-              required
-              :value="settings.gap"
-              @change="changeSpacing($event, 'gap')"
-            />
-            <span aria-hidden="true">px</span>
-          </span>
-        </label>
-
-        <label class="style-field">
-          <span>Content padding</span>
-          <span class="style-input">
-            <input
-              type="number"
-              min="0"
-              :max="maxContainerSpacing"
-              step="any"
-              required
-              :value="settings.padding"
-              @change="changeSpacing($event, 'padding')"
-            />
-            <span aria-hidden="true">px</span>
-          </span>
-        </label>
-      </div>
+      <ContainerSpacingFields :settings="settings" @change="emit('change', $event)" />
 
       <div v-if="settings.layout !== 'dashboard'" class="grid gap-1">
         <span class="container-label">Background color</span>

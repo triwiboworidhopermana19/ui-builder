@@ -86,7 +86,7 @@ export const codeDefinition = {
       fields: [
         {
           key: 'text',
-          label: 'Files (JSON)',
+          label: 'Files',
           section: 'Content',
           control: 'textarea',
           defaultValue: JSON.stringify(

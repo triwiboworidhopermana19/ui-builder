@@ -1,6 +1,8 @@
 import {
   conversion,
+  formatDashboardComparison,
   formatDashboardRange,
+  formatDashboardTarget,
   getDashboardReport,
   readDashboardRecords,
 } from '../support.ts'
@@ -10,6 +12,54 @@ import type { DashboardReport, DashboardTotals } from './support-types.ts'
 interface DashboardContext extends Pick<RuntimeContext, 'list' | 'make' | 'data' | 'inputs'> {
   renderChart(this: void, node: HTMLElement, value: unknown): void
   restoreQuery(this: void, table: HTMLTableElement): void
+}
+
+function renderComparisons(
+  dashboard: HTMLElement,
+  { totals, previousTotals }: DashboardReport,
+  list: RuntimeContext['list'],
+) {
+  for (const node of list(dashboard, '[data-metric-comparison]')) {
+    const metric = node.dataset.metricComparison
+    if (metric === 'sessions' || metric === 'orders' || metric === 'conversion') {
+      const summary = formatDashboardComparison(totals, previousTotals, metric)
+      node.textContent = summary?.text ?? node.dataset.comparisonFallback ?? ''
+      node.dataset.tone = summary?.tone ?? 'neutral'
+    }
+  }
+}
+
+function renderTargets(
+  dashboard: HTMLElement,
+  totals: DashboardTotals,
+  list: RuntimeContext['list'],
+) {
+  for (const card of list(dashboard, '[data-dashboard-target]')) {
+    const metric = card.dataset.dashboardTarget
+    if (metric !== 'orders' && metric !== 'sessions' && metric !== 'conversion') {
+      continue
+    }
+
+    const progress = formatDashboardTarget(
+      card.dataset.targetValue ?? '',
+      card.dataset.targetActual ?? '',
+      metric,
+      totals,
+    )
+    const meter = card.querySelector<HTMLMeterElement>('meter')
+    const percentage = card.querySelector('[data-target-percentage]')
+
+    if (progress && meter && percentage) {
+      meter.value = progress.value
+      percentage.textContent = progress.percentage
+      for (const key of ['actual', 'target', 'remaining'] as const) {
+        const amount = card.querySelector(`[data-target-amount="${key}"]`)
+        if (amount) {
+          amount.textContent = progress[key]
+        }
+      }
+    }
+  }
 }
 
 export function createDashboardRefresh({
@@ -127,12 +177,20 @@ export function createDashboardRefresh({
       node.textContent = periodLabel
     })
     renderMetrics(dashboard, report.totals)
+    renderComparisons(dashboard, report, list)
+    renderTargets(dashboard, report.totals, list)
     renderTables(dashboard, report.channels)
     renderCharts(dashboard, report)
   }
 
   function refreshNavigation(dashboard: HTMLElement, view: DashboardView) {
     let label: string = view
+
+    for (const panel of list(dashboard, '[data-dashboard-report-view]')) {
+      if (panel.closest('[data-dashboard]') === dashboard) {
+        panel.hidden = panel.dataset.dashboardReportView !== view
+      }
+    }
 
     for (const link of list(dashboard, '[data-dashboard-nav-link]')) {
       const active = link.dataset.dashboardView === view

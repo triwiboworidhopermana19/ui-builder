@@ -60,6 +60,11 @@ export function renderCarousel(
     },
     slideTrack,
     navigation,
-    element('span', { class: 'visually-hidden', 'data-carousel-count': '', 'aria-live': 'off' }),
+    element('span', {
+      class: 'visually-hidden',
+      'data-carousel-count': '',
+      role: 'status',
+      'aria-live': carouselAutoplay ? 'off' : 'polite',
+    }),
   )
 }

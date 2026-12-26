@@ -189,7 +189,9 @@ export function useCanvasCatalog(props: CanvasCatalogProps) {
       dashboard?.value
     ) {
       dashboard.value.period.value =
-        dashboardPeriods.find((period) => period.value === value)?.value ?? 'all'
+        dashboardPeriods.find((period) => period.value === value)?.value ??
+        props.containerStyle.dashboardInitialPeriod ??
+        'all'
     }
   }
 

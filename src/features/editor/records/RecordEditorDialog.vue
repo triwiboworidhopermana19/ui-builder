@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, useId, useTemplateRef } from 'vue'
 
-defineProps<{ title: string }>()
+defineProps<{ title: string; saveLabel?: string }>()
 const emit = defineEmits<{ save: []; input: [] }>()
 const titleId = useId()
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
@@ -35,7 +35,7 @@ defineExpose({
           Cancel
         </button>
         <button type="submit" class="workspace-button dashboard-data-save text-sm font-semibold">
-          Save data
+          {{ saveLabel ?? 'Save data' }}
         </button>
       </footer>
     </form>

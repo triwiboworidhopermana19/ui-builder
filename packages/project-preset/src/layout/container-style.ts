@@ -7,7 +7,7 @@ import {
 } from '@ui-builder/core/containerStyle'
 import { objectInputSchema } from '@ui-builder/core/validation'
 import { storefrontContainerEntries } from '@ui-builder/commerce/container'
-import { dashboardStyleSchema } from '@ui-builder/dashboard/container'
+import { dashboardSectionEntries, dashboardStyleSchema } from '@ui-builder/dashboard/container'
 
 export * from '@ui-builder/core/containerStyle'
 export { catalogColumnOptions } from '@ui-builder/commerce/container'
@@ -60,6 +60,7 @@ const containerStyleSchema = v.pipe(
   v.object({
     ...commonContainerStyleEntries,
     ...storefrontContainerEntries,
+    ...dashboardSectionEntries,
     layout: v.optional(v.picklist(containerLayouts), defaultContainerStyle.layout),
   }),
 )

@@ -12,3 +12,5 @@ coverage/
 packages/*/src/generated/*
 !packages/*/src/generated/*.d.ts
 /public/library/*/
+!/public/library/wedding/
+!/public/library/starter/

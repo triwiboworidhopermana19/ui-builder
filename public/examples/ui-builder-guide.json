@@ -1781,6 +1781,14 @@
                           "fontSize": 19
                         }
                       }
+                    },
+                    {
+                      "id": "docs-intro-editor-mode",
+                      "name": "Add sections and edit properties",
+                      "type": "text",
+                      "props": {
+                        "text": "Find ready-made sections under Library → Blocks. Select a layer and open Properties to edit its content and adjust margin, padding, and gap. Use Design for responsive styles or Actions to set what a button does."
+                      }
                     }
                   ]
                 },
@@ -3723,7 +3731,7 @@
                       "name": "Chapter summary",
                       "type": "text",
                       "props": {
-                        "text": "Use Elements to add one layer, Blocks to insert a section, and Reuse to place linked copies of a design."
+                        "text": "Use Elements to add one layer, Blocks to insert a section, and Template to start a project from a set of blocks. Reuse places linked copies of a design."
                       }
                     }
                   ]
@@ -13571,7 +13579,7 @@
                       "name": "Layout and breakpoints",
                       "type": "list",
                       "props": {
-                        "text": "Column stacks layers. Row puts them side by side. For a row that should stack at 640 px or less, select its container and turn on Stack on Mobile in [Design → Container settings](builder:example-responsive/stack-on-mobile).\nInline group wraps its children by default. Use Inline overflow to let a long strip of filters scroll sideways.\nWide and narrow columns is a layout for content with a sidebar. It uses one column at small widths.\nIn a Carousel, each direct child is a slide. Expandable content puts its children behind a control visitors can open.",
+                        "text": "In Library → Elements → Layout, add a Container to group a section. With it selected, choose Add inside in Properties and add a Row or Column. Select the Row or Column and choose Add inside again to place headings, images, or other layers in it.\nRow lays out its layers side by side and stacks them at 640 px or less by default. Column stacks them at every width. Use [Design → Container settings](builder:example-responsive/stack-on-mobile) to change how a row stacks.\nInline group wraps its children by default. Use Inline overflow to let a long strip of filters scroll sideways.\nWide and narrow columns is a layout for content with a sidebar. It uses one column at small widths.\nIn a Carousel, each direct child is a slide. Expandable content puts its children behind a control visitors can open. For ready-made sections like storefront headers, use Library → Blocks.",
                         "listStyle": "bullets"
                       }
                     }

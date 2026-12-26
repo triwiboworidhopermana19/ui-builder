@@ -164,6 +164,51 @@ export function conversion(sessions: number, orders: number) {
   return sessions ? (orders / sessions) * 100 : undefined
 }
 
+type TargetMetric = 'manual' | 'orders' | 'sessions' | 'conversion'
+
+const targetNumber = /^\d{1,15}(?:\.\d{1,2})?$/
+const targetAmount = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 })
+const targetPercentage = new Intl.NumberFormat(undefined, {
+  style: 'percent',
+  maximumFractionDigits: 1,
+})
+
+function readTargetNumber(text: string) {
+  const value = text.trim()
+
+  return targetNumber.test(value) ? Number(value) : 0
+}
+
+export function formatDashboardTarget(
+  targetValue: string,
+  manualActual: string,
+  metric: TargetMetric,
+  totals?: { orders: number; sessions: number },
+) {
+  const target = readTargetNumber(targetValue)
+  if (!target) {
+    return
+  }
+
+  let actual = readTargetNumber(manualActual)
+  if (totals && metric !== 'manual') {
+    actual =
+      metric === 'conversion' ? (conversion(totals.sessions, totals.orders) ?? 0) : totals[metric]
+  }
+
+  const value = Math.min(actual / target, 1)
+  const suffix = metric === 'conversion' ? '%' : ''
+  const format = (amount: number) => targetAmount.format(amount) + suffix
+
+  return {
+    value,
+    percentage: targetPercentage.format(value),
+    actual: format(actual),
+    target: format(target),
+    remaining: format(Math.max(target - actual, 0)),
+  }
+}
+
 const millisecondsPerDay = 86_400_000
 
 function dashboardRange(rows: readonly DashboardRecord[], period: DashboardPeriod) {
@@ -215,12 +260,8 @@ export function getDashboardReport(
 
   const metric: 'orders' | 'sessions' = view === 'Orders' ? 'orders' : 'sessions'
 
-  const totals = { sessions: 0, orders: 0 }
-
-  for (const row of selectedRows) {
-    totals.sessions += row.sessions
-    totals.orders += row.orders
-  }
+  const totals = countTotals(selectedRows)
+  const previousTotals = range && period !== 'all' ? previousPeriodTotals(rows, range) : undefined
 
   const channels = [...summarizeDashboard(selectedRows, 'channel')].sort(
     ([, left], [, right]) => right[metric] - left[metric],
@@ -236,7 +277,74 @@ export function getDashboardReport(
     return value === undefined ? [] : [{ date, value }]
   })
 
-  return { range, totals, channels, daily, conversionTrend, metric }
+  return { range, totals, previousTotals, channels, daily, conversionTrend, metric }
+}
+
+function countTotals(rows: readonly DashboardRecord[]) {
+  const totals = { sessions: 0, orders: 0 }
+
+  for (const row of rows) {
+    totals.sessions += row.sessions
+    totals.orders += row.orders
+  }
+
+  return totals
+}
+
+function previousPeriodTotals(
+  rows: readonly DashboardRecord[],
+  { start, end }: { start: number; end: number },
+) {
+  const length = end - start + millisecondsPerDay
+  const previousStart = start - length
+
+  if (!rows.some(({ date }) => Date.parse(date) <= previousStart)) {
+    return
+  }
+
+  const previousRows = rows.filter(({ date }) => {
+    const timestamp = Date.parse(date)
+    return timestamp >= previousStart && timestamp < start
+  })
+
+  return previousRows.length ? countTotals(previousRows) : undefined
+}
+
+const signedChange = new Intl.NumberFormat(undefined, {
+  maximumFractionDigits: 2,
+  signDisplay: 'exceptZero',
+})
+
+export function formatDashboardComparison(
+  totals: { sessions: number; orders: number },
+  previous: { sessions: number; orders: number } | undefined,
+  metric: 'sessions' | 'orders' | 'conversion',
+) {
+  if (!previous) {
+    return
+  }
+
+  const currentValue =
+    metric === 'conversion' ? conversion(totals.sessions, totals.orders) : totals[metric]
+  const previousValue =
+    metric === 'conversion' ? conversion(previous.sessions, previous.orders) : previous[metric]
+  if (
+    currentValue === undefined ||
+    previousValue === undefined ||
+    (metric !== 'conversion' && previousValue === 0)
+  ) {
+    return
+  }
+
+  const difference = currentValue - previousValue
+  const delta = metric === 'conversion' ? difference : (difference / previousValue) * 100
+  const precision = metric === 'conversion' ? 100 : 10
+  const rounded = Math.round(delta * precision) / precision
+  const unit = metric === 'conversion' ? ' pp' : '%'
+  return {
+    text: `${signedChange.format(rounded)}${unit} vs previous period`,
+    tone: rounded === 0 ? 'neutral' : rounded > 0 ? 'positive' : 'negative',
+  }
 }
 
 const spreadsheetColumns = ['date', 'channel', 'sessions', 'orders']

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import {
   containerLayoutLabels,
-  isContainerLayout,
   maxContainerSpacing,
   type ContainerStyle,
 } from '@ui-builder/project-preset/containerStyle'
@@ -13,12 +12,10 @@ const props = defineProps<{
   appearance: LayerAppearance
   layout?: ContainerStyle['layout']
   rowGap?: number
-  showContainerLayout: boolean
 }>()
 
 const emit = defineEmits<{
   change: [changes: LayerAppearance]
-  changeLayout: [layout: ContainerStyle['layout']]
 }>()
 
 const alignIcons = {
@@ -27,14 +24,6 @@ const alignIcons = {
   center: 'alignCenter',
   end: 'alignEnd',
 } as const
-
-function changeLayout(event: Event) {
-  const { value } = event.currentTarget as HTMLSelectElement
-
-  if (isContainerLayout(value)) {
-    emit('changeLayout', value)
-  }
-}
 
 function changeNumber(event: Event, previous: number | undefined, apply: (value: number) => void) {
   const input = event.currentTarget as HTMLInputElement
@@ -101,16 +90,7 @@ function changeRowGap(event: Event) {
   <section class="style-section style-compact-section" aria-labelledby="layer-layout">
     <h3 id="layer-layout" class="style-section-label">Layout</h3>
     <div class="style-section-content">
-      <label v-if="layout && showContainerLayout" class="style-field">
-        Container layout
-        <span class="style-input">
-          <select :value="layout" @change="changeLayout">
-            <option v-for="(label, mode) in containerLayoutLabels" :key="mode" :value="mode">
-              {{ label }}
-            </option>
-          </select>
-        </span>
-      </label>
+      <p v-if="layout" class="m-0 text-xs text-muted">{{ containerLayoutLabels[layout] }}</p>
       <label v-if="layout === 'product'" class="style-field">
         Vertical gap
         <span class="style-input">

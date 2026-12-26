@@ -45,6 +45,20 @@ function isRecordDetails(value: unknown): value is RecordDetails {
   )
 }
 
+function filterWorkspaceReports(input: HTMLInputElement) {
+  const panel = input.closest('[popover]')
+  const query = input.value.trim().toLowerCase()
+  let matched = false
+
+  for (const button of panel?.querySelectorAll<HTMLButtonElement>('[data-dashboard-view]') ?? []) {
+    const visible = (button.textContent ?? '').toLowerCase().includes(query)
+    button.hidden = !visible
+    matched ||= visible
+  }
+
+  panel?.querySelector('[data-workspace-no-results]')?.toggleAttribute('hidden', matched)
+}
+
 export default function mountReporting({
   root,
   signal,
@@ -115,8 +129,20 @@ export default function mountReporting({
     }
 
     dashboard.dataset.view = view
+    node.closest<HTMLElement>('.dashboard-workspace-popup[popover]')?.hidePopover()
     updateDashboard(dashboard)
     closeSidebar(node.closest('[data-sidebar]'))
+    const panel = dashboard.querySelector<HTMLElement>(`[data-dashboard-report-view="${view}"]`)
+    if (panel) {
+      panel.focus({ preventScroll: true })
+      dashboard.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+  })
+  listen(root, 'input', (event) => {
+    const input = event.target
+    if (input instanceof HTMLInputElement && input.matches('[data-workspace-search]')) {
+      filterWorkspaceReports(input)
+    }
   })
   onClick('[data-table-status-filter]', selectStatus)
   onClick('[data-clear-table-filters]', clearFilters)

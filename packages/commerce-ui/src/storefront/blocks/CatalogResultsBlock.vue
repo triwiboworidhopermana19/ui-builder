@@ -22,7 +22,7 @@ const catalog = inject(catalogKey, null)
     <button
       v-if="catalog.showLimit.value"
       type="button"
-      class="cursor-pointer rounded border-0 bg-transparent py-1 font-semibold text-accent hover:underline focus-visible:outline-2"
+      class="cursor-pointer rounded border-0 bg-transparent py-1 font-semibold text-accent hover:text-ink focus-visible:outline-2"
       :aria-expanded="catalog.showAll.value"
       @click="catalog.showAll.value = !catalog.showAll.value"
     >
@@ -32,7 +32,7 @@ const catalog = inject(catalogKey, null)
     <button
       v-if="catalog.canClear.value"
       type="button"
-      class="cursor-pointer border-0 bg-transparent font-semibold text-accent underline"
+      class="cursor-pointer border-0 bg-transparent font-semibold text-accent hover:text-ink"
       @click="catalog.clear"
     >
       Clear filters

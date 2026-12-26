@@ -163,6 +163,7 @@ test('component insertion, duplication, deletion, and history keep the canvas in
   await page.goto('/')
 
   const library = page.getByRole('region', { name: 'Library', exact: true })
+  await library.getByRole('button', { name: 'Elements', exact: true }).click()
   await library.getByRole('button', { name: 'Add Text', exact: true }).click()
 
   const canvas = page.frameLocator('iframe[title="Page canvas"]')
@@ -342,6 +343,7 @@ test('saving and editing a reusable component restores Reuse and updates both co
   await expect(mainEditor.getByRole('heading', { name: 'Promo banner' })).toBeFocused()
 
   await dock.getByRole('button', { name: 'Library', exact: true }).click()
+  await page.getByRole('button', { name: 'Elements', exact: true }).click()
   await page.getByRole('button', { name: 'Add Text', exact: true }).click()
   await page.getByRole('button', { name: 'Apply changes' }).click()
 
@@ -379,6 +381,7 @@ test('main component structure changes preserve instance overrides through Undo'
   await dock.getByRole('button', { name: 'Reuse', exact: true }).click()
   await page.getByRole('button', { name: 'Edit main component for Promo banner' }).click()
   await dock.getByRole('button', { name: 'Library', exact: true }).click()
+  await page.getByRole('button', { name: 'Elements', exact: true }).click()
   await page.getByRole('button', { name: 'Add Text', exact: true }).click()
   await page.getByRole('button', { name: 'Apply changes' }).click()
 

@@ -74,6 +74,52 @@ export const analyticsComponentDefinitions = {
       },
     ],
   },
+  metricComparison: {
+    label: 'Metric comparison',
+    category: 'Analytics',
+    fields: [
+      text('No comparable period', 'Fallback text'),
+      select('dashboardMetric', 'Data source', 'orders', 'Content'),
+    ],
+  },
+  targetProgress: {
+    label: 'Target progress',
+    category: 'Analytics',
+    fields: [
+      text('Order target', 'Title'),
+      description('Track progress toward a goal.', 'Subtitle'),
+      select('dashboardMetric', 'Data source', 'manual', 'Content'),
+      {
+        key: 'targetValue',
+        label: 'Target value',
+        control: 'text',
+        section: 'Content',
+        defaultValue: '500',
+      },
+      {
+        key: 'targetActual',
+        label: 'Manual actual value',
+        control: 'text',
+        section: 'Content',
+        defaultValue: '325',
+      },
+    ],
+  },
+  dashboardWorkspaceBar: {
+    label: 'Dashboard workspace bar',
+    category: 'Analytics',
+    fields: [
+      text('Fieldwork', 'Workspace name'),
+      description('Store team', 'Account label'),
+      {
+        key: 'workspaceNotice',
+        label: 'Activity message',
+        control: 'text',
+        section: 'Content',
+        defaultValue: 'Review fulfillment and check items near their reorder point.',
+      },
+    ],
+  },
   rankedList: {
     label: 'Ranked list',
     category: 'Analytics',

@@ -41,6 +41,22 @@
   > [data-admin-sidebar] {
   grid-column: 1;
   grid-row: 1;
+  display: block;
+  align-self: stretch;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+
+.layout-dashboard[data-dashboard-theme='admin']:not(
+    [data-admin-compact],
+    [data-dashboard-navigation='top']
+  )
+  > [data-admin-sidebar]
+  > .export-dashboard-rail {
+  position: sticky;
+  top: 0;
+  max-block-size: 100dvh;
+  overflow: auto;
 }
 
 .layout-dashboard[data-dashboard-theme='admin']:not(
@@ -55,6 +71,40 @@
   padding: 0;
   background: var(--dash-surface);
   border-inline-end: 1px solid var(--edge);
+}
+
+[data-admin-sidebar][data-anchor='fieldwork-navigation'] {
+  --dash-surface: #17363c;
+  --panel: #17363c;
+  --edge: #426366;
+  --muted: #bbd0cf;
+  --accent: #a7f1dc;
+  --dash-hover: #294f51;
+  color: #f0f8f6;
+}
+
+.layout-dashboard [data-dashboard-report-view] {
+  scroll-margin-block-start: 4.5rem;
+}
+
+.layout-dashboard [data-dashboard-report-view][hidden] {
+  display: none;
+}
+
+.dashboard-metric-comparison {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-metric-comparison[data-tone='positive'] {
+  color: var(--dash-accent, #116650);
+}
+
+.dashboard-metric-comparison[data-tone='negative'] {
+  color: #a83e32;
 }
 
 .export-dashboard-icon-button {
@@ -175,6 +225,9 @@
 }
 
 [data-admin-compact] > [data-admin-sidebar] {
+  position: sticky;
+  top: 0;
+  z-index: 4;
   border-inline-end: 0;
 }
 
@@ -198,7 +251,7 @@
     border-inline-end: 0;
     border-block-end: 1px solid var(--edge);
   }
-  .layout-dashboard[data-dashboard-navigation='top'] > .layout-sidebar > .drawer-panel {
+  .layout-dashboard[data-dashboard-navigation='top'] > .layout-sidebar .drawer-panel {
     display: block;
   }
   .layout-dashboard[data-dashboard-navigation='top'] .export-dashboard-sidebar-links {
@@ -364,8 +417,11 @@
   padding: 0;
   border: 0;
   background: transparent;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  color: var(--dash-accent);
+}
+
+.export-dashboard-breadcrumbs button:hover {
+  color: var(--dash-text);
 }
 
 .export-dashboard-breadcrumbs [aria-current='page'] {

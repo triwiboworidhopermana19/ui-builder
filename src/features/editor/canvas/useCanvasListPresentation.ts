@@ -129,9 +129,9 @@ export function useCanvasListPresentation(
 
     return {
       gap: `${style.gap}px`,
-      rowGap: options.productCard.value
-        ? `var(--layer-row-gap, var(--product-card-row-gap, ${style.gap}px))`
-        : undefined,
+      ...(options.productCard.value && {
+        rowGap: `var(--layer-row-gap, var(--product-card-row-gap, ${style.gap}px))`,
+      }),
       padding:
         style.layout === 'sidebar'
           ? `var(--dashboard-sidebar-padding, ${style.padding}px)`

@@ -11,6 +11,8 @@ This Vue 3 and Vite project builds a visual editor for composing pages from regi
 - Load [code-quality](.agents/skills/code-quality/SKILL.md) for refactors, new packages, exporter or validation changes, and quality tooling. Follow the coding standards below.
 - When changing a workspace package, read its `AGENTS.md` and the maintenance skill it links to. Give new packages both files and keep the skill under the package’s `.agents/skills/` directory so it travels with a repository split.
 - Use [builder-extensions](.agents/skills/builder-extensions/SKILL.md) when contributing a new component or feature package through the extension registry.
+- After changing a template, ask an independent GPT‑6.2 Sol agent with medium reasoning to review the rendered result. Request a 1–10 rating, specific professional feedback on design and usability, and an explicit approval decision. Address requested changes and send the revised template back to the reviewer until they approve it. Report the actual verdict and any verification limits when handing off the work.
+- Keep internal implementation plans out of `docs/`.
 - Run `npm run check` before handing off changes. Keep development bound to loopback.
 - After verification, remove generated `dist/` directories and workspace `.data/`. Move local databases, exported projects, and configuration to Trash before clearing them so they can be recovered.
 - Use the installed graphify skill when the user invokes `/graphify`. If a graph already exists, consult it for codebase questions.
@@ -22,5 +24,3 @@ This Vue 3 and Vite project builds a visual editor for composing pages from regi
 - Group workspace code by feature. Preserve saved component keys, public subpaths, routes, and generated file paths when reorganizing source.
 - Prefer readable control flow with early returns, braces, and blank lines between operations. Name regular expressions by what they match. Keep SonarJS cognitive complexity within the configured limit and explain any line-level lint exemption.
 - Keep package tests with their package, editor unit tests with their owning feature, and cross-package and browser suites under `test/`.
-
-@/Users/pace/.codex/RTK.md

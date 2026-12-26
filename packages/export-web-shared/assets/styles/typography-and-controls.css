@@ -120,7 +120,6 @@ select {
   color: var(--accent);
   font-weight: 600;
 }
-.catalog-toggle:hover,
-.catalog-clear {
-  text-decoration: underline;
+.catalog-toggle:hover {
+  color: var(--ink);
 }

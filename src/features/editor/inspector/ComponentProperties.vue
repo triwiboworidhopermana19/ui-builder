@@ -7,6 +7,7 @@ import { componentRegistry } from '../component-registry'
 import { findLayoutNode, type LayoutNode } from '@ui-builder/core/layout'
 import { buttonActions } from '@ui-builder/project-preset/pageActions'
 import BuilderBlockField from './BuilderBlockField.vue'
+import CodeWorkspaceFilesEditor from './CodeWorkspaceFilesEditor.vue'
 import DashboardDataEditor from '../records/DashboardDataEditor.vue'
 import SectionTargetField from './SectionTargetField.vue'
 import TableDataEditor from '../records/TableDataEditor.vue'
@@ -20,6 +21,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   updateField: [key: EditorField['key'], value: string | boolean]
+  updateFields: [changes: Record<string, string | boolean>]
   endTextEdit: []
   updateDashboardData: [id: string, source: string]
   showActions: []
@@ -107,7 +109,7 @@ const fieldGroups = computed(() => {
   const definition = componentRegistry[node.type]
 
   const visibleFields = isExtensionComponentKey(node.type)
-    ? definition.fields
+    ? definition.fields.filter(({ key }) => node.type !== 'code/workspace' || key !== 'initialPath')
     : definition.fields.filter(isVisibleField)
 
   const fields = visibleFields.map((field) => {
@@ -165,7 +167,15 @@ function sectionTitle(section: (typeof propertySections)[number]) {
     </summary>
     <div class="style-section-content">
       <template v-for="field in fields" :key="field.key">
-        <template v-if="recordsField && field.key === recordsField.key">
+        <CodeWorkspaceFilesEditor
+          v-if="node.type === 'code/workspace' && field.key === 'text'"
+          :source="node.props.text"
+          :initial-path="
+            typeof node.props.initialPath === 'string' ? node.props.initialPath : undefined
+          "
+          @save="emit('updateFields', $event)"
+        />
+        <template v-else-if="recordsField && field.key === recordsField.key">
           <template v-if="linkedDashboard">
             <p class="m-0 text-xs text-muted">
               This {{ recordsField.kind }} uses shared dashboard data. Edits apply to every layer
