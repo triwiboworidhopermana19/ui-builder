@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, useTemplateRef, watch, watchEffect } from 'vue'
 import { pasarSelaStyles } from '@ui-builder/commerce-ui/pasar-sela'
 import { catalogProductFromCard } from '@ui-builder/commerce/catalogProducts'
 import { componentRegistry } from './component-registry'
@@ -21,7 +21,9 @@ import { useBuilderEditor } from './useBuilderEditor'
 import { editorPanelTabs, type EditorPanel, type EditorPanels } from './editor-panels'
 import {
   highlightGuideControl,
+  type EditorGuideState,
   type EditorGuideTarget,
+  type LayerGuideTarget,
   type LibraryGuideItem,
 } from './editor-guide'
 import { provideCommercePreview } from './preview/provide-commerce-preview'
@@ -53,6 +55,8 @@ import './editor.css'
 
 const props = defineProps<{
   initialProject?: BuilderProject
+  initialPageId?: string
+  initialViewport?: ViewportDevice
   storageScope?: string
   temporaryCanvas?: boolean
   previewStyles?: string
@@ -60,6 +64,7 @@ const props = defineProps<{
   exportAdapters?: readonly EditorExportAdapter[]
   panels?: EditorPanels
   guideTarget?: EditorGuideTarget
+  reportGuideState?: (state: EditorGuideState) => void
 }>()
 
 provideCommercePreview()
@@ -94,15 +99,16 @@ const {
   updateSelectedField,
   updateContainerStyle,
   updateLayerStyle,
-} = useBuilderEditor(props.initialProject)
+} = useBuilderEditor(props.initialProject, props.initialPageId)
 
-const initialLibraryItem =
+const guidedLibraryItem = computed(() =>
   props.guideTarget?.kind === 'library' && props.panels?.library !== false
-    ? props.guideTarget.item
-    : undefined
+    ? { ...props.guideTarget.item }
+    : undefined,
+)
 const workspace = useTemplateRef('workspace')
 const requestedPanel = ref<EditorPanel>(
-  initialLibraryItem || layout.value.nodes.length === 0 ? 'library' : 'layers',
+  guidedLibraryItem.value || layout.value.nodes.length === 0 ? 'library' : 'layers',
 )
 const mobileWorkspacePanels = [
   { id: 'canvas', label: 'Canvas' },
@@ -155,6 +161,17 @@ const adapters = computed(
 
 const showLoading = ref(false)
 const websitePreview = ref(false)
+const websitePreviewPageId = ref<string>()
+
+watchEffect(() => {
+  props.reportGuideState?.({
+    project: project.value,
+    pageId: layout.value.id,
+    selectedNode: selectedNode.value,
+    previewPageId: websitePreviewPageId.value,
+  })
+})
+
 const { renderLayout, renderPages } = catalog
 const storageMessage = props.temporaryCanvas
   ? undefined
@@ -220,15 +237,24 @@ const canvas = useTemplateRef('canvas')
 const canvasZoom = ref<number>()
 const canvasPan = ref({ x: 0, y: 0 })
 
-const viewportPreference = useStoredPreference(
-  props.storageScope ? `ui-builder:viewport:${props.storageScope}` : 'ui-builder:viewport',
-)
+const temporaryViewport = shallowRef(props.initialViewport)
+const viewportPreference = temporaryViewport.value
+  ? undefined
+  : useStoredPreference(
+      props.storageScope ? `ui-builder:viewport:${props.storageScope}` : 'ui-builder:viewport',
+    )
 
 const viewportDevice = computed<ViewportDevice>({
   get: () =>
-    viewportDevices.find(({ label }) => label === viewportPreference.value) ?? viewportDevices[0],
+    temporaryViewport.value ??
+    viewportDevices.find(({ label }) => label === viewportPreference?.value) ??
+    viewportDevices[0],
   set: (device) => {
-    viewportPreference.value = device.label
+    if (viewportPreference) {
+      viewportPreference.value = device.label
+    } else {
+      temporaryViewport.value = device
+    }
   },
 })
 
@@ -259,8 +285,10 @@ watch([canPickPreviewLayer, () => layout.value.id], () => {
 })
 
 const draggedLibraryItem = ref<LibraryItem>()
-const libraryView = ref<LibraryView>(initialLibraryItem?.kind === 'block' ? 'blocks' : 'components')
-const librarySearch = ref(libraryItemLabel(initialLibraryItem))
+const libraryView = ref<LibraryView>(
+  guidedLibraryItem.value?.kind === 'block' ? 'blocks' : 'components',
+)
+const librarySearch = ref(libraryItemLabel(guidedLibraryItem.value))
 const layerExpansion = ref(new Map<string, boolean>())
 const layerSearch = ref('')
 
@@ -347,9 +375,64 @@ function findGuideControl(control: string) {
   return workspace.value?.querySelector<HTMLElement>(`[data-guide-control="${key}"], #${key}`)
 }
 
+async function focusWorkspaceGuideControl(control: string) {
+  if (control === 'desktop-viewport' || control === 'mobile-viewport') {
+    mobilePanel.value = 'canvas'
+  } else if (control === 'page-select' || control === 'add-page') {
+    mobilePanel.value = 'project'
+  } else if (control === 'show-loading-states' && !isPreview.value) {
+    toggleWorkspacePreview()
+  }
+
+  await nextTick()
+  const element = findGuideControl(control)
+  const compactViewport =
+    control === 'desktop-viewport' ? findGuideControl('mobile-viewport') : null
+  highlightGuideControl(element ?? compactViewport)
+}
+
+async function focusLayerGuide(target: LayerGuideTarget) {
+  const layerId = target.kind === 'layer' ? target.layerId : selectedId.value
+
+  if (!layerId) {
+    return
+  }
+
+  if (target.kind === 'layer') {
+    if (!findLayoutNode(layout.value.nodes, layerId)) {
+      const page = project.value.pages.find(({ nodes }) => findLayoutNode(nodes, layerId))
+
+      if (!page) {
+        return
+      }
+
+      selectWorkspacePage(page.id)
+    }
+
+    selectCanvasLayer(layerId)
+  }
+
+  mobilePanel.value =
+    target.kind === 'selected-layer' || target.tab || target.control ? 'properties' : 'project'
+  inspectorView.value = target.tab ?? 'auto'
+  await nextTick()
+
+  const row = workspace.value?.querySelector<HTMLButtonElement>(
+    `[data-layer-row="${CSS.escape(layerId)}"] > button[aria-pressed]`,
+  )
+  const control = target.control ? findGuideControl(target.control) : undefined
+  highlightGuideControl(control ?? row)
+}
+
 async function focusGuideTarget(target: Exclude<EditorGuideTarget, { kind: 'library' }>) {
   if (target.kind === 'project-checks') {
     await toolbar.value?.openProjectChecks()
+
+    return
+  }
+
+  if (target.kind === 'export-control') {
+    await toolbar.value?.focusExportControl(target.control)
 
     return
   }
@@ -364,39 +447,46 @@ async function focusGuideTarget(target: Exclude<EditorGuideTarget, { kind: 'libr
   }
 
   if (target.kind === 'control') {
-    if (target.control === 'mobile-viewport') {
-      mobilePanel.value = 'canvas'
+    await focusWorkspaceGuideControl(target.control)
+
+    return
+  }
+
+  await focusLayerGuide(target)
+}
+
+watch(
+  () => props.guideTarget,
+  async (target) => {
+    if (!target) {
+      return
+    }
+
+    if (websitePreview.value) {
+      toggleWorkspacePreview()
+    } else if (
+      isPreview.value &&
+      !(target.kind === 'control' && target.control === 'show-loading-states')
+    ) {
+      closePreview()
+    }
+
+    if (target.kind === 'library') {
+      if (guidedLibraryItem.value) {
+        dockPanel.value = 'library'
+        mobilePanel.value = 'project'
+        libraryView.value = target.item.kind === 'block' ? 'blocks' : 'components'
+        librarySearch.value = libraryItemLabel(target.item)
+      }
+
+      return
     }
 
     await nextTick()
-    highlightGuideControl(findGuideControl(target.control))
-
-    return
-  }
-
-  if (!findLayoutNode(layout.value.nodes, target.layerId)) {
-    return
-  }
-
-  selectCanvasLayer(target.layerId)
-  mobilePanel.value = target.tab || target.control ? 'properties' : 'project'
-  inspectorView.value = target.tab ?? 'auto'
-  await nextTick()
-
-  const row = workspace.value?.querySelector<HTMLButtonElement>(
-    `[data-layer-row="${CSS.escape(target.layerId)}"] > button[aria-pressed]`,
-  )
-  const control = target.control ? findGuideControl(target.control) : undefined
-  highlightGuideControl(control ?? row)
-}
-
-onMounted(() => {
-  const target = props.guideTarget
-
-  if (target && target.kind !== 'library') {
-    void focusGuideTarget(target)
-  }
-})
+    await focusGuideTarget(target)
+  },
+  { immediate: true },
+)
 
 async function locateProjectCheck(issue: ProjectCheck) {
   selectWorkspacePage(issue.pageId)
@@ -568,6 +658,7 @@ function resumePreview() {
 function toggleWorkspacePreview() {
   if (websitePreview.value) {
     websitePreview.value = false
+    websitePreviewPageId.value = undefined
     void nextTick(() => toolbar.value?.focusWebsitePreviewButton())
 
     return
@@ -741,6 +832,7 @@ function updateDashboardData(id: string, source: string) {
       :height="viewportDevice.height"
       :styles="themeStyles"
       @close="toggleWorkspacePreview"
+      @navigate="websitePreviewPageId = $event"
     />
 
     <BuilderPreview
@@ -808,7 +900,7 @@ function updateDashboardData(id: string, source: string) {
           v-show="dockPanel === 'library'"
           v-model:view="libraryView"
           v-model:search="librarySearch"
-          :highlighted-item="initialLibraryItem"
+          :highlighted-item="guidedLibraryItem"
           @insert="insertFromProject"
           @drag-start="startLibraryDrag"
           @drag-end="draggedLibraryItem = undefined"

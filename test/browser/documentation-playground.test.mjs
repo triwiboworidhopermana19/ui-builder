@@ -8,8 +8,54 @@ import {
   buildDocumentationShell,
   renderDocumentationCode,
 } from '../../scripts/build-docs-shell.mjs'
-import { downloadProjectJson } from '../helpers/project-files.mjs'
 import { openExport, writeExportFiles } from '../helpers/web-export.mjs'
+
+async function expectSpotlightAt(dialog, control) {
+  const guide = dialog.locator('.docs-editor-walkthrough')
+  const spotlight = dialog.locator('.docs-editor-spotlight')
+  const workspace = dialog.locator('.docs-editor-workspace')
+  const tolerance = 2
+  const maxPadding = 16
+
+  await expect(spotlight).toHaveCSS('pointer-events', 'none')
+  await expect
+    .poll(async () => {
+      const [target, ring, card, area] = await Promise.all([
+        control.boundingBox(),
+        spotlight.boundingBox(),
+        guide.boundingBox(),
+        workspace.boundingBox(),
+      ])
+
+      if (!target || !ring || !card || !area) {
+        return null
+      }
+
+      const margins = [
+        target.x - ring.x,
+        target.y - ring.y,
+        ring.x + ring.width - target.x - target.width,
+        ring.y + ring.height - target.y - target.height,
+      ]
+      const overlapWidth =
+        Math.min(card.x + card.width, target.x + target.width) - Math.max(card.x, target.x)
+      const overlapHeight =
+        Math.min(card.y + card.height, target.y + target.height) - Math.max(card.y, target.y)
+
+      return {
+        ringSurroundsTarget: margins.every(
+          (margin) => margin >= -tolerance && margin <= maxPadding,
+        ),
+        cardClearsTarget: overlapWidth <= tolerance || overlapHeight <= tolerance,
+        cardFitsWorkspace:
+          card.x >= area.x - tolerance &&
+          card.y >= area.y - tolerance &&
+          card.x + card.width <= area.x + area.width + tolerance &&
+          card.y + card.height <= area.y + area.height + tolerance,
+      }
+    })
+    .toEqual({ ringSurroundsTarget: true, cardClearsTarget: true, cardFitsWorkspace: true })
+}
 
 test('a standalone documentation page shows read-only source and an interactive preview', async ({
   page,
@@ -75,7 +121,9 @@ test('a standalone documentation page shows read-only source and an interactive 
   await expect(answer).toBeVisible()
 })
 
-test('preview links open the matching page in the same example', async ({ page }, testInfo) => {
+test('the mobile preview scrolls and its links open the matching page', async ({
+  page,
+}, testInfo) => {
   const files = {
     'index.html':
       '<!doctype html><html><head></head><body><section data-anchor="example-editor"></section></body></html>',
@@ -86,12 +134,33 @@ test('preview links open the matching page in the same example', async ({ page }
   const root = await writeExportFiles(files, testInfo.outputPath('preview-navigation'))
   await page.goto(pathToFileURL(join(root, 'index.html')).href)
 
-  const preview = page.frameLocator('iframe[title="Example preview"]')
+  const frame = page.getByTitle('Example preview')
+  const preview = frame.contentFrame()
+  const viewport = page.getByRole('region', { name: 'Rendered example' })
+  const scrollSpace = () =>
+    viewport.evaluate((element) => element.scrollHeight - element.clientHeight)
+  const frameWidth = () => frame.evaluate((element) => element.contentWindow.innerWidth)
 
+  await page.getByRole('button', { name: 'Mobile', exact: true }).click()
+  await expect.poll(frameWidth).toBe(390)
+  await expect
+    .poll(() =>
+      frame.evaluate((element) => {
+        const main = element.contentDocument?.querySelector('main')
+        return main && element.clientHeight >= Math.ceil(main.getBoundingClientRect().height)
+      }),
+    )
+    .toBe(true)
+  await expect.poll(scrollSpace).toBeGreaterThan(0)
+
+  await expect(page.getByRole('group', { name: 'Preview navigation' })).toHaveCount(0)
+  await viewport.press('End')
+  await expect.poll(() => viewport.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+  await expect(preview.getByRole('heading', { name: 'Content design' })).toBeInViewport()
   await preview.getByRole('link', { name: 'Explore our work' }).click()
 
   await expect(preview.getByRole('heading', { name: 'Our work', exact: true })).toBeVisible()
-  await expect(page.getByRole('combobox', { name: 'Page' })).toHaveValue('work')
+  await expect(page.locator('.docs-playground-page summary')).toHaveText(/Page\s*Our work/)
 })
 
 test('the Commerce example renders two cards from the same catalog record', async ({
@@ -113,7 +182,13 @@ test('the Commerce example renders two cards from the same catalog record', asyn
   await expect(preview.getByRole('heading', { name: 'Featured product' })).toBeVisible()
   await expect(product).toBeVisible()
 
-  await page.getByRole('combobox', { name: 'Page' }).selectOption('catalog')
+  await page.setViewportSize({ width: 390, height: 844 })
+  const pageMenu = page.locator('.docs-playground-page summary')
+  await pageMenu.press('Enter')
+  const catalog = page.getByRole('button', { name: 'Catalog', exact: true })
+  await expect(catalog).toBeInViewport()
+  await catalog.click()
+  await expect(pageMenu).toBeFocused()
 
   await expect(preview.getByRole('heading', { name: 'Catalog', exact: true })).toBeVisible()
   await expect(product).toBeVisible()
@@ -126,13 +201,14 @@ test('the documentation editor changes and resets an example without changing it
 }) => {
   const files = {
     'index.html':
-      '<!doctype html><html><head></head><body><section data-anchor="example-editor"></section></body></html>',
+      '<!doctype html><html><head><meta charset="utf-8"></head><body><section data-anchor="example-editor"></section></body></html>',
   }
 
   await page.setViewportSize({ width: 1280, height: 800 })
   await addDocumentationPlaygrounds(files)
   await addDocumentationEditor(files)
   await openExport(page, baseURL, files)
+  await page.getByRole('button', { name: 'Mobile', exact: true }).click()
   await page.getByRole('button', { name: 'Try in Builder' }).click()
 
   const dialog = page.getByRole('dialog', { name: 'UI Builder playground' })
@@ -141,13 +217,52 @@ test('the documentation editor changes and resets an example without changing it
   const heading = canvas.getByRole('heading', { level: 1 })
   const headingLayer = workspace.locator('[data-layer-row="studio-title"]')
 
-  await expect(headingLayer).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)')
-  await expect(heading).toHaveText('Make room for good ideas.')
-  await headingLayer.getByRole('button', { name: /Hero heading/ }).click()
-
+  const walkthrough = dialog.getByRole('region', { name: 'Make your first edit', exact: true })
+  const hideWalkthrough = walkthrough.getByRole('button', { name: 'Hide walkthrough', exact: true })
+  const showWalkthrough = dialog.getByRole('button', { name: 'Show walkthrough', exact: true })
+  const spotlight = dialog.locator('.docs-editor-spotlight')
+  const stepTitle = walkthrough.locator('.docs-editor-step-title')
+  const status = walkthrough.getByRole('status')
+  const previous = walkthrough.getByRole('button', { name: 'Back', exact: true })
+  const next = walkthrough.getByRole('button', { name: 'Next', exact: true })
+  const editHeading = walkthrough.getByRole('button', {
+    name: 'Edit the hero heading',
+    exact: true,
+  })
   const properties = workspace.getByRole('region', { name: 'Properties' })
-  await properties.getByRole('textbox', { name: 'Text', exact: true }).fill('An edited heading')
+  const text = properties.getByRole('textbox', { name: 'Text', exact: true })
+
+  await expect(editHeading).toBeInViewport()
+  await expect(stepTitle).toHaveCount(1)
+  await expect(next).toBeVisible()
+  await expect(text).toBeFocused()
+  await expectSpotlightAt(dialog, text)
+  await expect(workspace.getByRole('button', { name: 'Mobile', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  const heroSurface = canvas.locator('[data-node-id="studio-hero"] > .block-preview')
+  await expect(heroSurface).toHaveCSS('background-color', 'rgb(24, 40, 74)')
+  await expect(heroSurface).toHaveCSS('padding-left', '20px')
+  await expect(headingLayer.getByRole('button', { name: /Hero heading/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(heading).toHaveText('Make room for good ideas.')
+
+  await text.click()
+  await text.fill('An edited heading')
   await expect(heading).toHaveText('An edited heading')
+  await hideWalkthrough.click()
+  await expect(walkthrough).toBeHidden()
+  await expect(spotlight).toBeHidden()
+  await expect(text).toHaveValue('An edited heading')
+  await showWalkthrough.click()
+  await expect(status).toHaveText(/^Step 1 of \d+$/)
+  await editHeading.click()
+  await expectSpotlightAt(dialog, text)
+  await expect(text).toBeFocused()
+  await expect(text).toHaveValue('An edited heading')
 
   await properties.getByRole('button', { name: 'Delete layer' }).click()
   await expect(heading).toHaveCount(0)
@@ -167,6 +282,37 @@ test('the documentation editor changes and resets an example without changing it
   const source = page.getByRole('region', { name: 'Builder JSON source' })
   await expect(source).toContainText('Make room for good ideas.')
   await expect(source).not.toContainText('An edited heading')
+
+  await page.reload()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('.docs-playground-page summary').click()
+  await page.getByRole('button', { name: 'Our work', exact: true }).click()
+  const previewWidth = await page
+    .getByTitle('Example preview')
+    .evaluate((frame) => frame.clientWidth)
+  await page.getByRole('button', { name: 'Try in Builder' }).click()
+  await expect(canvas.getByRole('heading', { name: 'Our work', exact: true })).toBeVisible()
+  expect(
+    await canvas.locator('body').evaluate((body) => body.ownerDocument.defaultView.innerWidth),
+  ).toBe(previewWidth)
+
+  await expect(stepTitle).toHaveCount(1)
+  await expect(stepTitle).toHaveText('Edit the hero heading')
+  await expect(spotlight).toBeHidden()
+  await expect(previous).toBeDisabled()
+
+  const frame = dialog.getByTitle('Builder workspace')
+  const compactHeight = await frame.evaluate((element) => element.clientHeight)
+  expect(compactHeight).toBeGreaterThan(620)
+  await next.click()
+  await expect(stepTitle).toHaveText('Add the FAQ')
+  await expect(status).toHaveText(/^Step 2 of \d+$/)
+  await previous.click()
+  await expect(stepTitle).toHaveText('Edit the hero heading')
+
+  await hideWalkthrough.click()
+  await expect(walkthrough).toBeHidden()
+  await expect(spotlight).toBeHidden()
 })
 
 test('the code panel preserves whitespace and renders source as text', async ({
@@ -236,26 +382,29 @@ test('Library guide links focus the matching insert action in the live editor', 
 
   await expect(page.getByRole('button', { name: 'Try in Builder' })).toBeVisible()
   await expect(page.locator('.docs-guide-links')).toHaveCount(0)
-  await page.getByRole('link', { name: 'Code panel', exact: true }).click()
-  await expect(page).toHaveURL(/\/builder\/index\.html\?example=example-library&focus=code-panel$/)
+  const docsUrl = page.url()
+  const codePanelLink = page.getByRole('link', { name: 'Code panel', exact: true })
+  await codePanelLink.click()
+  await expect(page).toHaveURL(docsUrl)
 
-  const library = page.getByRole('region', { name: 'Library', exact: true })
+  const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const close = playground.getByRole('button', { name: 'Close editor' })
+  const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+  const library = workspace.getByRole('region', { name: 'Library', exact: true })
   const codePanel = library.getByRole('button', { name: 'Add Code panel' })
   await expect(codePanel).toBeFocused()
   await expect(codePanel).toHaveAttribute('data-library-highlight', 'true')
 
-  const canvas = page.frameLocator('iframe[title="Page canvas"]')
+  const canvas = workspace.frameLocator('iframe[title="Page canvas"]')
   const codePanels = canvas.locator('.ui-code-panel')
   await expect(codePanels).toHaveCount(1)
 
   await page.keyboard.press('Enter')
   await expect(codePanels).toHaveCount(2)
-  await page.getByRole('button', { name: 'Undo', exact: true }).click()
-  await expect(codePanels).toHaveCount(1)
-
-  await page.goBack()
-  await page.setViewportSize({ width: 390, height: 844 })
+  await close.click()
+  await expect(codePanelLink).toBeFocused()
   await page.getByRole('link', { name: 'FAQ section', exact: true }).click()
+  await expect(codePanels).toHaveCount(2)
 
   const faq = library.getByRole('button', { name: 'Add FAQ section' })
   await expect(library.getByRole('button', { name: 'Blocks', exact: true })).toHaveAttribute(
@@ -265,6 +414,217 @@ test('Library guide links focus the matching insert action in the live editor', 
   await expect(faq).toBeFocused()
   await expect(faq).toBeInViewport()
   await expect(faq).toHaveAttribute('data-library-highlight', 'true')
+  await expect(
+    playground.getByRole('region', { name: 'Explore the Library', exact: true }),
+  ).toBeVisible()
+})
+
+for (const width of [1440, 390]) {
+  test(`the About page walkthrough advances after each completed action at ${width}px`, async ({
+    page,
+    baseURL,
+  }) => {
+    const files = {
+      'index.html':
+        '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><section data-anchor="example-intro"></section></body></html>',
+    }
+
+    await page.setViewportSize({ width, height: width === 390 ? 667 : 844 })
+    await addDocumentationPlaygrounds(files)
+    await addDocumentationEditor(files)
+    await openExport(page, baseURL, files)
+    await page.getByRole('button', { name: 'Try in Builder' }).click()
+
+    const dialog = page.getByRole('dialog', { name: 'UI Builder playground' })
+    const workspace = dialog.frameLocator('iframe[title="Builder workspace"]')
+    const next = dialog.getByRole('button', { name: 'Next', exact: true })
+    const pagePicker = workspace.getByRole('combobox', { name: 'Page', exact: true })
+
+    await expect(next).toBeDisabled()
+    await workspace.getByRole('textbox', { name: 'Text', exact: true }).fill('My first page')
+    const addPage = workspace.getByRole('button', { name: 'Add page', exact: true })
+    await expectSpotlightAt(dialog, addPage)
+    await expect(next).toBeDisabled()
+    await addPage.click()
+    const pageForm = workspace.getByRole('dialog', { name: 'Add page', exact: true })
+    const name = pageForm.getByRole('textbox', { name: 'Name', exact: true })
+    const callout = dialog.getByRole('region', { name: 'Try a small page', exact: true })
+    await expect(name).toBeFocused()
+    await expect
+      .poll(async () => {
+        const [form, guide] = await Promise.all([pageForm.boundingBox(), callout.boundingBox()])
+
+        if (!form || !guide) {
+          return false
+        }
+
+        const horizontalGap = Math.max(
+          form.x - guide.x - guide.width,
+          guide.x - form.x - form.width,
+        )
+        const verticalGap = Math.max(
+          form.y - guide.y - guide.height,
+          guide.y - form.y - form.height,
+        )
+
+        return (
+          (horizontalGap >= -1 && horizontalGap <= 24 && verticalGap <= 0) ||
+          (verticalGap >= -1 && verticalGap <= 24 && horizontalGap <= 0)
+        )
+      })
+      .toBe(true)
+    await name.fill('About')
+    await expect(next).toBeDisabled()
+    await pageForm.getByRole('button', { name: 'Save page', exact: true }).click()
+
+    await expect(pageForm).toBeHidden()
+    await expect(callout.getByRole('status')).toHaveText('Step 3 of 7')
+    await expect(pagePicker.locator('option:checked')).toHaveText('About')
+    await expectSpotlightAt(dialog, pagePicker)
+    await expect(pagePicker).toBeFocused()
+    await expect(next).toBeDisabled()
+    await pagePicker.selectOption({ label: 'Home' })
+
+    const addButton = workspace.getByRole('button', { name: 'Add Button', exact: true })
+    await expectSpotlightAt(dialog, addButton)
+    await expect(next).toBeDisabled()
+    await addButton.click()
+
+    const action = workspace.getByRole('combobox', { name: 'On press', exact: true })
+    await expectSpotlightAt(dialog, action)
+    await expect(next).toBeDisabled()
+    await action.selectOption({ label: 'Go to page' })
+
+    const destination = workspace.getByRole('combobox', { name: 'Destination', exact: true })
+    await expectSpotlightAt(dialog, destination)
+    await destination.selectOption({ label: 'Home' })
+    await expect(callout.getByRole('status')).toHaveText('Step 6 of 7')
+    await expect(next).toBeDisabled()
+    await destination.selectOption({ label: 'About' })
+
+    const preview = workspace.getByRole('button', { name: 'Preview', exact: true })
+    await expectSpotlightAt(dialog, preview)
+    await preview.click()
+    const website = workspace.frameLocator('iframe[title="Website preview"]')
+    await expect(website.getByRole('heading', { name: 'My first page' })).toBeVisible()
+    await expect(callout.getByRole('status')).toHaveText('Step 7 of 7')
+    await expect(callout.getByRole('button', { name: 'Done', exact: true })).toBeDisabled()
+    await website.getByRole('link', { name: 'Continue', exact: true }).click()
+    await expect
+      .poll(() => website.locator('body').evaluate((body) => body.ownerDocument.location.hash))
+      .toBe('#/about')
+    await expect(dialog.getByText('Walkthrough complete', { exact: true })).toBeVisible()
+    await expect(callout).toBeHidden()
+  })
+}
+
+test('the Code panel walkthrough follows the newly added layer and starts over on reset', async ({
+  page,
+  baseURL,
+}) => {
+  const files = {
+    'index.html':
+      '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><section data-anchor="example-library"></section></body></html>',
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await addDocumentationPlaygrounds(files)
+  await addDocumentationEditor(files)
+  await openExport(page, baseURL, files)
+  await page.getByRole('button', { name: 'Try in Builder' }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const walkthrough = dialog.locator('.docs-editor-walkthrough')
+  const previous = walkthrough.getByRole('button', { name: 'Back', exact: true })
+  const next = walkthrough.getByRole('button', { name: 'Next', exact: true })
+  const status = walkthrough.getByRole('status')
+  const workspace = dialog.frameLocator('iframe[title="Builder workspace"]')
+  const addCodePanel = workspace.getByRole('button', { name: 'Add Code panel', exact: true })
+  const code = workspace.getByRole('textbox', { name: 'Code', exact: true })
+  const originalSnippet = '<template>\n  <h1>Hello, Builder</h1>\n</template>'
+  const editedSnippet = 'npm run build'
+
+  await expect(addCodePanel).toHaveAttribute('data-library-highlight', 'true')
+  await addCodePanel.click()
+  await next.click()
+  await expect(code).toHaveAttribute('data-guide-highlight', 'true')
+  await expect(code).toBeFocused()
+  await expect(code).toHaveValue('npm run dev')
+  await code.fill(editedSnippet)
+
+  await previous.click()
+  await expect(status).toHaveText('Step 1 of 2')
+  await expect(addCodePanel).toBeFocused()
+  await next.click()
+  await expect(code).toHaveValue(editedSnippet)
+
+  const mobileWorkspace = workspace.getByRole('group', { name: 'Mobile workspace', exact: true })
+  await mobileWorkspace.getByRole('button', { name: 'Canvas', exact: true }).click()
+  const canvas = workspace.frameLocator('iframe[title="Page canvas"]')
+  const snippets = canvas.locator('.ui-code-panel pre > code')
+  await expect(snippets).toHaveText([originalSnippet, editedSnippet])
+
+  await dialog.getByRole('button', { name: 'Reset example', exact: true }).click()
+  await expect(status).toHaveText('Step 1 of 2')
+  await expect(addCodePanel).toHaveAttribute('data-library-highlight', 'true')
+  await mobileWorkspace.getByRole('button', { name: 'Canvas', exact: true }).click()
+  await expect(snippets).toHaveText([originalSnippet])
+})
+
+test('the mobile FAQ walkthrough guides each edit in the same workspace', async ({
+  page,
+  baseURL,
+}) => {
+  const files = {
+    'index.html':
+      '<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><section data-anchor="example-library-blocks"></section></body></html>',
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await addDocumentationPlaygrounds(files)
+  await addDocumentationEditor(files)
+  await openExport(page, baseURL, files)
+  await page.getByRole('button', { name: 'Try in Builder' }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const workspace = dialog.frameLocator('iframe[title="Builder workspace"]')
+  const next = dialog.getByRole('button', { name: 'Next', exact: true })
+  const done = dialog.getByRole('button', { name: 'Done', exact: true })
+  const addFaq = workspace.getByRole('button', { name: 'Add FAQ section', exact: true })
+
+  await expect(addFaq).toHaveAttribute('data-library-highlight', 'true')
+  await addFaq.click()
+  await next.click()
+
+  const question = workspace.getByRole('textbox', { name: 'Question', exact: true })
+  await expect(question).toHaveAttribute('data-guide-highlight', 'true')
+  await expect(question).toBeFocused()
+  await expectSpotlightAt(dialog, question)
+  await question.click()
+  await question.fill('How long does delivery take?')
+  await next.click()
+
+  const answer = workspace.getByRole('textbox', { name: 'Answer', exact: true })
+  await expect(answer).toHaveAttribute('data-guide-highlight', 'true')
+  await expect(question).toHaveValue('How long does delivery take?')
+  await answer.fill('Orders ship in two business days.')
+  await next.click()
+
+  const preview = workspace.getByRole('button', { name: 'Preview', exact: true })
+  await expect(done).toBeVisible()
+  await expect(preview).toHaveAttribute('data-guide-highlight', 'true')
+  await preview.click()
+
+  const website = workspace.frameLocator('iframe[title="Website preview"]')
+  await expect(website.getByText('When is it available?', { exact: true })).toBeVisible()
+  await website.getByText('How long does delivery take?', { exact: true }).click()
+  await expect(
+    website.getByText('Orders ship in two business days.', { exact: true }),
+  ).toBeVisible()
+  await done.click()
+  await expect(dialog.locator('.docs-editor-walkthrough')).toBeHidden()
+  await expect(dialog.locator('.docs-editor-spotlight')).toBeHidden()
+  await expect(website.getByText('When is it available?', { exact: true })).toBeVisible()
 })
 
 test('the Stock notice guide lets readers insert, edit, and save a registered component', async ({
@@ -288,7 +648,9 @@ test('the Stock notice guide lets readers insert, edit, and save a registered co
   await openExport(page, baseURL, files)
   await page.getByRole('link', { name: 'Find Stock notice in Library' }).click()
 
-  const library = page.getByRole('region', { name: 'Library', exact: true })
+  const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+  const library = workspace.getByRole('region', { name: 'Library', exact: true })
   const addNotice = library.getByRole('button', { name: 'Add Stock notice', exact: true })
 
   await expect(library.getByRole('button', { name: 'Elements', exact: true })).toHaveAttribute(
@@ -298,9 +660,9 @@ test('the Stock notice guide lets readers insert, edit, and save a registered co
   await expect(addNotice).toBeFocused()
   await addNotice.click()
 
-  const properties = page.getByRole('region', { name: 'Properties', exact: true })
+  const properties = workspace.getByRole('region', { name: 'Properties', exact: true })
   const message = properties.getByRole('textbox', { name: 'Message', exact: true })
-  const canvas = page.frameLocator('iframe[title="Page canvas"]')
+  const canvas = workspace.frameLocator('iframe[title="Page canvas"]')
   const editedMessage = 'Back in stock this Friday'
 
   await expect(properties.getByRole('button', { name: 'Content', exact: true })).toHaveAttribute(
@@ -312,7 +674,10 @@ test('the Stock notice guide lets readers insert, edit, and save a registered co
   await message.fill(editedMessage)
   await expect(canvas.getByText(editedMessage, { exact: true })).toBeVisible()
 
-  const download = await downloadProjectJson(page)
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    workspace.getByRole('button', { name: 'Save project JSON' }).click(),
+  ])
   const saved = JSON.parse(await readFile(await download.path(), 'utf8'))
   const savedPage = saved.pages.find(({ id }) => id === saved.homePageId)
 
@@ -359,16 +724,18 @@ test('inline Stock notice links open and highlight each field in the Builder', a
   ).toHaveAttribute('href', /example=example-inventory&focus=stock-message$/)
   await page.getByRole('link', { name: 'Component options → Low stock', exact: true }).click()
 
-  const lowStock = page.getByRole('checkbox', { name: 'Low stock', exact: true })
+  const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+  const lowStock = workspace.getByRole('checkbox', { name: 'Low stock', exact: true })
   await expect(lowStock).toBeChecked()
   await expect(lowStock).toBeFocused()
   await expect(lowStock).toHaveAttribute('data-guide-highlight', 'true')
 
-  await page.goBack()
+  await playground.getByRole('button', { name: 'Close editor' }).click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('link', { name: 'Content → Photo', exact: true }).click()
 
-  const photo = page.getByRole('textbox', { name: 'Photo', exact: true })
+  const photo = workspace.getByRole('textbox', { name: 'Photo', exact: true })
   await expect(photo).toBeFocused()
   await expect(photo).toBeInViewport()
   await expect(photo).toHaveAttribute('data-guide-highlight', 'true')
@@ -404,16 +771,18 @@ test('walkthrough links open a guided editor at the named control', async ({ pag
 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('link', { name: 'Properties → Content', exact: true }).click()
-  await expect(page.getByRole('note', { name: 'Editor guide' })).toContainText(
+  const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+  await expect(workspace.getByRole('note', { name: 'Editor guide' })).toContainText(
     'Replace the hero heading',
   )
-  const properties = page.getByRole('region', { name: 'Properties', exact: true })
-  const mobileWorkspace = page.getByRole('group', { name: 'Mobile workspace', exact: true })
+  const properties = workspace.getByRole('region', { name: 'Properties', exact: true })
+  const mobileWorkspace = workspace.getByRole('group', { name: 'Mobile workspace', exact: true })
   await expect(mobileWorkspace.getByRole('button', { name: 'Properties' })).toHaveAttribute(
     'aria-pressed',
     'true',
   )
-  await expect(page.getByRole('region', { name: 'Canvas', exact: true })).toBeHidden()
+  await expect(workspace.getByRole('region', { name: 'Canvas', exact: true })).toBeHidden()
   await expect(properties.getByRole('button', { name: 'Content', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
@@ -421,19 +790,21 @@ test('walkthrough links open a guided editor at the named control', async ({ pag
   const textField = properties.getByRole('textbox', { name: 'Text', exact: true })
   await expect(textField).toBeFocused()
   await expect(textField).toBeInViewport()
-  const editorFits = await page.evaluate(
-    () => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth,
-  )
+  const editorFits = await workspace
+    .locator('html')
+    .evaluate((html) => html.scrollWidth <= html.clientWidth)
   expect(editorFits).toBe(true)
 
-  await page.goBack()
+  await playground.getByRole('button', { name: 'Close editor' }).click()
   await page.getByRole('link', { name: 'Library → Blocks', exact: true }).click()
-  await expect(page.getByRole('note', { name: 'Editor guide' })).toContainText('Add FAQ section')
+  await expect(workspace.getByRole('note', { name: 'Editor guide' })).toContainText(
+    'Add FAQ section',
+  )
   await expect(mobileWorkspace.getByRole('button', { name: 'Project' })).toHaveAttribute(
     'aria-pressed',
     'true',
   )
-  const library = page.getByRole('region', { name: 'Library', exact: true })
+  const library = workspace.getByRole('region', { name: 'Library', exact: true })
   await expect(library.getByRole('button', { name: 'Blocks', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
@@ -459,6 +830,7 @@ test('prose on a chapter without a playground formats code and links to Builder 
     'documentation-shell.js': await buildDocumentationShell(),
   }
 
+  await addDocumentationPlaygrounds(files)
   await addDocumentationEditor(files)
   await openExport(page, baseURL, files)
 
@@ -470,19 +842,29 @@ test('prose on a chapter without a playground formats code and links to Builder 
   ])
   await expect(page.locator('pre')).toHaveText(/`Leave this code block as written`/)
 
+  const docsUrl = page.url()
   await page.getByRole('link', { name: 'Export → Project checks', exact: true }).click()
-  const dialog = page.getByRole('dialog', { name: 'Export project' })
+  await expect(page).toHaveURL(docsUrl)
+  const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+  const close = playground.getByRole('button', { name: 'Close editor' })
+  const dialog = workspace.getByRole('dialog', { name: 'Export project' })
   await expect(dialog.getByRole('heading', { name: 'Project checks' })).toBeFocused()
+  await expect(
+    playground.getByRole('region', { name: 'Export a practice site', exact: true }),
+  ).toBeVisible()
 
-  await page.goBack()
+  await close.click()
   await page.getByRole('link', { name: 'Reuse → Components', exact: true }).click()
-  const components = page.getByRole('region', { name: 'Components', exact: true })
+  const components = workspace.getByRole('region', { name: 'Components', exact: true })
   await expect(components.getByRole('heading', { name: 'Components' })).toBeFocused()
   await expect(components.getByRole('button', { name: 'Add Service card' })).toBeVisible()
 
-  await page.goBack()
+  await close.click()
   await page.getByRole('link', { name: 'Skeleton loader', exact: true }).click()
-  await expect(page.getByRole('checkbox', { name: 'Skeleton loader', exact: true })).toBeFocused()
+  await expect(
+    workspace.getByRole('checkbox', { name: 'Skeleton loader', exact: true }),
+  ).toBeFocused()
 })
 
 test('documentation links focus layer properties and toolbar controls without editing the example', async ({
@@ -501,12 +883,16 @@ test('documentation links focus layer properties and toolbar controls without ed
     'documentation-shell.js': await buildDocumentationShell(),
   }
 
+  await addDocumentationPlaygrounds(files)
   await addDocumentationEditor(files)
   await openExport(page, baseURL, files)
 
   await page.getByRole('link', { name: 'Change the destination' }).click()
 
-  const properties = page.getByRole('region', { name: 'Properties', exact: true })
+  const playground = page.getByRole('dialog', { name: 'UI Builder playground' })
+  const workspace = playground.frameLocator('iframe[title="Builder workspace"]')
+  const close = playground.getByRole('button', { name: 'Close editor' })
+  const properties = workspace.getByRole('region', { name: 'Properties', exact: true })
   const destination = properties.getByRole('combobox', { name: 'Destination', exact: true })
 
   await expect(destination).toBeFocused()
@@ -517,7 +903,7 @@ test('documentation links focus layer properties and toolbar controls without ed
     'true',
   )
 
-  await page.goBack()
+  await close.click()
   await page.setViewportSize({ width: 390, height: 844 })
   await page.getByRole('link', { name: 'Wrap long lines' }).click()
   const wrap = properties.getByRole('checkbox', { name: 'Wrap long lines' })
@@ -525,13 +911,13 @@ test('documentation links focus layer properties and toolbar controls without ed
   await expect(wrap).toBeInViewport()
   await expect(wrap).not.toBeChecked()
 
-  await page.goBack()
+  await close.click()
   await page.getByRole('link', { name: 'Save project JSON' }).click()
 
-  const save = page.getByRole('button', { name: 'Save project JSON', exact: true })
+  const save = workspace.getByRole('button', { name: 'Save project JSON', exact: true })
   await expect(save).toBeFocused()
   await expect(save).toHaveAttribute('data-guide-highlight', 'true')
-  await expect(page.getByRole('button', { name: 'Undo', exact: true })).toHaveAttribute(
+  await expect(workspace.getByRole('button', { name: 'Undo', exact: true })).toHaveAttribute(
     'aria-disabled',
     'true',
   )

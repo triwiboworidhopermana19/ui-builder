@@ -1,13 +1,28 @@
+import type { LayoutNode } from '@ui-builder/core/layout'
+import type { BuilderProject } from '@ui-builder/project-preset'
 import type { LibraryItem } from '@ui-builder/project-preset/library'
 
+export type EditorGuideState = {
+  project: BuilderProject
+  pageId: string
+  selectedNode?: LayoutNode
+  previewPageId?: string
+}
+
 export type LibraryGuideItem = Extract<LibraryItem, { kind: 'component' | 'block' }>
+export type ExportGuideControl = 'prepare-export' | 'download-export'
+
+type LayerGuidePlacement = { tab?: 'content' | 'design' | 'actions'; control?: string }
+export type LayerGuideTarget = LayerGuidePlacement &
+  ({ kind: 'layer'; layerId: string } | { kind: 'selected-layer' })
 
 export type EditorGuideTarget = (
   | { kind: 'library'; item: LibraryGuideItem }
   | { kind: 'control'; control: string }
-  | { kind: 'reuse'; control: 'reuse-page-sections' | 'reuse-components' }
+  | { kind: 'reuse'; control: string }
   | { kind: 'project-checks' }
-  | { kind: 'layer'; layerId: string; tab?: 'content' | 'design' | 'actions'; control?: string }
+  | { kind: 'export-control'; control: ExportGuideControl }
+  | LayerGuideTarget
 ) & { instruction?: string }
 
 export function highlightGuideControl(control?: HTMLElement | null) {

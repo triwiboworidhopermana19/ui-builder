@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
+import { computed, onMounted, onUnmounted, ref, shallowRef, useTemplateRef } from 'vue'
 import DocumentationEditorDialog from './DocumentationEditorDialog.vue'
 import { exampleDocument, renderExample } from './playground-renderer'
 
-const props = defineProps<{ initial: unknown; exampleId: string; editorUrl: URL }>()
+const props = defineProps<{
+  initial: unknown
+  exampleId: string
+  editorUrl: URL
+}>()
 const source = JSON.stringify(props.initial, null, 2)
 const activePanel = ref<'preview' | 'source'>('preview')
 const result = shallowRef<Awaited<ReturnType<typeof renderExample>>>()
@@ -12,10 +16,45 @@ const mobile = ref(false)
 const error = ref('')
 const copyMessage = ref('')
 const loading = ref(true)
+const pageMenu = useTemplateRef('pageMenu')
+const pageMenuTrigger = useTemplateRef('pageMenuTrigger')
+const editorDialog = useTemplateRef('editorDialog')
+const previewViewport = useTemplateRef('previewViewport')
+const availableWidth = ref(0)
+const previewContentHeight = ref(0)
 let focusDestination = false
-let previewSizeObserver: ResizeObserver | undefined
+let contentObserver: ResizeObserver | undefined
+let viewportObserver: ResizeObserver | undefined
+
+defineExpose({
+  openEditor(trigger: HTMLElement, focus: string) {
+    editorDialog.value?.openEditor(trigger, focus)
+  },
+})
 
 const selectedPage = computed(() => result.value?.pages.find((page) => page.id === pageId.value))
+const previewWidth = computed(() => {
+  if (mobile.value) {
+    return Math.min(390, availableWidth.value)
+  }
+
+  return availableWidth.value
+})
+
+const previewSize = computed(() => ({
+  '--docs-preview-width': previewWidth.value ? `${previewWidth.value}px` : undefined,
+  '--docs-preview-height': previewContentHeight.value
+    ? `${previewContentHeight.value}px`
+    : undefined,
+}))
+
+const editorViewport = computed(() => {
+  if (mobile.value || (previewWidth.value > 0 && previewWidth.value <= 640)) {
+    return 'Mobile'
+  }
+
+  return previewWidth.value > 0 && previewWidth.value <= 1024 ? 'Tablet' : 'Desktop'
+})
 const preview = computed(() => {
   if (selectedPage.value && result.value) {
     return exampleDocument(selectedPage.value.markup, result.value.styles)
@@ -25,6 +64,12 @@ const preview = computed(() => {
 })
 
 onMounted(async () => {
+  if (previewViewport.value) {
+    viewportObserver = new ResizeObserver(measureViewport)
+    viewportObserver.observe(previewViewport.value)
+    measureViewport()
+  }
+
   try {
     const example = await renderExample(source)
 
@@ -37,7 +82,10 @@ onMounted(async () => {
   }
 })
 
-onUnmounted(() => previewSizeObserver?.disconnect())
+onUnmounted(() => {
+  contentObserver?.disconnect()
+  viewportObserver?.disconnect()
+})
 
 async function copySource() {
   try {
@@ -48,22 +96,56 @@ async function copySource() {
   }
 }
 
-function fitPreview(frame: HTMLIFrameElement, main: HTMLElement) {
-  const resize = () => {
+function measureViewport() {
+  const viewport = previewViewport.value
+
+  if (!viewport?.clientWidth) {
+    return
+  }
+
+  availableWidth.value = viewport.clientWidth
+}
+
+function observePageHeight(main: HTMLElement) {
+  const measure = () => {
     const height = Math.ceil(main.getBoundingClientRect().height)
 
     if (height > 0) {
-      frame.style.setProperty('--docs-example-content-height', `${height}px`)
+      previewContentHeight.value = height
     }
   }
 
-  previewSizeObserver = new ResizeObserver(resize)
-  previewSizeObserver.observe(main, { box: 'border-box' })
-  resize()
+  contentObserver = new ResizeObserver(measure)
+  contentObserver.observe(main, { box: 'border-box' })
+  measure()
+}
+
+function closePageMenu() {
+  if (pageMenu.value?.open) {
+    pageMenu.value.open = false
+    pageMenuTrigger.value?.focus()
+  }
+}
+
+function leavePageMenu(event: FocusEvent) {
+  const destination = event.relatedTarget
+
+  if (destination instanceof Element && pageMenu.value?.contains(destination)) {
+    return
+  }
+
+  if (pageMenu.value) {
+    pageMenu.value.open = false
+  }
+}
+
+function selectPage(id: string) {
+  pageId.value = id
+  closePageMenu()
 }
 
 function connectPreview(event: Event) {
-  previewSizeObserver?.disconnect()
+  contentObserver?.disconnect()
 
   const frame = event.currentTarget as HTMLIFrameElement
   const previewDocument = frame.contentDocument
@@ -75,8 +157,11 @@ function connectPreview(event: Event) {
   const main = previewDocument.querySelector('main')
 
   if (main) {
-    fitPreview(frame, main)
+    observePageHeight(main)
   }
+
+  previewViewport.value?.scrollTo(0, 0)
+  previewDocument.scrollingElement?.scrollTo(0, 0)
 
   // The frame allows DOM access to route its links. Its sandbox still blocks scripts.
   previewDocument.addEventListener('click', (event) => {
@@ -98,7 +183,7 @@ function connectPreview(event: Event) {
   if (focusDestination) {
     focusDestination = false
     main?.setAttribute('tabindex', '-1')
-    main?.focus()
+    main?.focus({ preventScroll: true })
   }
 }
 </script>
@@ -127,20 +212,43 @@ function connectPreview(event: Event) {
         <button type="button" @click="copySource">Copy JSON</button>
       </div>
       <div v-else class="docs-playground-preview-actions">
-        <label v-if="result && result.pages.length > 1">
-          Page
-          <select v-model="pageId">
-            <option v-for="page in result.pages" :key="page.id" :value="page.id">
+        <details
+          v-if="result && result.pages.length > 1"
+          ref="pageMenu"
+          class="docs-playground-page"
+          @focusout="leavePageMenu"
+          @keydown.esc.stop.prevent="closePageMenu"
+        >
+          <summary ref="pageMenuTrigger">
+            <span>Page</span>
+            <strong>{{ selectedPage?.title }}</strong>
+          </summary>
+          <div class="docs-playground-pages" role="group" aria-label="Example pages">
+            <button
+              v-for="page in result.pages"
+              :key="page.id"
+              type="button"
+              :aria-current="page.id === pageId ? 'page' : undefined"
+              @click="selectPage(page.id)"
+            >
               {{ page.title }}
-            </option>
-          </select>
-        </label>
+            </button>
+          </div>
+        </details>
         <div class="docs-playground-width" role="group" aria-label="Preview width">
           <button type="button" :aria-pressed="!mobile" @click="mobile = false">Full width</button>
           <button type="button" :aria-pressed="mobile" @click="mobile = true">Mobile</button>
         </div>
       </div>
-      <DocumentationEditorDialog :example-id="exampleId" :editor-url="editorUrl" />
+      <DocumentationEditorDialog
+        ref="editorDialog"
+        :example-id="exampleId"
+        :editor-url="editorUrl"
+        :page-id="pageId"
+        :home-page-id="result?.home"
+        :viewport="editorViewport"
+        :viewport-width="previewWidth"
+      />
     </div>
 
     <p v-if="error" class="docs-playground-error" role="alert">{{ error }}</p>
@@ -154,13 +262,22 @@ function connectPreview(event: Event) {
       ><code>{{ source }}</code></pre>
     </div>
 
-    <div v-show="activePanel === 'preview'" :aria-busy="loading">
+    <div
+      v-show="activePanel === 'preview'"
+      ref="previewViewport"
+      class="docs-playground-viewport"
+      role="region"
+      aria-label="Rendered example"
+      tabindex="0"
+      :aria-busy="loading"
+      :data-mobile="mobile"
+    >
       <iframe
         v-if="preview"
         title="Example preview"
         sandbox="allow-same-origin"
-        :data-mobile="mobile"
         :srcdoc="preview"
+        :style="previewSize"
         @load="connectPreview"
       />
       <p v-else-if="loading" class="docs-playground-note" role="status">Loading preview…</p>

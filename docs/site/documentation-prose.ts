@@ -1,6 +1,7 @@
 import { editorGuideHref } from './guide-links'
 
-const inlineMarkup = /`([^`\n]+)`|\[([^\]\n]+)\]\(builder:(example-[a-z0-9-]+)\/([a-z0-9-]+)\)/g
+const inlineMarkup =
+  /`(?<code>[^`\n]+)`|\*\*(?<strong>[^*\n]+)\*\*|\[(?<label>[^\]\n]+)\]\(builder:(?<example>example-[a-z0-9-]+)\/(?<focus>[a-z0-9-]+)\)/g
 
 function renderInlineMarkup(text: Text, editorUrl: URL) {
   const value = text.data
@@ -14,7 +15,11 @@ function renderInlineMarkup(text: Text, editorUrl: URL) {
   const content = document.createDocumentFragment()
   let end = 0
 
-  for (const { 0: markup, 1: code, 2: label, 3: example, 4: focus, index = 0 } of matches) {
+  for (const match of matches) {
+    const [markup] = match
+    const { code, strong, label, example, focus } = match.groups ?? {}
+    const index = match.index
+
     content.append(value.slice(end, index))
 
     if (code !== undefined) {
@@ -22,14 +27,21 @@ function renderInlineMarkup(text: Text, editorUrl: URL) {
       snippet.className = 'docs-inline-code'
       snippet.textContent = code
       content.append(snippet)
-    } else if (editorUrl.protocol === 'file:') {
-      content.append(label)
-    } else {
-      const link = document.createElement('a')
-      link.className = 'docs-inline-guide'
-      link.href = editorGuideHref(editorUrl, example, focus)
-      link.textContent = label
-      content.append(link)
+    } else if (strong !== undefined) {
+      const emphasis = document.createElement('strong')
+      emphasis.textContent = strong
+      content.append(emphasis)
+    } else if (label && example && focus) {
+      if (editorUrl.protocol === 'file:') {
+        content.append(label)
+      } else {
+        const link = document.createElement('a')
+        link.className = 'docs-inline-guide'
+        link.setAttribute('aria-haspopup', 'dialog')
+        link.href = editorGuideHref(editorUrl, example, focus)
+        link.textContent = label
+        content.append(link)
+      }
     }
 
     end = index + markup.length

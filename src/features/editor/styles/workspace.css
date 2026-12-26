@@ -30,7 +30,7 @@
   outline-offset: 2px;
 }
 
-[data-guide-control='project-checks'][data-guide-highlight] {
+dialog [data-guide-highlight] {
   outline: 2px solid #4555be;
   outline-offset: 2px;
 }

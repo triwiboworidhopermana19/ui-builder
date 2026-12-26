@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, useTemplateRef } from 'vue'
+import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue'
 import { componentCategories } from '@ui-builder/project-preset/componentDefinitions'
 import { componentRegistry, type ComponentKey } from '../component-registry'
 import {
@@ -80,7 +80,7 @@ function isHighlighted(kind: LibraryGuideItem['kind'], key: LibraryGuideItem['ke
   return props.highlightedItem?.kind === kind && props.highlightedItem.key === key
 }
 
-onMounted(() => {
+function focusLibraryItem() {
   if (!props.highlightedItem) {
     return
   }
@@ -88,7 +88,13 @@ onMounted(() => {
   const target = panel.value?.querySelector<HTMLButtonElement>('[data-library-highlight]')
   target?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   target?.focus({ preventScroll: true })
-})
+}
+
+onMounted(focusLibraryItem)
+watch(
+  () => props.highlightedItem,
+  () => void nextTick(focusLibraryItem),
+)
 
 function clearSearch(event: KeyboardEvent) {
   if (event.isComposing) {

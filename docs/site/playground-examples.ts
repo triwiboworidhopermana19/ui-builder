@@ -1,4 +1,7 @@
+import { createBlock } from '@ui-builder/project-preset/library'
 import { editorStarter } from './editor-starter'
+
+export const introEditedHeading = 'My first page'
 
 const intro = {
   version: 1,
@@ -31,7 +34,45 @@ const codePanel = {
   },
 }
 
-const componentLibrary = { ...intro, nodes: [...intro.nodes, codePanel] }
+const componentLibrary = {
+  version: 1,
+  nodes: [{ id: 'recipes', type: 'heading', props: { text: 'Code recipes' } }, codePanel],
+}
+
+let faqLayerId = 0
+const faqBlock = createBlock('faq', () => `faq-${++faqLayerId}`)
+export const faqAvailabilityLayerId = 'faq-availability'
+if (faqBlock?.type === 'container') {
+  const availability = faqBlock.children.find(({ name }) => name === 'Availability')
+
+  if (availability) {
+    availability.id = faqAvailabilityLayerId
+  }
+}
+const faq = {
+  version: 1,
+  nodes: [faqBlock],
+}
+
+const reusableCard = {
+  version: 1,
+  nodes: [
+    {
+      id: 'delivery-card',
+      name: 'Delivery card',
+      type: 'card',
+      props: { text: 'Delivery', description: 'Orders ship within two business days.' },
+    },
+  ],
+}
+
+const readyToShip = {
+  id: 'available',
+  type: 'inventory/stock-notice',
+  props: { text: 'Ready to ship', lowStock: false, photo: '' },
+}
+
+const stockNotice = { version: 1, nodes: [{ ...readyToShip, name: 'Stock notice' }] }
 
 const inventory = {
   version: 2,
@@ -55,13 +96,7 @@ const inventory = {
       id: 'in-stock',
       slug: 'in-stock',
       name: 'In stock',
-      nodes: [
-        {
-          id: 'available',
-          type: 'inventory/stock-notice',
-          props: { text: 'Ready to ship', lowStock: false, photo: '' },
-        },
-      ],
+      nodes: [readyToShip],
     },
   ],
 }
@@ -222,6 +257,10 @@ export const examples: ReadonlyMap<string, unknown> = new Map<string, unknown>([
   ['example-panels', editorStarter],
   ['example-intro', intro],
   ['example-library', componentLibrary],
+  ['example-library-blocks', faq],
+  ['example-library-reuse', reusableCard],
+  ['example-stock-message', stockNotice],
+  ['example-stock-assets', stockNotice],
   ['example-inventory', inventory],
   ['example-responsive', responsive],
   ['example-shared', shared],

@@ -4,4 +4,4 @@ export const viewportDevices = [
   { label: 'Mobile', icon: 'mobile', width: 390, height: 844 },
 ] as const
 
-export type ViewportDevice = (typeof viewportDevices)[number]
+export type ViewportDevice = Omit<(typeof viewportDevices)[number], 'width'> & { width: number }

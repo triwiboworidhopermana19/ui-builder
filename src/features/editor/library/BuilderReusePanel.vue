@@ -137,6 +137,7 @@ function clearSearch(event: KeyboardEvent) {
               type="button"
               class="toolbar-button cursor-grab active:cursor-grabbing"
               :aria-label="`Add ${component.name}`"
+              :data-guide-control="`reuse-add-${component.name}`"
               draggable="true"
               @click="emit('insert', { kind: 'reusable', key: component.id })"
               @dragstart="emit('dragStart', $event, { kind: 'reusable', key: component.id })"
@@ -148,6 +149,7 @@ function clearSearch(event: KeyboardEvent) {
               type="button"
               class="toolbar-button"
               :aria-label="`Edit main component for ${component.name}`"
+              :data-guide-control="`reuse-edit-${component.name}`"
               @click="emit('editMainComponent', component.id)"
             >
               Edit main

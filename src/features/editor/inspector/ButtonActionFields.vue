@@ -88,6 +88,7 @@ function changeTarget(event: Event) {
       <select
         :value="action?.kind ?? ''"
         :aria-describedby="commerceAction ? helpId : undefined"
+        data-guide-control="button-action"
         @change="changeKind"
       >
         <option value="">None</option>

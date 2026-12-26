@@ -46,6 +46,7 @@ function linkCatalogProduct(event: Event) {
       v-if="canSaveReusable"
       type="button"
       class="toolbar-button"
+      data-guide-control="save-reusable"
       aria-description="Create a main component with copies you can customize."
       @click="emit('saveReusable')"
     >

@@ -78,6 +78,7 @@ function changeTextWrap(event: Event) {
         <span class="style-input">
           <input
             type="number"
+            data-guide-control="layer-font-size"
             :value="appearance.fontSize ?? ''"
             placeholder="Default"
             min="1"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, useTemplateRef } from 'vue'
 import { pageSlug, type BuilderPage, type BuilderProject } from '@ui-builder/project-preset'
+import { WorkspaceIcon } from '@ui-builder/vue-runtime/icons'
 import BuilderPageImportDialog from './BuilderPageImportDialog.vue'
 import type { ImportedPage } from './useEditorPages'
 
@@ -90,15 +91,22 @@ function openImport() {
   >
     <label class="grid min-w-0 gap-1 text-xs font-semibold">
       Page
-      <select
-        class="min-w-0 rounded-md border border-edge bg-white p-2 text-sm"
-        :value="current.id"
-        @change="emit('select', ($event.currentTarget as HTMLSelectElement).value)"
-      >
-        <option v-for="page in pages" :key="page.id" :value="page.id">
-          {{ page.name }}
-        </option>
-      </select>
+      <span class="relative grid min-w-0">
+        <select
+          class="min-w-0 appearance-none rounded-md border border-edge bg-white py-2 ps-2 pe-8 text-sm forced-colors:appearance-auto"
+          data-guide-control="page-select"
+          :value="current.id"
+          @change="emit('select', ($event.currentTarget as HTMLSelectElement).value)"
+        >
+          <option v-for="page in pages" :key="page.id" :value="page.id">
+            {{ page.name }}
+          </option>
+        </select>
+        <WorkspaceIcon
+          name="chevron"
+          class="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 rotate-90 text-muted forced-colors:hidden"
+        />
+      </span>
     </label>
     <details ref="options" name="sidebar-options" class="relative" @keydown.esc.stop="closeOptions">
       <summary
@@ -110,7 +118,14 @@ function openImport() {
         <span aria-hidden="true">···</span>
       </summary>
       <div class="workspace-options-list">
-        <button type="button" class="toolbar-button" @click="open('add')">Add page</button>
+        <button
+          type="button"
+          class="toolbar-button"
+          data-guide-control="add-page"
+          @click="open('add')"
+        >
+          Add page
+        </button>
         <button type="button" class="toolbar-button" @click="open('edit')">Page settings</button>
         <button type="button" class="toolbar-button" @click="open('duplicate')">
           Duplicate page

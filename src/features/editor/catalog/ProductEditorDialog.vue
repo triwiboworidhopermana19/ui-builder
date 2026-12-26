@@ -110,7 +110,12 @@ defineExpose({ open })
       <div class="grid gap-3 sm:grid-cols-2">
         <label v-for="field in fields" :key="field.key" class="grid gap-1">
           {{ field.label }}
-          <input v-model="draft[field.key]" class="style-input min-w-0 p-2" maxlength="128" />
+          <input
+            v-model="draft[field.key]"
+            class="style-input min-w-0 p-2"
+            :data-guide-control="field.key === 'price' ? 'product-price' : undefined"
+            maxlength="128"
+          />
         </label>
       </div>
       <label class="grid gap-1">
@@ -187,7 +192,11 @@ defineExpose({ open })
           Remove product
         </button>
         <button type="button" class="toolbar-button" @click="close">Cancel</button>
-        <button type="submit" class="toolbar-button bg-accent text-white hover:bg-accent">
+        <button
+          type="submit"
+          class="toolbar-button bg-accent text-white hover:bg-accent"
+          data-guide-control="save-product"
+        >
           Save product
         </button>
       </div>

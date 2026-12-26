@@ -15,18 +15,11 @@ export const guideWebsitePresentation: WebsitePresentation = {
     )
   },
 
-  mount(root, signal, editing) {
+  mount(root, signal) {
     const editorUrl = new URL('./index.html', document.baseURI)
 
     mountDocumentationProse(root, editorUrl)
     mountDocumentation(root, signal)
     mountPlaygrounds(root, editorUrl, signal)
-
-    if (editing) {
-      for (const link of root.querySelectorAll<HTMLAnchorElement>('.docs-inline-guide')) {
-        link.target = '_blank'
-        link.rel = 'noopener'
-      }
-    }
   },
 }

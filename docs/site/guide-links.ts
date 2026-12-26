@@ -1,4 +1,5 @@
 import type { EditorGuideTarget } from '../../src/features/editor/editor-guide'
+import { faqAvailabilityLayerId } from './playground-examples'
 
 type GuideLink = {
   id: string
@@ -29,10 +30,23 @@ function controlLink(control: string): GuideLink {
   return { id: control, target: { kind: 'control', control } }
 }
 
+function selectedField(
+  id: string,
+  control: string,
+  tab: 'content' | 'actions' = 'content',
+): GuideLink {
+  return { id, target: { kind: 'selected-layer', tab, control } }
+}
+
+function reuseLink(id: string, control: string): GuideLink {
+  return { id, target: { kind: 'reuse', control } }
+}
+
 const preview = controlLink('website-preview')
 const mobile = controlLink('mobile-viewport')
 const save = controlLink('save-project')
 const importProject = controlLink('import-project')
+const pageSelect = controlLink('page-select')
 
 const links = new Map<string, readonly GuideLink[]>([
   [
@@ -44,6 +58,7 @@ const links = new Map<string, readonly GuideLink[]>([
       mobile,
       save,
       importProject,
+      controlLink('desktop-viewport'),
       {
         id: 'mobile-heading',
         target: {
@@ -52,6 +67,15 @@ const links = new Map<string, readonly GuideLink[]>([
           tab: 'design',
           control: 'layer-style-scope',
           instruction: 'Choose Mobile only in Apply styles to, then change the heading font size.',
+        },
+      },
+      {
+        id: 'heading-font-size',
+        target: {
+          kind: 'layer',
+          layerId: 'studio-title',
+          tab: 'design',
+          control: 'layer-font-size',
         },
       },
     ],
@@ -64,6 +88,8 @@ const links = new Map<string, readonly GuideLink[]>([
         target: { kind: 'layer', layerId: 'title', tab: 'content', control: 'component-text' },
       },
       importProject,
+      controlLink('add-page'),
+      pageSelect,
       {
         id: 'button-element',
         target: {
@@ -72,6 +98,9 @@ const links = new Map<string, readonly GuideLink[]>([
           instruction: 'Choose Add Button to insert a button, then select it to edit its action.',
         },
       },
+      selectedField('new-button-action', 'button-action', 'actions'),
+      selectedField('new-button-destination', 'button-destination', 'actions'),
+      preview,
     ],
   ],
   [
@@ -82,6 +111,70 @@ const links = new Map<string, readonly GuideLink[]>([
         target: { kind: 'library', item: { kind: 'component', key: 'code/panel' } },
       },
       faqSection,
+      selectedField('new-panel-code', 'component-text'),
+    ],
+  ],
+  [
+    'example-library-reuse',
+    [
+      {
+        id: 'save-delivery-card',
+        target: {
+          kind: 'layer',
+          layerId: 'delivery-card',
+          tab: 'content',
+          control: 'save-reusable',
+        },
+      },
+      reuseLink('add-delivery-copy', 'reuse-add-Delivery card'),
+      reuseLink('edit-delivery-main', 'reuse-edit-Delivery card'),
+      selectedField('main-card-title', 'component-text'),
+      controlLink('apply-reusable'),
+    ],
+  ],
+  [
+    'example-library-blocks',
+    [
+      { id: faqSection.id, target: { kind: 'library', item: { kind: 'block', key: 'faq' } } },
+      {
+        id: 'faq-question',
+        target: {
+          kind: 'layer',
+          layerId: faqAvailabilityLayerId,
+          tab: 'content',
+          control: 'component-text',
+        },
+      },
+      {
+        id: 'faq-answer',
+        target: {
+          kind: 'layer',
+          layerId: faqAvailabilityLayerId,
+          tab: 'content',
+          control: 'component-description',
+        },
+      },
+      preview,
+    ],
+  ],
+  [
+    'example-stock-assets',
+    [
+      {
+        id: 'sample-photo',
+        target: { kind: 'layer', layerId: 'available', tab: 'content', control: 'component-photo' },
+      },
+      preview,
+    ],
+  ],
+  [
+    'example-stock-message',
+    [
+      {
+        id: 'stock-message',
+        target: { kind: 'layer', layerId: 'available', tab: 'content', control: 'component-text' },
+      },
+      save,
     ],
   ],
   [
@@ -100,6 +193,8 @@ const links = new Map<string, readonly GuideLink[]>([
           instruction: 'Change Message to Ships tomorrow, then check the text in the Canvas.',
         },
       },
+      selectedField('new-notice-message', 'component-text'),
+      selectedField('new-notice-stock', 'component-lowStock'),
       {
         id: 'stock-notice',
         target: {
@@ -164,6 +259,9 @@ const links = new Map<string, readonly GuideLink[]>([
           control: 'edit-catalog-product',
         },
       },
+      controlLink('product-price'),
+      controlLink('save-product'),
+      pageSelect,
     ],
   ],
   [
@@ -237,6 +335,7 @@ const links = new Map<string, readonly GuideLink[]>([
         },
       },
       mobile,
+      controlLink('show-loading-states'),
     ],
   ],
   [
@@ -262,9 +361,15 @@ const links = new Map<string, readonly GuideLink[]>([
           instruction: 'Choose Add copy to insert an instance of the saved Service card.',
         },
       },
+      pageSelect,
+      reuseLink('add-service-copy', 'reuse-add-Service card'),
+      selectedField('service-copy-title', 'component-text'),
+      reuseLink('edit-service-main', 'reuse-edit-Service card'),
+      selectedField('service-main-title', 'component-text'),
+      controlLink('apply-reusable'),
     ],
   ],
-  ['example-persistence', [editHeroHeading, save]],
+  ['example-persistence', [editHeroHeading, save, importProject]],
   [
     'example-export',
     [
@@ -276,6 +381,14 @@ const links = new Map<string, readonly GuideLink[]>([
           kind: 'project-checks',
           instruction: 'Check this project for missing destinations or assets before exporting.',
         },
+      },
+      {
+        id: 'prepare-export',
+        target: { kind: 'export-control', control: 'prepare-export' },
+      },
+      {
+        id: 'download-export',
+        target: { kind: 'export-control', control: 'download-export' },
       },
     ],
   ],

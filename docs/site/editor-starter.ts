@@ -38,8 +38,11 @@ export const editorStarter = {
           id: 'studio-hero',
           name: 'Studio hero',
           type: 'container',
-          props: { text: '', layout: 'column', gap: 16, padding: 32, background: '#18284a' },
-          style: { mobile: { padding: { top: 24, right: 20, bottom: 24, left: 20 } } },
+          props: { text: '', layout: 'column', gap: 16, padding: 0 },
+          style: {
+            base: { fill: '#18284a', padding: { top: 32, right: 32, bottom: 32, left: 32 } },
+            mobile: { padding: { top: 24, right: 20, bottom: 24, left: 20 } },
+          },
           children: [
             {
               id: 'studio-kicker',

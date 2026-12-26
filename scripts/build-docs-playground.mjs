@@ -4,15 +4,18 @@ import vue from '@vitejs/plugin-vue'
 import { build } from 'vite'
 
 const exampleAnchor = /\bdata-anchor="example-[a-z0-9-]+"/
+const articleAnchor = /\bdata-anchor="docs-article"/
 
 export async function addDocumentationPlaygrounds(files) {
   const pages = Object.entries(files).filter(
     ([path, html]) =>
-      path.endsWith('.html') && typeof html === 'string' && exampleAnchor.test(html),
+      path.endsWith('.html') &&
+      typeof html === 'string' &&
+      (exampleAnchor.test(html) || articleAnchor.test(html)),
   )
 
   if (!pages.length) {
-    throw new Error('The technical documentation has no live example sections.')
+    throw new Error('The technical documentation has no articles or live examples.')
   }
 
   const entry = fileURLToPath(new URL('../docs/site/playground.ts', import.meta.url))

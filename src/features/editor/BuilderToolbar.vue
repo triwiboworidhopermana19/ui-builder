@@ -7,6 +7,7 @@ import { downloadProject } from './export/useBuilderExport'
 import type { ProjectCheck, RepairPageDestination } from './export/project-checks'
 import { WorkspaceIcon } from '@ui-builder/vue-runtime/icons'
 import { viewportDevices, type ViewportDevice } from './canvas/viewport-devices'
+import type { ExportGuideControl } from './editor-guide'
 
 const props = defineProps<{
   project: BuilderProject
@@ -123,11 +124,16 @@ function openProjectChecks() {
   return builderExport.value?.openProjectChecks()
 }
 
+function focusExportControl(control: ExportGuideControl) {
+  return builderExport.value?.focusExportControl(control)
+}
+
 defineExpose({
   focusPreviewButton,
   focusWebsitePreviewButton,
   focusEditElementButton,
   openProjectChecks,
+  focusExportControl,
 })
 </script>
 
@@ -188,7 +194,7 @@ defineExpose({
           class="workspace-device"
           type="button"
           :title="`${deviceOption.width} × ${deviceOption.height} px`"
-          :data-guide-control="deviceOption.label === 'Mobile' ? 'mobile-viewport' : undefined"
+          :data-guide-control="`${deviceOption.label.toLowerCase()}-viewport`"
           :aria-pressed="device.label === deviceOption.label"
           @click="emit('update:device', deviceOption)"
         >
@@ -199,7 +205,7 @@ defineExpose({
     </div>
     <div class="workspace-bar-end">
       <label v-if="isPreview && !websitePreview" class="workspace-button flex items-center gap-2">
-        <input v-model="showLoading" type="checkbox" />
+        <input v-model="showLoading" type="checkbox" data-guide-control="show-loading-states" />
         Show loading states
       </label>
       <button
@@ -230,6 +236,7 @@ defineExpose({
           type="button"
           class="workspace-button"
           :class="{ 'workspace-preview-button': !canReturnToPreview }"
+          data-guide-control="apply-reusable"
           @click="emit('finish-main-component', true)"
         >
           Apply changes
@@ -307,6 +314,7 @@ defineExpose({
           type="button"
           :aria-label="previewLabel"
           :title="previewLabel"
+          :data-guide-control="isPreview ? undefined : 'editor-preview'"
           @click="emit('toggle-preview')"
         >
           <WorkspaceIcon :name="isPreview ? 'back' : 'cursor'" />

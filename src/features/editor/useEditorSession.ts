@@ -24,9 +24,11 @@ type MainComponentEdit = {
   history: EditorHistory
 }
 
-export function useEditorSession(initialProject = createProject()) {
+export function useEditorSession(initialProject = createProject(), initialPageId?: string) {
   const project = ref(initialProject)
-  const pageId = ref(project.value.homePageId)
+  const pageId = ref(
+    initialProject.pages.find(({ id }) => id === initialPageId)?.id ?? project.value.homePageId,
+  )
   const mainEdit = ref<MainComponentEdit>()
 
   const layout = computed(

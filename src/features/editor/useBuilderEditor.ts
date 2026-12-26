@@ -21,8 +21,8 @@ import { useEditorReusableComponents } from './library/useEditorReusableComponen
 import type { BuilderProject } from '@ui-builder/project-preset'
 import { useEditorSession } from './useEditorSession'
 
-export function useBuilderEditor(initialProject?: BuilderProject) {
-  const session = useEditorSession(initialProject)
+export function useBuilderEditor(initialProject?: BuilderProject, initialPageId?: string) {
+  const session = useEditorSession(initialProject, initialPageId)
   const { unlinkCatalogProduct, ...catalog } = useEditorCatalog(session)
   const { componentsById, ...reusable } = useEditorReusableComponents(session)
   const { canMoveAcrossSharedSections, ...pages } = useEditorPages(session)

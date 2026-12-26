@@ -7,7 +7,7 @@ import { WorkspaceIcon } from '@ui-builder/vue-runtime/icons'
 import ExportProjectChecks from './ExportProjectChecks.vue'
 import { checkProject, type ProjectCheck, type RepairPageDestination } from './project-checks'
 import type { ViewportDevice } from '../canvas/viewport-devices'
-import { highlightGuideControl } from '../editor-guide'
+import { highlightGuideControl, type ExportGuideControl } from '../editor-guide'
 
 const props = defineProps<{
   project: BuilderProject
@@ -19,6 +19,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ locate: [issue: ProjectCheck] }>()
 const dialog = useTemplateRef('dialog')
+const exportAction = useTemplateRef('exportAction')
 
 const { bundle, downloadBundle, feedback, formats, preparing, prepare, reset, target } =
   useBuilderExport(toRef(props, 'project'), toRef(props, 'adapters'))
@@ -68,18 +69,32 @@ function open() {
   reset()
   checkMessage.value = ''
   dialog.value?.showModal()
-  void runChecks()
+  return runChecks()
 }
 
 async function openProjectChecks() {
-  open()
+  void open()
   await nextTick()
   highlightGuideControl(
     dialog.value?.querySelector<HTMLElement>('[data-guide-control="project-checks"]'),
   )
 }
 
-defineExpose({ openProjectChecks })
+async function focusExportControl(control: ExportGuideControl) {
+  if (!dialog.value?.open) {
+    if (bundle.value) {
+      dialog.value?.showModal()
+    } else {
+      await open()
+    }
+  }
+
+  await nextTick()
+  const target = dialog.value?.querySelector<HTMLElement>(`[data-guide-control="${control}"]`)
+  highlightGuideControl(target ?? exportAction.value)
+}
+
+defineExpose({ openProjectChecks, focusExportControl })
 
 function locate(issue: ProjectCheck) {
   dialog.value?.close()
@@ -200,9 +215,11 @@ async function submit() {
             {{ bundle ? 'Back' : 'Close' }}
           </button>
           <button
+            ref="exportAction"
             type="submit"
             class="toolbar-button bg-accent text-white enabled:hover:bg-accent"
             :disabled="preparing || checking"
+            :data-guide-control="bundle ? 'download-export' : 'prepare-export'"
           >
             {{ bundle ? 'Download ZIP' : 'Prepare export' }}
           </button>

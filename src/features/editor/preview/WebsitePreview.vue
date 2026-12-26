@@ -47,7 +47,7 @@ function updateSelection() {
     : ''
 }
 
-function navigateCanvas(frame: Window) {
+function reportNavigation(frame: Window) {
   const hash = frame.location.hash
   if (!hash.startsWith('#/')) {
     return
@@ -56,16 +56,21 @@ function navigateCanvas(frame: Window) {
   const [slug] = hash.slice(2).split('?')
   const target = props.project.pages.find((page) => page.slug === slug)
 
-  if (target && target.id !== props.pageId) {
+  if (target && (!props.editable || target.id !== props.pageId)) {
     emit('navigate', target.id)
   }
 }
 
-function connectEditableFrame(frame: Window) {
+function connectFrame(frame: Window) {
   listeners?.abort()
   listeners = new AbortController()
 
   const options = { signal: listeners.signal }
+  frame.addEventListener('hashchange', () => reportNavigation(frame), options)
+  if (!props.editable) {
+    return
+  }
+
   const document = frame.document
   selectionStyle = document.createElement('style')
   document.head.append(selectionStyle)
@@ -84,7 +89,6 @@ function connectEditableFrame(frame: Window) {
   document.addEventListener('keydown', (event) => emit('frameKeydown', event), options)
   document.addEventListener('dragover', (event) => emit('frameDragover', event), options)
   document.addEventListener('drop', (event) => emit('frameDrop', event), options)
-  frame.addEventListener('hashchange', () => navigateCanvas(frame), options)
   updateSelection()
 }
 
@@ -108,9 +112,7 @@ function receive(event: MessageEvent<unknown>) {
 
   if (event.data === websitePreviewReady) {
     ready = true
-    if (props.editable) {
-      connectEditableFrame(frame)
-    }
+    connectFrame(frame)
     sendProject()
   } else if (event.data === websitePreviewClose) {
     emit('close')
