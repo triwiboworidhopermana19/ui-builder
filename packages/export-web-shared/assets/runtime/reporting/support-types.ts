@@ -48,7 +48,25 @@ interface ChartOptions extends ChartFormatters {
   shaded: boolean
 }
 
+export interface TableDateFilter {
+  column: string
+  from: string
+  through: string
+  statuses: string
+  timeZone?: string
+}
+
 export interface ReportingSupport {
+  calendarDate(this: void, timeZone?: string, now?: Date): string
+  tableDateColumnIndex(this: void, headers: string[], column: string): number
+  tableDateCutoff(this: void, today: string, mode: string): string
+  tableDateRangeError(this: void, from: string, through: string): string
+  tableSearchColumnIndexes(this: void, headers: string[], columns: string): number[]
+  tableDatePredicate(
+    this: void,
+    headers: string[],
+    filter?: TableDateFilter,
+  ): (row: string[]) => boolean
   conversion(this: void, sessions: number, orders: number): number | undefined
   formatDashboardComparison(
     this: void,

@@ -62,6 +62,12 @@ declare module '@ui-builder/core/componentFields' {
     tableRowDetails?: boolean
     tableDetailColumns?: string
     tableWideSummaryField?: string
+    dateFilterTimeZone?: string
+    dateFilterStatuses?: string
+    dateFilterLabel?: string
+    dateFilterStartsNextWeek?: boolean
+    dateFilterWeeklyPresets?: boolean
+    tableSearchColumns?: string
   }
 }
 

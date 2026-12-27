@@ -75,7 +75,7 @@ export default function mountReporting({
   closeSidebar,
 }: RuntimeContext) {
   const { searchTable, restoreQuery, selectStatus, clearFilters, sortColumn, sortRecords } =
-    createTableSearch({ root, list, arrival, arrivalFor, inputs, cancelSearch })
+    createTableSearch({ root, list, arrival, arrivalFor, inputs, cancelSearch, listen })
 
   const charts = createChartLifecycle(make)
 

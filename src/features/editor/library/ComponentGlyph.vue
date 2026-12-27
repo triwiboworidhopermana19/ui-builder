@@ -21,6 +21,10 @@ const iconName = computed(() => {
     return 'dashboardHeader'
   }
 
+  if (type === 'tableDatePicker' || type === 'tableDateRangePicker') {
+    return 'dashboardDateFilter'
+  }
+
   return type === 'rankedList' ? 'list' : type
 })
 </script>

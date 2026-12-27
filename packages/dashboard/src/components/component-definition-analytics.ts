@@ -211,6 +211,49 @@ export const analyticsComponentDefinitions = {
     category: 'Analytics',
     fields: [text('Search channels', 'Search placeholder')],
   },
+  tableDatePicker: {
+    label: 'Table date picker',
+    category: 'Analytics',
+    fields: [
+      text('Date', 'Label and table column'),
+      ...(
+        [
+          ['dateFilterTimeZone', 'Calendar time zone', 'UTC'],
+          ['dateFilterStatuses', 'Allowed statuses (comma-separated)', ''],
+          ['dateFilterLabel', 'Filter selector label', 'Date range'],
+        ] as const
+      ).map(([key, label, defaultValue]) => ({
+        key,
+        label,
+        defaultValue,
+        control: 'text' as const,
+        section: 'Content' as const,
+      })),
+      toggle('dateFilterWeeklyPresets', 'Use 1–3 week presets', 'Content'),
+      toggle('dateFilterStartsNextWeek', 'Start with a one-week cutoff', 'Content'),
+    ],
+  },
+  tableDateRangePicker: {
+    label: 'Table date range picker',
+    category: 'Analytics',
+    fields: [
+      text('Date', 'Table column'),
+      {
+        key: 'dateFilterLabel',
+        label: 'Range label',
+        defaultValue: 'Date range',
+        control: 'text',
+        section: 'Content',
+      },
+      {
+        key: 'dateFilterTimeZone',
+        label: 'Calendar time zone',
+        defaultValue: 'UTC',
+        control: 'text',
+        section: 'Content',
+      },
+    ],
+  },
   dashboardPeriod: {
     label: 'Reporting period',
     category: 'Analytics',
@@ -237,6 +280,13 @@ export const analyticsComponentDefinitions = {
         control: 'toggle',
         section: 'Content',
         defaultValue: true,
+      },
+      {
+        key: 'tableSearchColumns',
+        label: 'Search columns (comma-separated)',
+        control: 'text',
+        section: 'Content',
+        defaultValue: '',
       },
       toggle('tableRowDetails', 'Open row details', 'Content'),
       {

@@ -1,6 +1,16 @@
 import * as v from 'valibot'
 
 export { parseSpreadsheetPaste } from './spreadsheet-paste.ts'
+export {
+  calendarDate,
+  nextWeekDate,
+  tableDateColumnIndex,
+  tableDateCutoff,
+  tableDateOptions,
+  tableDatePredicate,
+  tableDateRangeError,
+  type TableDateFilter,
+} from './table-date-filter.ts'
 
 const decimal = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i
 
@@ -247,4 +257,14 @@ export function parseTableRows(text: string): TableData {
   }
 
   return { headers, rows }
+}
+
+export function tableSearchColumnIndexes(headers: string[], columns: string) {
+  const keys = columns
+    .toLowerCase()
+    .split(',')
+    .map((column) => column.trim())
+  return headers.flatMap((header, index) =>
+    keys.includes(header.trim().toLowerCase()) ? [index] : [],
+  )
 }

@@ -1,11 +1,45 @@
+import { tableDateColumnIndex, tableDatePredicate, tableSearchColumnIndexes } from '../support.ts'
+import { connectDatePresets, connectDateRange } from './table-date-controls.ts'
+import type { TableDateFilter } from './support-types.ts'
 import type { RuntimeContext } from '../types.ts'
 
 type TableSearchContext = Pick<
   RuntimeContext,
-  'root' | 'list' | 'arrival' | 'arrivalFor' | 'inputs' | 'cancelSearch'
+  'root' | 'list' | 'arrival' | 'arrivalFor' | 'inputs' | 'cancelSearch' | 'listen'
 >
 
 type SortDirection = 'ascending' | 'descending'
+
+interface BoundDateFilter {
+  clear(): void
+  value: TableDateFilter
+}
+
+function tableHeaders(table: HTMLTableElement) {
+  return Array.from(
+    table.tHead?.rows[0]?.cells ?? [],
+    (cell) =>
+      cell.querySelector('.record-column-name')?.textContent ??
+      cell.textContent.trim().replace(/↕$/, '').trim(),
+  )
+}
+
+function searchableCells(row: HTMLTableRowElement, indexes?: number[], firstColumnOnly = false) {
+  if (indexes) {
+    return indexes.map((index) => row.cells[index])
+  }
+
+  return firstColumnOnly ? [row.cells[0]] : [...row.cells]
+}
+
+function matchesDates(row: HTMLTableRowElement, predicates: ((values: string[]) => boolean)[]) {
+  if (!predicates.length) {
+    return true
+  }
+
+  const values = Array.from(row.cells, (cell) => cell.dataset.tableCellValue ?? cell.textContent)
+  return predicates.every((matches) => matches(values))
+}
 
 export function createTableSearch({
   root,
@@ -14,11 +48,17 @@ export function createTableSearch({
   arrivalFor,
   inputs,
   cancelSearch,
+  listen,
 }: TableSearchContext) {
   const tables = list<HTMLTableElement>(root, '[data-data-table]')
   const tablePanels = list(root, '[data-table-panel]')
   const tableQueries = new WeakMap<HTMLTableElement, string>()
   const tableStatuses = new WeakMap<HTMLTableElement, string | undefined>()
+
+  const dateFilters = new WeakMap<
+    HTMLTableElement,
+    { count: HTMLElement; filters: BoundDateFilter[] }
+  >()
 
   function filterTable(table: HTMLTableElement, query = tableQueries.get(table) ?? '') {
     const body = table.tBodies[0]
@@ -32,32 +72,53 @@ export function createTableSearch({
     tableQueries.set(table, needle)
     const rows = list<HTMLTableRowElement>(body, 'tr')
 
+    const dateFilter = dateFilters.get(table)
+    const searchColumns = table.dataset.tableSearchColumns
+    const headers = dateFilter || searchColumns ? tableHeaders(table) : []
+    const searchIndexes = searchColumns
+      ? tableSearchColumnIndexes(headers, searchColumns)
+      : undefined
+    const datePredicates =
+      dateFilter?.filters
+        .filter(({ value }) => value.through)
+        .map(({ value }) => tableDatePredicate(headers, value)) ?? []
+    const firstColumnOnly = table.hasAttribute('data-dashboard-table')
+
     for (const row of rows) {
-      const cells = table.hasAttribute('data-dashboard-table') ? [row.cells[0]] : [...row.cells]
+      const cells = searchableCells(row, searchIndexes, firstColumnOnly)
       const matchesStatus = !status || row.dataset.statusKey === status
       row.hidden =
-        !matchesStatus || !cells.some((cell) => cell?.textContent?.toLowerCase().includes(needle))
+        !matchesStatus ||
+        !matchesDates(row, datePredicates) ||
+        (needle !== '' && !cells.some((cell) => cell?.textContent?.toLowerCase().includes(needle)))
+    }
+
+    const visibleCount = rows.filter((row) => !row.hidden).length
+    if (dateFilter) {
+      dateFilter.count.textContent = visibleCount + (visibleCount === 1 ? ' result' : ' results')
     }
 
     const empty = table
       .closest('[data-record-cards]')
       ?.querySelector<HTMLElement>('[data-record-filter-empty]')
     if (empty && table.parentElement) {
-      const hasResults = rows.some((row) => !row.hidden)
+      const hasResults = visibleCount > 0
       table.parentElement.hidden = !hasResults
       empty.hidden = hasResults
     }
   }
 
-  function tableForSearch(input: HTMLInputElement) {
+  function tablesInPanel(panel: Element) {
+    return tables.filter((table) => table.closest('[data-table-panel]') === panel)
+  }
+
+  function tablesForSearch(input: HTMLInputElement) {
     const target = input.dataset.target
-    if (target) {
-      const panel = tablePanels.find((item) => item.dataset.tablePanel === target)
+    const panel = target
+      ? tablePanels.find((item) => item.dataset.tablePanel === target)
+      : input.closest('[data-table-panel]')
 
-      return panel?.querySelector('table') ?? undefined
-    }
-
-    return input.closest('[data-table-panel]')?.querySelector('table') ?? tables[0]
+    return panel ? tablesInPanel(panel) : target ? [] : tables.slice(0, 1)
   }
 
   function restoreQuery(table: HTMLTableElement) {
@@ -69,9 +130,7 @@ export function createTableSearch({
   }
 
   function searchTable(input: HTMLInputElement) {
-    const table = tableForSearch(input)
-
-    if (table) {
+    for (const table of tablesForSearch(input)) {
       filterTable(table, input.value)
     }
   }
@@ -106,16 +165,27 @@ export function createTableSearch({
 
     setTableStatus(scope, table, '')
 
+    const searchTables = new Set([table])
     for (const input of list<HTMLInputElement>(root, '[data-search="table"]')) {
-      if (tableForSearch(input) !== table) {
+      const targets = tablesForSearch(input)
+      if (!targets.includes(table)) {
         continue
       }
 
       cancelSearch(input)
       input.value = ''
+      for (const target of targets) {
+        searchTables.add(target)
+      }
     }
 
-    filterTable(table, '')
+    for (const filter of dateFilters.get(table)?.filters ?? []) {
+      filter.clear()
+    }
+
+    for (const target of searchTables) {
+      filterTable(target, '')
+    }
     const focusTarget =
       scope.querySelector<HTMLElement>('[data-table-status-filter=""]') ?? table.parentElement
     focusTarget?.focus()
@@ -204,23 +274,84 @@ export function createTableSearch({
     body.append(...rows)
   }
 
+  function connectDateFilter(picker: HTMLElement) {
+    const scope = picker.closest('[data-table-panel]')
+    if (!scope) {
+      return
+    }
+
+    const { tableDateFilter: column = '', dateTimeZone, dateStatuses } = picker.dataset
+    const targets = tablesInPanel(scope).filter(
+      (table) => tableDateColumnIndex(tableHeaders(table), column) >= 0,
+    )
+    const range = picker.hasAttribute('data-table-date-range')
+    const value: TableDateFilter = {
+      column,
+      from: '',
+      through: '',
+      statuses: dateStatuses ?? '',
+      timeZone: range ? dateTimeZone || 'UTC' : undefined,
+    }
+    const apply = (from: string, through: string) => {
+      value.from = from
+      value.through = through
+      targets.forEach((table) => filterTable(table))
+    }
+    const connect = range ? connectDateRange : connectDatePresets
+    const controls = connect(picker, listen, apply)
+    if (!controls) {
+      return
+    }
+
+    const filter = {
+      value,
+      clear: () => {
+        controls.clear()
+        apply('', '')
+      },
+    }
+
+    for (const table of targets) {
+      registerDateFilter(table, filter)
+    }
+    controls.initialize()
+  }
+
+  function registerDateFilter(table: HTMLTableElement, filter: BoundDateFilter) {
+    const existing = dateFilters.get(table)
+    if (existing) {
+      existing.filters.push(filter)
+      return
+    }
+
+    const results = table.closest('.data-panel')
+    if (!results) {
+      return
+    }
+
+    const count = table.ownerDocument.createElement('p')
+    count.className = 'table-date-result-count'
+    count.setAttribute('role', 'status')
+    const before = results.querySelector('.record-status-filters, .table-scroll')
+    results.insertBefore(count, before)
+    dateFilters.set(table, { count, filters: [filter] })
+  }
+
+  list(root, '[data-table-date-filter]').forEach(connectDateFilter)
+
   for (const panel of tablePanels) {
     if (!arrival || !arrivalFor(panel.dataset.tablePanel, 'search')) {
       continue
     }
 
-    const panelTables = list<HTMLTableElement>(panel, '[data-data-table]').filter(
-      (table) => table.closest('[data-table-panel]') === panel,
-    )
+    const panelTables = tablesInPanel(panel)
 
     for (const table of panelTables) {
       filterTable(table, arrival.value)
     }
 
     for (const input of list<HTMLInputElement>(root, '[data-search="table"]')) {
-      const table = tableForSearch(input)
-
-      if (table && panelTables.includes(table)) {
+      if (tablesForSearch(input).some((table) => panelTables.includes(table))) {
         input.value = arrival.value
       }
     }

@@ -9,6 +9,14 @@ export {
   getDashboardReport,
   readDashboardRecords,
 } from '@ui-builder/dashboard/dashboardData'
+export {
+  calendarDate,
+  tableDateColumnIndex,
+  tableDateCutoff,
+  tableDatePredicate,
+  tableDateRangeError,
+  tableSearchColumnIndexes,
+} from '@ui-builder/dashboard/analyticsData'
 export { formatRecordValue } from '@ui-builder/dashboard/recordFormat'
 export {
   chartValueFormatters,

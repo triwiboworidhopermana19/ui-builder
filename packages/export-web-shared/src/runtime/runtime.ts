@@ -51,6 +51,7 @@ function featuresForAttribute(name: string, value: unknown): readonly RuntimeFea
     case 'data-dashboard':
     case 'data-sort-column':
     case 'data-record-sort':
+    case 'data-table-date-filter':
     case 'data-table-status-filter':
     case 'data-clear-table-filters':
     case 'data-open-record-details':

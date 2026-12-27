@@ -53,7 +53,11 @@ function renderTableCell(
 
   return el(
     'td',
-    { role: 'cell', 'data-record-status': isStatus ? '' : undefined },
+    {
+      role: 'cell',
+      'data-record-status': isStatus ? '' : undefined,
+      'data-table-cell-value': detail ? cell : undefined,
+    },
     label === undefined
       ? undefined
       : el('span', { 'data-column-label': label, 'aria-hidden': 'true' }),
@@ -137,12 +141,14 @@ function renderTable(
   {
     caption,
     dynamic,
+    searchColumns,
     recordCards,
     statusFilters,
     rowDetails,
   }: {
     caption: string
     dynamic?: string
+    searchColumns?: string
     recordCards: boolean
     statusFilters: boolean
     rowDetails?: RecordDetails
@@ -162,6 +168,7 @@ function renderTable(
         'aria-label': caption || 'Data table',
         'data-data-table': '',
         'data-dashboard-table': dynamic,
+        'data-table-search-columns': searchColumns?.trim() || undefined,
       },
       el(
         'thead',
@@ -315,6 +322,7 @@ export function renderDataTable(node: LayoutNode, context: RenderContext) {
     ...renderTable(headers, rows, {
       caption: text,
       dynamic: channels ? 'channels' : undefined,
+      searchColumns: node.props.tableSearchColumns,
       recordCards,
       statusFilters: node.props.tableStatusFilters !== false,
       rowDetails,

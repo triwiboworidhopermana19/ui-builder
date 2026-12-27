@@ -1,5 +1,5 @@
 import { dashboardPeriods } from '@ui-builder/dashboard/dashboardOptions'
-import { parseRankingRows } from '@ui-builder/dashboard/analyticsData'
+import { parseRankingRows, tableDateOptions } from '@ui-builder/dashboard/analyticsData'
 import type { LayoutNode } from '@ui-builder/core/layout'
 import { element as el, type ElementNode } from '../markup.ts'
 import type { ExportRenderer, RenderContext } from '../render.ts'
@@ -170,6 +170,95 @@ export function renderReportingBlock(
             el('option', { value, selected: value === context.dashboardInitialPeriod }, label),
           ),
         ),
+      )
+
+    case 'tableDateRangePicker':
+      return el(
+        'fieldset',
+        {
+          class: 'table-date-filter table-date-range-filter',
+          'data-table-date-filter': text || 'Date',
+          'data-table-date-range': '',
+          'data-date-time-zone': props.dateFilterTimeZone,
+          disabled: true,
+        },
+        el('legend', {}, props.dateFilterLabel || 'Date range'),
+        el(
+          'div',
+          { class: 'table-date-range-fields' },
+          el(
+            'label',
+            {},
+            el('span', {}, 'Start date'),
+            el('input', { type: 'date', 'data-range-start': '' }),
+          ),
+          el(
+            'label',
+            {},
+            el('span', {}, 'End date'),
+            el('input', { type: 'date', 'data-range-end': '' }),
+          ),
+        ),
+        el('p', {
+          id: 'range-error-' + node.id,
+          class: 'table-date-range-error',
+          'data-range-error': '',
+          role: 'alert',
+          hidden: true,
+        }),
+        el(
+          'div',
+          { class: 'table-date-range-actions' },
+          el(
+            'button',
+            { class: 'table-date-apply', type: 'button', 'data-range-apply': '' },
+            'Apply',
+          ),
+          el(
+            'button',
+            { class: 'table-date-clear', type: 'button', 'data-range-clear': '' },
+            'Clear',
+          ),
+        ),
+      )
+
+    case 'tableDatePicker':
+      return el(
+        'div',
+        {
+          class: 'table-date-filter',
+          'data-table-date-filter': text || 'Date',
+          'data-date-time-zone': props.dateFilterTimeZone,
+          'data-date-statuses': props.dateFilterStatuses,
+        },
+        el(
+          'label',
+          {},
+          el('span', {}, props.dateFilterLabel || 'Date range'),
+          el(
+            'select',
+            { disabled: true },
+            ...tableDateOptions(props.dateFilterWeeklyPresets).map(({ value, label }) =>
+              el(
+                'option',
+                { value, selected: value === (props.dateFilterStartsNextWeek ? 'week' : 'any') },
+                label,
+              ),
+            ),
+          ),
+        ),
+        props.dateFilterWeeklyPresets
+          ? undefined
+          : el(
+              'div',
+              { class: 'table-date-filter-custom', hidden: true },
+              el('label', {}, el('span', {}, text || 'Date'), el('input', { type: 'date' })),
+              el(
+                'button',
+                { class: 'table-date-apply', type: 'button', disabled: true },
+                'Apply date',
+              ),
+            ),
       )
 
     case 'dataTable':

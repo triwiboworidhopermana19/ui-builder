@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, ref, useId, watch } from 'vue'
 import type { BlockProps } from '@ui-builder/core/componentDefinitions'
-import { tableSearchKey } from '../table-scope'
+import { tableDateFiltersKey, tableSearchKey } from '../table-scope'
 import { useDashboard } from '../dashboard-scope'
 import { conversion } from '@ui-builder/dashboard/dashboardData'
 import {
@@ -9,7 +9,10 @@ import {
   parseTableRows,
   selectTableColumns,
   splitTableColumns,
+  tableDateColumnIndex,
+  tableDatePredicate,
   tableRecordDetail,
+  tableSearchColumnIndexes,
   tableSortOptions,
   tableStatusColumn,
   tableStatusKey,
@@ -27,6 +30,7 @@ const props = withDefaults(
     bareData?: boolean
     dashboardTable?: BlockProps['dashboardTable']
     tableStatusFilters?: boolean
+    tableSearchColumns?: string
     tableRowDetails?: boolean
     tableDetailColumns?: string
     tableSummaryColumnCount?: BlockProps['tableSummaryColumnCount']
@@ -45,6 +49,7 @@ const linked = computed(() => props.dashboardTable === 'channels' && dashboard?.
 
 const localQuery = ref('')
 const query = inject(tableSearchKey, localQuery)
+const dateFilters = inject(tableDateFiltersKey)
 
 const sourceData = computed(() => {
   const scope = linked.value
@@ -71,6 +76,12 @@ const data = computed(() =>
   rowDetailsEnabled.value
     ? selectTableColumns(sourceData.value, detailColumns.value.list)
     : sourceData.value,
+)
+
+const tableDateFilters = computed(() =>
+  Array.from(dateFilters?.entries() ?? []).filter(
+    ([, filter]) => tableDateColumnIndex(data.value.headers, filter.column) >= 0,
+  ),
 )
 
 const rowPositions = computed(() => new Map(data.value.rows.map((row, index) => [row, index])))
@@ -105,6 +116,9 @@ const tableGrid = ref<HTMLElement>()
 async function clearFilters() {
   selectedStatus.value = ''
   query.value = ''
+  for (const [id, filter] of tableDateFilters.value) {
+    dateFilters?.set(id, { ...filter, from: '', through: '' })
+  }
 
   await nextTick()
 
@@ -126,14 +140,23 @@ watch(statusOptions, (options) => {
 const filteredRows = computed(() => {
   const needle = query.value.trim().toLowerCase()
 
-  const rows = selectedStatus.value
-    ? data.value.rows.filter(
-        (row) => tableStatusKey(row[statusColumn.value] ?? '') === selectedStatus.value,
-      )
-    : data.value.rows
+  const datePredicates = tableDateFilters.value.map(([, filter]) =>
+    tableDatePredicate(data.value.headers, filter),
+  )
+  const rows = data.value.rows.filter(
+    (row) =>
+      datePredicates.every((matches) => matches(row)) &&
+      (!selectedStatus.value ||
+        tableStatusKey(row[statusColumn.value] ?? '') === selectedStatus.value),
+  )
 
   if (!needle) {
     return rows
+  }
+
+  if (props.tableSearchColumns?.trim()) {
+    const indexes = tableSearchColumnIndexes(data.value.headers, props.tableSearchColumns)
+    return rows.filter((row) => indexes.some((index) => row[index]?.toLowerCase().includes(needle)))
   }
 
   return linked.value
@@ -212,6 +235,10 @@ const sortedRows = computed(() => {
 })
 
 const emptyMessage = computed(() => {
+  if (data.value.rows.length) {
+    return 'No table rows match your filters.'
+  }
+
   if (linked.value) {
     return 'No channels match this view.'
   }
@@ -241,6 +268,9 @@ const emptyMessage = computed(() => {
       <span class="sr-only">Search channels</span>
       <input v-model="query" type="search" placeholder="Search channels" />
     </label>
+    <p v-if="tableDateFilters.length" class="table-date-result-count" role="status">
+      {{ filteredRows.length }} {{ filteredRows.length === 1 ? 'result' : 'results' }}
+    </p>
     <div
       v-if="statusOptions.length"
       ref="statusFilters"

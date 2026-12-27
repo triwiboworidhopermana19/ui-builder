@@ -1,4 +1,4 @@
-import { computed, inject, provide, ref, watch, watchEffect } from 'vue'
+import { computed, inject, provide, reactive, ref, watch, watchEffect } from 'vue'
 import { availableCatalogCategory, filterCatalog } from '@ui-builder/commerce/catalogFiltering'
 import { isOrderSummaryPanel } from '@ui-builder/commerce/checkoutLayers'
 import { dashboardPeriods } from '@ui-builder/dashboard/dashboardOptions'
@@ -15,7 +15,8 @@ import {
   productPageKey,
   storefrontKey,
 } from '@ui-builder/commerce-ui/storefront'
-import { tableSearchKey } from '@ui-builder/dashboard-ui/table-scope'
+import type { TableDateFilter } from '@ui-builder/dashboard/analyticsData'
+import { tableDateFiltersKey, tableSearchKey } from '@ui-builder/dashboard-ui/table-scope'
 import { pageRuntimeKey, type SearchTarget } from '@ui-builder/vue-runtime/page-runtime'
 import { useDashboard } from '@ui-builder/dashboard-ui/dashboard-scope'
 
@@ -166,6 +167,7 @@ export function useCanvasCatalog(props: CanvasCatalogProps) {
 
   if (props.containerStyle?.layout === 'tablePanel') {
     provide(tableSearchKey, tableQuery)
+    provide(tableDateFiltersKey, reactive(new Map<symbol, TableDateFilter>()))
   }
 
   function clearFilters() {

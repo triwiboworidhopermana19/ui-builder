@@ -14,6 +14,8 @@ import MetricValueBlock from './src/blocks/MetricValueBlock.vue'
 import MetricComparisonBlock from './src/blocks/MetricComparisonBlock.vue'
 import RankedListBlock from './src/blocks/RankedListBlock.vue'
 import TableSearchBlock from './src/blocks/TableSearchBlock.vue'
+import TableDateRangePickerBlock from './src/blocks/TableDateRangePickerBlock.vue'
+import TableDatePickerBlock from './src/blocks/TableDatePickerBlock.vue'
 import TargetProgressBlock from './src/blocks/TargetProgressBlock.vue'
 
 export const dashboardBlockComponents = {
@@ -33,5 +35,7 @@ export const dashboardBlockComponents = {
   metricValue: MetricValueBlock,
   rankedList: RankedListBlock,
   tableSearch: TableSearchBlock,
+  tableDatePicker: TableDatePickerBlock,
+  tableDateRangePicker: TableDateRangePickerBlock,
   targetProgress: TargetProgressBlock,
 }
