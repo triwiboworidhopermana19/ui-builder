@@ -17,6 +17,7 @@ interface CanvasListPresentationProps {
   pageRoot?: boolean
   parentId?: string
   containerStyle?: ContainerProps
+  inlineGridStyle?: Record<string, string>
   selectedId?: string
   draggedId?: string
   dropTarget?: DropTarget
@@ -32,6 +33,53 @@ interface CanvasListPresentationOptions {
   carouselStyle: ComputedRef<Record<string, string | undefined> | undefined>
   singleSlideIndex: ComputedRef<number | undefined>
   editingTrack: ComputedRef<boolean>
+}
+
+const explicitGridDisplay = /^(?:(?:block|inline)\s+|inline-)?grid(?:\s*!important)?$/i
+
+const gridLayoutProperties = new Set([
+  'grid',
+  'grid-template',
+  'grid-template-columns',
+  'grid-template-rows',
+  'grid-template-areas',
+  'grid-auto-columns',
+  'grid-auto-rows',
+  'grid-auto-flow',
+  'gap',
+  'row-gap',
+  'column-gap',
+  'grid-gap',
+  'grid-row-gap',
+  'grid-column-gap',
+  'align-items',
+  'justify-items',
+  'place-items',
+  'align-content',
+  'justify-content',
+  'place-content',
+])
+
+function splitInlineGridStyles(node: LayoutNode, custom?: Record<string, string>) {
+  if (node.type !== 'container' || node.props.layout !== 'inline' || !custom) {
+    return
+  }
+
+  if (!explicitGridDisplay.test(custom.display ?? '')) {
+    return
+  }
+
+  // The canvas list owns the layer boxes and drop targets. Keep the outer nav's box
+  // styling intact and apply its track layout directly to that list.
+  const surface: Record<string, string> = { padding: `${node.props.padding ?? 0}px` }
+  const inlineGrid: Record<string, string> = { display: 'grid', padding: '0' }
+
+  for (const [property, value] of Object.entries(custom)) {
+    const target = gridLayoutProperties.has(property) ? inlineGrid : surface
+    target[property] = value
+  }
+
+  return { surface, inlineGrid }
 }
 
 export function useCanvasListPresentation(
@@ -90,7 +138,7 @@ export function useCanvasListPresentation(
   )
 
   const canvasDropFlow = computed<CanvasDropFlow>(() => {
-    if (multiColumnGrid.value) {
+    if (props.inlineGridStyle || multiColumnGrid.value) {
       return 'grid'
     }
 
@@ -139,6 +187,7 @@ export function useCanvasListPresentation(
       '--product-card-padding': options.productCard.value ? `${style.padding}px` : undefined,
       '--catalog-columns': options.catalog.value ? style.catalogColumns : undefined,
       ...options.carouselStyle.value,
+      ...props.inlineGridStyle,
     }
   })
 
@@ -152,14 +201,18 @@ export function useCanvasListPresentation(
         ? dashboardSidebarFontSize(node.type, appearance.fontSize)
         : appearance.fontSize
 
+      const styles = layerRenderStyles(
+        { ...appearance, fontSize },
+        Boolean(props.preview),
+        node.type === 'dashboardDateFilter',
+      )
+      const authoredGrid = splitInlineGridStyles(node, styles.custom)
+
       return {
         node,
         index: options.singleSlideIndex.value ?? visibleIndex,
-        styles: layerRenderStyles(
-          { ...appearance, fontSize },
-          Boolean(props.preview),
-          node.type === 'dashboardDateFilter',
-        ),
+        styles: authoredGrid ? { ...styles, custom: authoredGrid.surface } : styles,
+        inlineGridStyle: authoredGrid?.inlineGrid,
       }
     }),
   )

@@ -22,6 +22,7 @@ const props = defineProps<{
   structureLocked?: boolean
   fixedRoot?: boolean
   containerStyle?: ContainerProps
+  inlineGridStyle?: Record<string, string>
   selectedId?: string
   draggedId?: string
   dropTarget?: DropTarget
@@ -269,7 +270,7 @@ function selectNode(event: MouseEvent, id: string) {
       </li>
       <component
         :is="preview ? 'div' : 'li'"
-        v-for="{ node, styles, index } in styledNodes"
+        v-for="{ node, styles, index, inlineGridStyle: childGridStyle } in styledNodes"
         v-show="showListingNode(node) && showDashboardSection(node)"
         :key="node.id"
         v-skeleton-loading="
@@ -337,6 +338,7 @@ function selectNode(event: MouseEvent, id: string) {
               :parent-id="node.id"
               :structure-locked="structureLocked || Boolean(node.reusableComponentId)"
               :container-style="node.props"
+              :inline-grid-style="childGridStyle"
               :selected-id="selectedId"
               :dragged-id="draggedId"
               :drop-target="dropTarget"
