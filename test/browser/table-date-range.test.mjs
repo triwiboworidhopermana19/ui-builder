@@ -136,3 +136,56 @@ test('the optional date range works in Builder, HTML and Vue', async ({
     await output.close()
   }
 })
+
+test('preset and custom cutoff filters retain their scope after changing modes', async ({
+  page,
+}) => {
+  const project = ordersProject()
+  const orders = project.pages[0].nodes[0]
+  const selector = orders.children.find((node) => node.id === 'range')
+  selector.type = 'tableDatePicker'
+  selector.props = {
+    text: 'Booked',
+    dateFilterLabel: 'Booking dates',
+    dateFilterTimeZone: 'Asia/Jakarta',
+    dateFilterStartsNextWeek: true,
+    dateFilterStatuses: 'Active, Confirmed',
+  }
+  const table = orders.children.find((node) => node.id === 'table')
+  table.props.dataRows = [
+    'Booked | Name | Status',
+    '2026-12-27 | Earlier | Confirmed',
+    '2026-12-28 | First | Confirmed',
+    '2027-01-04 | Last | Active',
+    '2027-01-05 | Later | Active',
+    '2027-01-04 | Pending order | Pending',
+  ].join('\n')
+
+  await page.clock.install({ time: new Date('2026-12-27T18:00:00Z') })
+  await page.goto('/')
+  await importProject(page, project)
+  await page.getByRole('button', { name: 'Editor preview', exact: true }).click()
+
+  const surface = page.frameLocator('iframe[title="Page preview"]')
+  const mode = surface.getByRole('combobox', { name: 'Booking dates' })
+  const count = surface.locator('.table-date-result-count')
+
+  await expect(mode).toHaveValue('week')
+  await expect(count).toHaveText('2 results')
+  await expect(surface.getByRole('row', { name: /Archived order/ })).toBeVisible()
+  await mode.selectOption('custom')
+  const date = surface.getByLabel('Booked', { exact: true })
+  await expect(date).toHaveValue('2027-01-04')
+  await date.fill('')
+  await expect(surface.getByRole('button', { name: 'Apply date' })).toBeDisabled()
+  await date.fill('2026-12-28')
+  await date.press('Enter')
+  await expect(count).toHaveText('1 result')
+
+  await surface.getByRole('button', { name: 'Pending', exact: true }).click()
+  await expect(count).toHaveText('0 results')
+  await surface.getByRole('button', { name: 'Clear filters', exact: true }).click()
+  await expect(mode).toHaveValue('any')
+  await expect(date).toBeHidden()
+  await expect(count).toHaveText('5 results')
+})
