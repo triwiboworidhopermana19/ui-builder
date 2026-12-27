@@ -239,6 +239,7 @@ function selectNode(event: MouseEvent, id: string) {
         'builder-inline-layout': containerStyle?.layout === 'inline',
         'builder-inline-scroll': inlineScroll,
         'store-header-layout': containerStyle?.layout === 'storeHeader',
+        'store-header-row-layout': containerStyle?.layout === 'storeHeaderRow',
         'product-card-layout': productCard,
         'product-gallery-layout': productCard && gallery,
         'catalog-editorial': editorial,

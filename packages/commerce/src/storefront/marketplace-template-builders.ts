@@ -97,7 +97,10 @@ export function shoppingBagButtonProps(text = 'Bag'): BlockProps {
   }
 }
 
-export function storefrontHeaderLayer(text: string, placeholder: string): BlockTemplateNode {
+export function storefrontHeaderLayer(
+  text: string,
+  placeholder: string,
+): Extract<BlockTemplateNode, { type: 'container' }> {
   return {
     name: 'Storefront header',
     type: 'container',

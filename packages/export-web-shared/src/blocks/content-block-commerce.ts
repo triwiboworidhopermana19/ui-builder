@@ -4,6 +4,7 @@ import type { LayoutNode } from '@ui-builder/core/layout'
 import { hasCheckout } from '@ui-builder/commerce/checkoutLayers'
 import { element as el, type ElementNode } from '../markup.ts'
 import { renderCheckout } from '../storefront/checkout-controls.ts'
+import { renderDeliveryLocation } from '../storefront/delivery-location.ts'
 import { renderProductReview } from '../storefront/product-reviews.ts'
 import type { ExportRenderer, RenderContext } from '../render.ts'
 import { cartProduct, renderCartItems, renderCartTotals } from '../storefront/shopping-bag.ts'
@@ -18,6 +19,9 @@ export function renderCommerceBlock(
   const { text, description } = props
 
   switch (node.type) {
+    case 'deliveryLocation':
+      return renderDeliveryLocation(renderer, node.id, text)
+
     case 'productCategory':
       return el('p', { class: 'product-category muted' }, text)
 

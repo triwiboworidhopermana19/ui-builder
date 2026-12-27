@@ -135,14 +135,16 @@ function renderBagButton(
   { attrs, content }: ButtonMarkup,
   pageId?: string,
 ) {
+  const label = props.text.trim() || 'Shopping bag'
+  const counter = renderBagCounter(props)
   const bagAttrs = {
     ...attrs,
     'data-storefront-bag': '',
-    'aria-label': props.text.trim() ? undefined : 'Shopping bag',
+    'data-bag-label': counter ? label : undefined,
+    'aria-label': counter ? `${label}, 0 items` : label,
   }
 
   const target = bagPage(renderer.document.pages, pageId)
-  const counter = renderBagCounter(props)
   const href = target && renderer.link(page, target)
 
   return href
@@ -189,7 +191,12 @@ function renderBagCounter({ bagCounter, bagBadgeColor, bagBadgePosition }: Block
 
   return el(
     'span',
-    { class: 'bag-count ' + badgeClass, style: badgeStyle, 'data-bag-count': '' },
+    {
+      class: 'bag-count ' + badgeClass,
+      style: badgeStyle,
+      'data-bag-count': '',
+      'aria-hidden': 'true',
+    },
     '0',
   )
 }

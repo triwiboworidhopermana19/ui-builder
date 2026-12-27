@@ -22,6 +22,8 @@ const paths = {
 
   storeIcon: 'M3 8 5 3h10l2 5v2H3z M4 10v7h12v-7 M8 17v-4h4v4',
   storeSearch: 'M13 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0z m-1.5 4 4 4',
+  deliveryLocation:
+    'M15 8c0 3.5-5 8-5 8S5 11.5 5 8a5 5 0 1 1 10 0z M12 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
   cartItems: 'M4 7h12l1 10H3L4 7z M7 8V6a3 3 0 0 1 6 0v2 M7 12h6',
   countdown: 'M10 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14z M10 6v4l3 2',
   orderTotals: 'M4 3h12v14H4z M7 6h6 M7 10h6 M7 14h3',

@@ -131,3 +131,36 @@ test('Vue retains a custom product detail layout alongside the shared descriptio
   assert.match(files['src/pages/product/ProductPage.vue'], /<ProductDetails\s*\/>/)
   assert.match(files['src/data/products.ts'], /"description": "Description 3"/)
 })
+
+test('the storefront header preset keeps its two rows editable and exports the location control', async () => {
+  let id = 0
+  const header = createBlock('storefrontHeader', () => `header-layer-${++id}`)
+  const [primary, secondary] = header.children
+
+  assert.equal(primary.props.layout, 'storeHeaderRow')
+  assert.deepEqual(
+    primary.children.map(({ type }) => type),
+    ['container', 'storeSearch', 'button', 'button'],
+  )
+  assert.equal(secondary.props.landmark, 'nav')
+  assert.deepEqual(
+    secondary.children.map(({ type }) => type),
+    ['deliveryLocation', 'container', 'catalogCategory', 'catalogCategory'],
+  )
+  assert.equal(secondary.children[1].props.layout, 'disclosure')
+
+  const project = createProject({ version: 1, nodes: [header] })
+  const html = await exportEditorProject(project, createHtmlAdapter(webResources))
+  const vue = await exportEditorProject(project, createVueAdapter(webResources))
+
+  for (const markup of [
+    html.files['index.html'],
+    Object.values(vue.files)
+      .filter((file) => typeof file === 'string')
+      .join('\n'),
+  ]) {
+    assert.match(markup, /data-delivery-location[\s\S]*aria-haspopup="dialog"/)
+    assert.match(markup, /data-location-editor/)
+  }
+  assert.ok(vue.files['src/runtime/shopping-bag.ts'])
+})

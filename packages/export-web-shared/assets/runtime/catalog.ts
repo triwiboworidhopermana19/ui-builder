@@ -17,6 +17,15 @@ function catalogProducts(catalog: HTMLElement) {
   }))
 }
 
+function closeCategoryNavigation(control: HTMLElement) {
+  const disclosure = control.closest<HTMLDetailsElement>('details[data-navigation-disclosure]')
+
+  if (disclosure?.open) {
+    disclosure.open = false
+    disclosure.querySelector('summary')?.focus()
+  }
+}
+
 /* Catalog search, category filters, and product visibility. */
 export default function mountCatalog({
   root,
@@ -31,6 +40,10 @@ export default function mountCatalog({
   cancelSearch,
 }: RuntimeContext): CatalogFeature {
   const catalogState = new Map<HTMLElement, CatalogFilters>()
+  const catalogs = list(root, '[data-catalog]')
+  const headerFilters = list(root, '[data-category-filter]').filter(
+    (button) => !button.closest('[data-catalog]'),
+  )
 
   function updateCatalog(catalog: HTMLElement) {
     const state = catalogState.get(catalog)
@@ -47,7 +60,9 @@ export default function mountCatalog({
       product.element.hidden = !visible.has(product)
     }
 
-    catalogElements(catalog, '[data-category-filter]').forEach((button) =>
+    const filters = catalogElements(catalog, '[data-category-filter]')
+    if (catalog === catalogs[0]) filters.push(...headerFilters)
+    filters.forEach((button) =>
       button.setAttribute('aria-pressed', String(button.dataset.categoryFilter === state.category)),
     )
     const { count, canToggleLimit, canClearFilters } = results
@@ -70,7 +85,6 @@ export default function mountCatalog({
     })
   }
 
-  const catalogs = list(root, '[data-catalog]')
   catalogs.forEach((catalog, index) => {
     catalogState.set(catalog, {
       query: '',
@@ -179,6 +193,7 @@ export default function mountCatalog({
       setCatalogSearchValue(catalog, '')
     } else if ('categoryFilter' in dataset) {
       state.category = dataset.categoryFilter ?? ''
+      if (headerFilters.includes(node)) closeCategoryNavigation(node)
     } else {
       state.expanded = !state.expanded
     }

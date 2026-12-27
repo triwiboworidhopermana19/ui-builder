@@ -97,6 +97,7 @@ function usesIcons(node: LayoutNode): boolean {
   return (
     node.type === 'storeIcon' ||
     node.type === 'storeSearch' ||
+    node.type === 'deliveryLocation' ||
     (node.type === 'button' && Boolean(node.props.buttonIcon)) ||
     (node.type === 'container' && node.children.some(usesIcons))
   )

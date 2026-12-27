@@ -24,6 +24,59 @@ const fieldKeys = Object.keys(fields) as DeliveryField[]
 
 export const deliveryFields = fieldKeys.map((key) => ({ key, ...fields[key] }))
 
+export const deliveryLocationFields = [
+  { key: 'city', ...fields.city },
+  { key: 'postalCode', ...fields.postalCode },
+] as const
+
+const deliveryLocationSchema = v.object({
+  city: v.optional(v.pipe(v.string(), v.trim(), v.maxLength(fields.city.max)), ''),
+  postalCode: v.optional(v.pipe(v.string(), v.trim(), v.maxLength(fields.postalCode.max)), ''),
+})
+
+export type DeliveryLocation = v.InferOutput<typeof deliveryLocationSchema>
+
+export function readDeliveryLocation(input: unknown): DeliveryLocation | undefined {
+  const result = v.safeParse(deliveryLocationSchema, input)
+  if (result.success) return result.output
+}
+
+export function deliveryLocationLabel({ city, postalCode }: DeliveryLocation) {
+  return [city, postalCode].filter(Boolean).join(', ')
+}
+
+export function createDeliveryLocationStore(key: string) {
+  let location: DeliveryLocation = { city: '', postalCode: '' }
+
+  return {
+    read() {
+      try {
+        const saved: unknown = JSON.parse(sessionStorage.getItem(key) ?? '{}')
+        location = readDeliveryLocation(saved) ?? { city: '', postalCode: '' }
+      } catch {
+        // Use the current selection if browser storage is unavailable.
+      }
+      return location
+    },
+    write(input: unknown) {
+      const selected = readDeliveryLocation(input)
+      if (!selected) return
+
+      location = selected
+      try {
+        if (selected.city || selected.postalCode) {
+          sessionStorage.setItem(key, JSON.stringify(selected))
+        } else {
+          sessionStorage.removeItem(key)
+        }
+      } catch {
+        // The mounted storefront can still use the current selection.
+      }
+      return selected
+    },
+  }
+}
+
 const deliveryEmailPattern = /^[^\s@]+@[^\s@][^\s@.]*\.[^\s@]+$/
 
 function requiredDeliveryText(field: DeliveryField) {

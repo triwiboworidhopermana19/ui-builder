@@ -1,20 +1,13 @@
 import type { CartLine, OrderReceipt, RuntimeContext } from './types.ts'
+import { mountDeliveryLocations } from './shopping-bag/delivery-location.ts'
 
-export default function mountShoppingBag({
-  root,
-  signal,
-  onClick,
-  list,
-  listen,
-  make,
-  data,
-  inputs,
-  setSkeletonLoading,
-}: RuntimeContext) {
+export default function mountShoppingBag(context: RuntimeContext) {
+  const { root, signal, onClick, list, listen, make, data, inputs, setSkeletonLoading } = context
   const directory = location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1)
   const format = root.hasAttribute('data-static-export') ? 'html' : 'vue'
   const key = `ui-builder:export-bag:${format}:${directory}:${root.dataset.exportProject}`
   const directKey = key + ':buy-now'
+  mountDeliveryLocations(context, key + ':delivery-location')
 
   const payment = new Map<HTMLElement, string | null>(
     list(root, '[data-cart-status]').map((status) => [status, status.textContent]),
@@ -402,6 +395,10 @@ export default function mountShoppingBag({
 
     for (const badge of list(root, '[data-bag-count]')) {
       badge.textContent = String(count)
+    }
+    for (const button of list(root, '[data-bag-label]')) {
+      const itemLabel = count === 1 ? 'item' : 'items'
+      button.setAttribute('aria-label', `${button.dataset.bagLabel}, ${count} ${itemLabel}`)
     }
 
     for (const bag of list(root, '[data-cart-items]')) {

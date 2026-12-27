@@ -52,6 +52,11 @@ export const commerceComponentDefinitions = {
     category: 'Commerce',
     fields: [text('Search products', 'Placeholder')],
   },
+  deliveryLocation: {
+    label: 'Delivery location',
+    category: 'Commerce',
+    fields: [text('Delivery location', 'Label')],
+  },
   cartItems: {
     label: 'Cart items',
     category: 'Commerce',

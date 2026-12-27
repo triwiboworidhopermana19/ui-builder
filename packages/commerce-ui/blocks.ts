@@ -2,6 +2,7 @@ export { default as CartItemsBlock } from './src/storefront/blocks/CartItemsBloc
 export { default as CatalogCategoryBlock } from './src/storefront/blocks/CatalogCategoryBlock.vue'
 export { default as CatalogResultsBlock } from './src/storefront/blocks/CatalogResultsBlock.vue'
 export { default as CheckoutFormBlock } from './src/storefront/blocks/CheckoutFormBlock.vue'
+export { default as DeliveryLocationBlock } from './src/storefront/blocks/DeliveryLocationBlock.vue'
 export { default as OrderTotalsBlock } from './src/storefront/blocks/OrderTotalsBlock.vue'
 export { default as ProductBlock } from './src/storefront/blocks/ProductBlock.vue'
 export { default as ProductCategoryBlock } from './src/storefront/blocks/ProductCategoryBlock.vue'

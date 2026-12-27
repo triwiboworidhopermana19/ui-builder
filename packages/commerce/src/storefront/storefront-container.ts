@@ -15,6 +15,7 @@ declare module '@ui-builder/core/containerStyle' {
   interface FeatureContainerLayouts {
     catalog: true
     storeHeader: true
+    storeHeaderRow: true
     product: true
     productDetails: true
   }

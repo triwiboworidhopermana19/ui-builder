@@ -147,6 +147,9 @@ function closeNavigationDisclosure(event: KeyboardEvent) {
     v-bind="anchorAttrs"
     :style="surface"
     :data-mobile-navigation="showMobileDrawer ? '' : undefined"
+    :aria-label="
+      layout === 'storeHeaderRow' && landmark === 'nav' ? 'Catalog navigation' : undefined
+    "
     :data-dashboard-theme="layout === 'dashboard' ? (dashboardTheme ?? 'dark') : undefined"
     :data-dashboard-navigation="layout === 'dashboard' ? dashboardNavigation : undefined"
     :data-dashboard-report-view="dashboardReportView"

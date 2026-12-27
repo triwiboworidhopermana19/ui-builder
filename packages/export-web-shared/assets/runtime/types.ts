@@ -15,6 +15,11 @@ export interface OrderReceipt {
 export type DashboardPeriod = 'all' | '28' | '14' | '7'
 export type DashboardView = 'Overview' | 'Traffic' | 'Orders'
 
+export interface DeliveryLocation {
+  city: string
+  postalCode: string
+}
+
 export interface BrowserInputs {
   money(cents: number): string
   cartNumber(value: unknown): number | undefined
@@ -24,6 +29,13 @@ export interface BrowserInputs {
     value: unknown,
   ): { success: true } | { success: false; field: string; message: string }
   placeDemoOrder(rows: CartLine[], key: string): OrderReceipt
+  deliveryLocation: {
+    createStore(key: string): {
+      read(): DeliveryLocation
+      write(value: unknown): DeliveryLocation | undefined
+    }
+    label(value: DeliveryLocation): string
+  }
   searchDelay(value: unknown): number
   carouselColumns(value: unknown): number
   catalogLimit(value: unknown): number

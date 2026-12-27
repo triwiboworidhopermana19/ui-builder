@@ -27,6 +27,7 @@ export const containerLayouts = [
   'toolbar',
   'inline',
   'storeHeader',
+  'storeHeaderRow',
   'product',
   'productDetails',
   'disclosure',
@@ -41,6 +42,7 @@ export const containerLayoutLabels = {
   chartPanel: 'Chart panel',
   tablePanel: 'Table panel',
   storeHeader: 'Storefront header',
+  storeHeaderRow: 'Storefront header row',
   product: 'Product card',
   productDetails: 'Product details',
 }

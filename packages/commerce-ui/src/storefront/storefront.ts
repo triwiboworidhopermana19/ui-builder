@@ -144,6 +144,7 @@ function createStorefront(
     resetPage()
     checkout.clearDirectCheckout()
     checkout.clearBag()
+    checkout.setDeliveryLocation({})
   }
 
   return {

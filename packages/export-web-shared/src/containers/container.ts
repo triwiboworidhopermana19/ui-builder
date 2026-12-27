@@ -389,6 +389,10 @@ function containerAttributes(node: ContainerNode) {
     class: containerClasses(node),
     style,
     'data-anchor': props.sectionAnchor || undefined,
+    'aria-label':
+      props.layout === 'storeHeaderRow' && props.landmark === 'nav'
+        ? 'Catalog navigation'
+        : undefined,
     tabindex: props.sectionAnchor ? '-1' : undefined,
   }
 }

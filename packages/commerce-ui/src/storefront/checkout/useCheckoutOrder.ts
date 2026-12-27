@@ -2,7 +2,11 @@ import { computed, inject, reactive, ref, watch } from 'vue'
 import type { Delivery, OrderItem, OrderReceipt } from './usePrototypeCommerce'
 import { storefrontKey } from '../storefront'
 
-import { deliveryFields, validateDelivery } from '@ui-builder/commerce/deliveryFields'
+import {
+  deliveryFields,
+  deliveryLocationFields,
+  validateDelivery,
+} from '@ui-builder/commerce/deliveryFields'
 import { isBagQuantity } from '@ui-builder/commerce/shoppingBag'
 
 export function useCheckoutOrder(mode: 'dialog' | 'page' = 'dialog') {
@@ -21,6 +25,18 @@ export function useCheckoutOrder(mode: 'dialog' | 'page' = 'dialog') {
     city: '',
     postalCode: '',
   })
+
+  watch(
+    () => storefront?.deliveryLocation.value,
+    (location, previous) => {
+      for (const { key } of deliveryLocationFields) {
+        if (delivery[key] === (previous?.[key] ?? '')) {
+          delivery[key] = location?.[key] ?? ''
+        }
+      }
+    },
+    { immediate: true },
+  )
 
   function updateDeliveryField(field: keyof Delivery, value: string) {
     delivery[field] = value
@@ -70,6 +86,9 @@ export function useCheckoutOrder(mode: 'dialog' | 'page' = 'dialog') {
       if (purchase !== directItem.value) return false
       receipt.value = confirmation
       for (const field of deliveryFields) delivery[field.key] = ''
+      for (const { key } of deliveryLocationFields) {
+        delivery[key] = storefront.deliveryLocation.value[key]
+      }
       return true
     } catch (failure) {
       if (purchase !== directItem.value) return false

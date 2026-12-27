@@ -43,6 +43,7 @@ function featuresForAttribute(name: string, value: unknown): readonly RuntimeFea
     case 'data-cart-items':
     case 'data-cart-total':
     case 'data-demo-checkout':
+    case 'data-delivery-location':
       return ['shopping-bag']
     case 'data-product-reviews':
       return ['reviews']

@@ -27,7 +27,6 @@ function runtimeIndex(features: RuntimeFeature[]) {
 }
 
 function builtInRuntime(features: RuntimeFeature[]) {
-  const reporting = features.includes('reporting')
   const areas = [
     'browser',
     ...features.filter((name) => name === 'catalog' || name === 'reporting'),
@@ -38,7 +37,7 @@ function builtInRuntime(features: RuntimeFeature[]) {
     'types.ts',
     'skeleton-loading.ts',
     ...Object.keys(typeScriptRuntimeAssets).filter(
-      (path) => path.startsWith('private/') || (reporting && path.startsWith('reporting/')),
+      (path) => path.startsWith('private/') || features.some((name) => path.startsWith(name + '/')),
     ),
     ...features.map((name) => name + '.ts'),
   ]

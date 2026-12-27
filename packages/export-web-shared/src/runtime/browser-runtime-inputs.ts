@@ -1,6 +1,10 @@
 import { dashboardPeriods, dashboardViews } from '@ui-builder/dashboard/dashboardOptions'
 import { formatCheckoutMoney } from '@ui-builder/commerce/checkoutInventory'
-import { validateDelivery } from '@ui-builder/commerce/deliveryFields'
+import {
+  createDeliveryLocationStore,
+  deliveryLocationLabel,
+  validateDelivery,
+} from '@ui-builder/commerce/deliveryFields'
 import { placePrototypeOrder, prototypeShipping } from '@ui-builder/commerce/prototype-checkout'
 import { bagQuantitySchema, checkoutSkuSchema } from '@ui-builder/commerce/shoppingBag'
 import { calculateShippingFee } from '@ui-builder/commerce/shippingPolicy'
@@ -89,6 +93,10 @@ export const browserInputs = {
   cartShipping: (subtotal: number, hasItems: boolean) =>
     calculateShippingFee(prototypeShipping, subtotal, hasItems),
   validateDelivery,
+  deliveryLocation: {
+    createStore: createDeliveryLocationStore,
+    label: deliveryLocationLabel,
+  },
   placeDemoOrder(rows: v.InferOutput<typeof cartLine>[], key: string) {
     const inventory = Object.fromEntries(rows.map(({ sku, ...product }) => [sku, product]))
 

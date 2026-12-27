@@ -1,4 +1,5 @@
 import { computed, ref, shallowRef, watch, type Ref } from 'vue'
+import { createDeliveryLocationStore } from '@ui-builder/commerce/deliveryFields'
 import type { CatalogProduct } from '@ui-builder/commerce/catalogProducts'
 import { hasCheckout } from '@ui-builder/commerce/checkoutLayers'
 import type { LayoutNode } from '@ui-builder/core/layout'
@@ -77,7 +78,25 @@ export function useStorefrontCheckout({
     findCheckoutPageId(pages.value, pageLayers.value, bag.value),
   )
 
-  const storageKey = 'ui-builder:demo-bag:' + (pages.value[0]?.id ?? 'home')
+  const projectStorageKey = computed(() => 'ui-builder:demo-bag:' + (pages.value[0]?.id ?? 'home'))
+  const storageKey = projectStorageKey.value
+  const locationKey = computed(() => projectStorageKey.value + ':delivery-location')
+  let locationStore = createDeliveryLocationStore(locationKey.value)
+  const deliveryLocation = shallowRef(locationStore.read())
+
+  watch(locationKey, (key) => {
+    locationStore = createDeliveryLocationStore(key)
+    deliveryLocation.value = locationStore.read()
+  })
+
+  function setDeliveryLocation(input: unknown) {
+    const location = locationStore.write(input)
+    if (!location) return false
+
+    deliveryLocation.value = location
+    return true
+  }
+
   const quantities = ref(readQuantities(storageKey))
   const catalogBySku = computed(
     () =>
@@ -216,6 +235,8 @@ export function useStorefrontCheckout({
     enabled,
     bag,
     commerce,
+    deliveryLocation,
+    setDeliveryLocation,
     productName,
     cart,
     count,
