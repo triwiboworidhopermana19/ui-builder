@@ -9074,6 +9074,43 @@
                   ]
                 },
                 {
+                  "id": "storefront-header-docs",
+                  "name": "Try the storefront header",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "column",
+                    "gap": 12,
+                    "padding": 0,
+                    "landmark": "section",
+                    "sectionAnchor": "example-storefront-header"
+                  },
+                  "children": [
+                    {
+                      "id": "storefront-header-docs-title",
+                      "type": "heading",
+                      "props": {
+                        "text": "Try the storefront header",
+                        "headingLevel": "h2"
+                      }
+                    },
+                    {
+                      "id": "storefront-header-docs-copy-1",
+                      "type": "text",
+                      "props": {
+                        "text": "Add Storefront header from Library → Blocks. Its first row holds the brand, product search, Account, and Bag. Its second row holds Delivery location and links that filter the catalog. Point Account and Bag to the pages in your project."
+                      }
+                    },
+                    {
+                      "id": "storefront-header-docs-copy-2",
+                      "type": "text",
+                      "props": {
+                        "text": "Choose Try in Builder and open Website Preview. Set a city and postal code in Delivery location, add a product to the bag, then go to checkout. The saved location fills empty address fields for this browsing session. Use Clear location to remove it. Try Mobile to see how the rows wrap."
+                      }
+                    }
+                  ]
+                },
+                {
                   "id": "catalog-bindings-next",
                   "name": "catalog-bindings-next",
                   "type": "container",
@@ -10622,6 +10659,43 @@
                         "text": "[\n  {\n    \"path\": \"product.html\",\n    \"text\": \"<head>\\n  <meta charset=\\\"utf-8\\\">\\n  <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\">\\n  <title>Product details</title>\\n  <link rel=\\\"stylesheet\\\" href=\\\"assets/site.css\\\">\\n  <link rel=\\\"stylesheet\\\" href=\\\"assets/layout.css\\\">\\n  <link rel=\\\"stylesheet\\\" href=\\\"assets/custom.css\\\">\\n  <script defer src=\\\"assets/products.js\\\"></script>\\n  <script defer src=\\\"assets/runtime/product-page.js\\\"></script>\\n  <script defer src=\\\"assets/components.js\\\"></script>\\n  <script defer src=\\\"assets/runtime/core.js\\\"></script>\\n  <script defer src=\\\"assets/runtime/navigation.js\\\"></script>\\n  <script defer src=\\\"assets/runtime/product-details.js\\\"></script>\\n  <script defer src=\\\"assets/runtime/shopping-bag.js\\\"></script>\\n  <script defer src=\\\"assets/runtime/boot.js\\\"></script>\\n</head>\"\n  },\n  {\n    \"path\": \"assets/products.js\",\n    \"text\": \"  \\\"sela-tumbler\\\": {\\n    \\\"name\\\": \\\"Pagi Tumbler 500 ml\\\",\\n    \\\"category\\\": \\\"Minum\\\",\\n    \\\"maker\\\": \\\"Ruang Pagi\\\",\\n    \\\"sku\\\": \\\"sela-tumbler\\\",\\n    \\\"description\\\": \\\"Gelas minum berinsulasi dengan tutup yang mudah dibuka dan dibersihkan.\\\",\\n    \\\"price\\\": {\\n      \\\"label\\\": \\\"$17.00\\\",\\n      \\\"minorUnits\\\": 1700\\n    },\\n    \\\"photos\\\": [\\n      {\\n        \\\"src\\\": \\\"assets/4-tumbler.jpg\\\",\\n        \\\"alt\\\": \\\"Pagi Tumbler 500 ml\\\"\\n      }\\n    ],\\n    \\\"thumbnail\\\": {\\n      \\\"src\\\": \\\"assets/4-tumbler.jpg\\\",\\n      \\\"alt\\\": \\\"Pagi Tumbler 500 ml\\\"\\n    },\\n    \\\"relatedSlugs\\\": [\\n      \\\"sela-headphones\\\",\\n      \\\"sela-sling\\\",\\n      \\\"sela-sunscreen\\\",\\n      \\\"sela-mug\\\"\\n    ]\\n  }\"\n  },\n  {\n    \"path\": \"assets/runtime/product-page.js\",\n    \"text\": \"  const catalog = globalThis.UIBuilderProducts\\n  const slug = new URLSearchParams(location.search).get('slug')\\n\\n  const product =\\n    slug && catalog && Object.hasOwn(catalog.products, slug) ? catalog.products[slug] : null\"\n  }\n]",
                         "caption": "From the generated HTML ZIP · Pasar Sela excerpts",
                         "initialPath": "product.html"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "table-date-range-docs",
+                  "name": "Filter a table by date range",
+                  "type": "container",
+                  "props": {
+                    "text": "",
+                    "layout": "column",
+                    "gap": 12,
+                    "padding": 0,
+                    "landmark": "section",
+                    "sectionAnchor": "example-table-date-range"
+                  },
+                  "children": [
+                    {
+                      "id": "table-date-range-docs-title",
+                      "type": "heading",
+                      "props": {
+                        "text": "Filter a table by date range",
+                        "headingLevel": "h2"
+                      }
+                    },
+                    {
+                      "id": "table-date-range-docs-copy-1",
+                      "type": "text",
+                      "props": {
+                        "text": "Add Table date range picker from Library → Elements → Analytics, inside the same Table panel as your Data table. Set Table column to the date column’s header, such as Order date. Use YYYY-MM-DD dates or ISO timestamps. Calendar time zone determines the day for timestamps with an offset."
+                      }
+                    },
+                    {
+                      "id": "table-date-range-docs-copy-2",
+                      "type": "text",
+                      "props": {
+                        "text": "Choose Try in Builder and open Website Preview. Set April 8–12, 2026 and choose Apply. The example goes from four orders to two, including both boundary dates. Clear removes the date filter and preserves any search or status filter. Both HTML and Vue exports support the same date filter."
                       }
                     }
                   ]

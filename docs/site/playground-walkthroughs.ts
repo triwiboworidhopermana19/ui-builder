@@ -34,6 +34,47 @@ const mobileHeadingWalkthrough: Walkthrough = {
 
 const playgroundWalkthroughs: ReadonlyMap<string, Walkthrough> = new Map([
   [
+    'example-storefront-header',
+    {
+      title: 'Save a delivery location',
+      steps: [
+        [
+          'Find the delivery control',
+          'Select Delivery location in the header. Its Label is editable in Properties.',
+          'delivery-location-label',
+        ],
+        [
+          'Check the header on a phone',
+          'Choose Mobile. The two rows wrap to keep the controls within the viewport.',
+          'mobile-viewport',
+        ],
+        [
+          'Use a location at checkout',
+          'Open Website Preview. Set Portland and 97201 in Delivery location and save. Add a product to the bag, open Bag, then choose Go to checkout. Check the City and Postal code fields.',
+          'website-preview',
+        ],
+      ],
+    },
+  ],
+  [
+    'example-table-date-range',
+    {
+      title: 'Apply an order date range',
+      steps: [
+        [
+          'Choose the date column',
+          'Check that Table column matches Order date, the first header of the example table.',
+          'date-column',
+        ],
+        [
+          'Filter the sample orders',
+          'Open Website Preview. Set Start date to April 8, 2026 and End date to April 12, 2026. Choose Apply to see two orders, then choose Clear to restore all four.',
+          'website-preview',
+        ],
+      ],
+    },
+  ],
+  [
     'example-editor',
     {
       title: 'Make your first edit',

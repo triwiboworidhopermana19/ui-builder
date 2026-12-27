@@ -1,5 +1,6 @@
 import { createBlock } from '@ui-builder/project-preset/library'
 import { editorStarter } from './editor-starter'
+import { storefrontExample, tableDateRangeExample } from './feature-examples'
 
 export const introEditedHeading = 'My first page'
 
@@ -267,5 +268,7 @@ export const examples: ReadonlyMap<string, unknown> = new Map<string, unknown>([
   ['example-layer-tree', layerTree],
   ['example-export', layerTree],
   ['example-catalog', catalog],
+  ['example-storefront-header', storefrontExample],
+  ['example-table-date-range', tableDateRangeExample],
   ['example-code-panel', { version: 1, nodes: [codePanel] }],
 ])

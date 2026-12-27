@@ -50,6 +50,37 @@ const pageSelect = controlLink('page-select')
 
 const links = new Map<string, readonly GuideLink[]>([
   [
+    'example-storefront-header',
+    [
+      {
+        id: 'delivery-location-label',
+        target: {
+          kind: 'layer',
+          layerId: 'example-delivery-location',
+          tab: 'content',
+          control: 'component-text',
+        },
+      },
+      mobile,
+      preview,
+    ],
+  ],
+  [
+    'example-table-date-range',
+    [
+      {
+        id: 'date-column',
+        target: {
+          kind: 'layer',
+          layerId: 'order-date-range',
+          tab: 'content',
+          control: 'component-text',
+        },
+      },
+      preview,
+    ],
+  ],
+  [
     'example-editor',
     [
       editHeroHeading,
