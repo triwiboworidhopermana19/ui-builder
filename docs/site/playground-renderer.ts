@@ -28,13 +28,18 @@ function keepLocalLinks(node: MarkupNode) {
   node.children.forEach(keepLocalLinks)
 }
 
-export async function renderExample(json: string) {
+export function readExampleProject(json: string) {
   const project = parseProjectJson(json, extensions)
 
   if (!project) {
     throw new Error('Use a valid Builder project or layout. Check the component keys and fields.')
   }
 
+  return project
+}
+
+export async function renderExample(json: string) {
+  const project = readExampleProject(json)
   const input = await prepareExportModel(project, {
     extensions,
     prepareProject(project, extensions) {

@@ -88,12 +88,6 @@ nav.layout-storeHeaderRow {
   padding-block-start: 0.75rem;
 }
 
-nav.layout-storeHeaderRow summary,
-nav:has(> .canvas-list-wrap > .store-header-row-layout) summary {
-  padding: 0.55rem 0.5rem;
-  font-size: 0.875rem;
-}
-
 .delivery-location {
   min-inline-size: 0;
 }
@@ -241,11 +235,85 @@ nav:has(> .canvas-list-wrap > .store-header-row-layout) summary {
   min-block-size: 2.75rem;
 }
 
-nav.layout-storeHeaderRow summary,
-nav:has(> .canvas-list-wrap > .store-header-row-layout) summary {
-  min-block-size: 2.75rem;
-  box-sizing: border-box;
-  align-content: center;
+:is(nav.layout-storeHeaderRow, nav:has(> .canvas-list-wrap > .store-header-row-layout)) {
+  position: relative;
+
+  & > details.layout-disclosure,
+  &
+    > .canvas-list-wrap
+    > .store-header-row-layout
+    > [data-layout='disclosure']
+    > .block-preview
+    > details {
+    position: relative;
+    display: block;
+    border: 0;
+
+    & > summary {
+      display: flex;
+      min-block-size: 2.75rem;
+      box-sizing: border-box;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      list-style: none;
+      border: 1px solid var(--color-edge, var(--edge));
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.65rem;
+      background: var(--color-surface, #fff);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    & > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    & > summary::after {
+      content: '';
+      inline-size: 0.4rem;
+      block-size: 0.4rem;
+      flex: none;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-0.1rem) rotate(45deg);
+    }
+
+    &[open] > summary::after {
+      transform: translateY(0.1rem) rotate(225deg);
+    }
+
+    &[open]::details-content {
+      position: absolute;
+      z-index: 10;
+      inset-inline-start: 0;
+      display: grid;
+      inline-size: 12rem;
+      box-sizing: border-box;
+      gap: 0.25rem;
+      margin-block-start: 0.25rem;
+      border: 1px solid var(--color-edge, var(--edge));
+      border-radius: 0.625rem;
+      padding: 0.375rem;
+      background: var(--color-surface, #fff);
+      box-shadow: 0 0.5rem 1.25rem rgb(25 57 45 / 15%);
+    }
+
+    & .catalog-chip {
+      inline-size: 100%;
+      justify-content: flex-start;
+      text-align: start;
+    }
+
+    @media (width < 641px) {
+      position: static;
+
+      &[open]::details-content {
+        inset-inline: 0;
+        inline-size: auto;
+      }
+    }
+  }
 }
 
 @media (width < 440px) {

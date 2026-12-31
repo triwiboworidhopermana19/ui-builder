@@ -31,6 +31,67 @@ test('the Library inserts both editable storefront header rows with their own ID
   ).toBeVisible()
 })
 
+test('opening the category menu leaves neighboring controls in place', async ({ page }) => {
+  await page.goto('/')
+  await importProject(page, storefrontHeaderProject())
+
+  for (const device of ['Desktop', 'Tablet', 'Mobile']) {
+    await page.getByRole('button', { name: device, exact: true }).click()
+
+    for (const [mode, title] of [
+      [null, 'Page canvas'],
+      ['Editor preview', 'Page preview'],
+      ['Preview', 'Website preview'],
+    ]) {
+      if (mode) {
+        await page.getByRole('button', { name: mode, exact: true }).click()
+      }
+
+      const frame = page.frameLocator(`iframe[title="${title}"]`)
+      const nav = frame.getByRole('navigation', { name: 'Catalog navigation' })
+      const trigger = nav.locator('summary').filter({ hasText: 'Categories' })
+      const sibling = nav.getByText('Shop ceramics', { exact: true })
+      const choice = nav.getByText('Lighting', { exact: true })
+      await expect(trigger).toBeVisible()
+      await expect(choice).toBeHidden()
+      const navHeight = (await nav.boundingBox()).height
+      const siblingBounds = await sibling.boundingBox()
+
+      await trigger.press('Enter')
+      await expect(choice).toBeVisible()
+      expect((await nav.boundingBox()).height).toBeCloseTo(navHeight, 0)
+      expect(await sibling.boundingBox()).toEqual(siblingBounds)
+      const panel = await choice.boundingBox()
+      const control = await trigger.boundingBox()
+      const viewport = await frame.locator('html').boundingBox()
+      expect(panel.y).toBeGreaterThanOrEqual(control.y + control.height)
+      expect(panel.x).toBeGreaterThanOrEqual(viewport.x)
+      expect(panel.x + panel.width).toBeLessThanOrEqual(viewport.x + viewport.width)
+
+      if (mode) {
+        await expect
+          .poll(() =>
+            choice.evaluate((element) => {
+              const { x, y, width, height } = element.getBoundingClientRect()
+              const center = element.ownerDocument.elementFromPoint(x + width / 2, y + height / 2)
+
+              return element.contains(center)
+            }),
+          )
+          .toBe(true)
+      }
+
+      await trigger.press('Escape')
+      await expect(choice).toBeHidden()
+      await expect(trigger).toBeFocused()
+
+      if (mode) {
+        await page.getByRole('button', { name: 'Back to editor', exact: true }).click()
+      }
+    }
+  }
+})
+
 async function setLocation(view, { city, postcode }) {
   const trigger = view.getByRole('button', { name: /^Delivery location/ })
   await trigger.press('Enter')

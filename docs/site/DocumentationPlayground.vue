@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef, useTemplateRef } from 'vue'
+import {
+  websitePreviewReady,
+  websitePreviewRequest,
+} from '../../src/features/editor/preview/website-preview-messages'
 import DocumentationEditorDialog from './DocumentationEditorDialog.vue'
-import { exampleDocument, renderExample } from './playground-renderer'
+import { exampleDocument, readExampleProject, renderExample } from './playground-renderer'
 
 const props = defineProps<{
   initial: unknown
@@ -9,8 +13,13 @@ const props = defineProps<{
   editorUrl: URL
 }>()
 const source = JSON.stringify(props.initial, null, 2)
+const hosted = location.protocol === 'http:' || location.protocol === 'https:'
+const previewUrl = new URL(props.editorUrl)
+previewUrl.searchParams.set('website-preview', '')
 const activePanel = ref<'preview' | 'source'>('preview')
 const result = shallowRef<Awaited<ReturnType<typeof renderExample>>>()
+const pages = shallowRef<{ id: string; slug: string; title: string }[]>([])
+const homePageId = ref('')
 const pageId = ref('')
 const mobile = ref(false)
 const error = ref('')
@@ -19,12 +28,15 @@ const loading = ref(true)
 const pageMenu = useTemplateRef('pageMenu')
 const pageMenuTrigger = useTemplateRef('pageMenuTrigger')
 const editorDialog = useTemplateRef('editorDialog')
+const previewFrame = useTemplateRef('previewFrame')
 const previewViewport = useTemplateRef('previewViewport')
 const availableWidth = ref(0)
 const previewContentHeight = ref(0)
 let focusDestination = false
 let contentObserver: ResizeObserver | undefined
 let viewportObserver: ResizeObserver | undefined
+let pageObserver: MutationObserver | undefined
+let observedPage: HTMLElement | undefined
 
 defineExpose({
   openEditor(trigger: HTMLElement, focus: string) {
@@ -32,7 +44,7 @@ defineExpose({
   },
 })
 
-const selectedPage = computed(() => result.value?.pages.find((page) => page.id === pageId.value))
+const selectedPage = computed(() => pages.value.find((page) => page.id === pageId.value))
 const previewWidth = computed(() => {
   if (mobile.value) {
     return Math.min(390, availableWidth.value)
@@ -56,14 +68,20 @@ const editorViewport = computed(() => {
   return previewWidth.value > 0 && previewWidth.value <= 1024 ? 'Tablet' : 'Desktop'
 })
 const preview = computed(() => {
-  if (selectedPage.value && result.value) {
-    return exampleDocument(selectedPage.value.markup, result.value.styles)
+  const offlinePage = result.value?.pages.find((page) => page.id === pageId.value)
+
+  if (offlinePage && result.value) {
+    return exampleDocument(offlinePage.markup, result.value.styles)
   }
 
   return ''
 })
 
 onMounted(async () => {
+  if (hosted) {
+    window.addEventListener('message', loadHostedPreview)
+  }
+
   if (previewViewport.value) {
     viewportObserver = new ResizeObserver(measureViewport)
     viewportObserver.observe(previewViewport.value)
@@ -71,21 +89,48 @@ onMounted(async () => {
   }
 
   try {
-    const example = await renderExample(source)
-
-    pageId.value = example.home
-    result.value = example
+    if (hosted) {
+      const project = readExampleProject(source)
+      pages.value = project.pages.map(({ id, slug, name }) => ({ id, slug, title: name }))
+      homePageId.value = project.homePageId
+    } else {
+      const example = await renderExample(source)
+      result.value = example
+      pages.value = example.pages
+      homePageId.value = example.home
+    }
+    pageId.value = homePageId.value
   } catch (cause) {
     error.value = cause instanceof Error ? cause.message : 'The example could not render.'
-  } finally {
-    loading.value = false
   }
+
+  loading.value = hosted && !error.value
 })
 
 onUnmounted(() => {
+  window.removeEventListener('message', loadHostedPreview)
   contentObserver?.disconnect()
   viewportObserver?.disconnect()
+  pageObserver?.disconnect()
 })
+
+function loadHostedPreview(event: MessageEvent<unknown>) {
+  const frame = previewFrame.value?.contentWindow
+
+  if (
+    !frame ||
+    event.source !== frame ||
+    event.origin !== previewUrl.origin ||
+    event.data !== websitePreviewReady
+  ) {
+    return
+  }
+
+  frame.postMessage(
+    websitePreviewRequest(source, pageId.value, '.export-page { min-height: 0; }'),
+    previewUrl.origin,
+  )
+}
 
 async function copySource() {
   try {
@@ -142,6 +187,48 @@ function leavePageMenu(event: FocusEvent) {
 function selectPage(id: string) {
   pageId.value = id
   closePageMenu()
+
+  const frame = previewFrame.value?.contentWindow
+
+  if (hosted && frame && selectedPage.value && !loading.value) {
+    frame.location.hash = '#/' + selectedPage.value.slug
+  }
+}
+
+function connectHostedPreview() {
+  const document = previewFrame.value?.contentDocument
+
+  if (!document?.body) {
+    return
+  }
+
+  function syncPage() {
+    const alert = document?.querySelector('#app > [role="alert"]')
+    if (alert?.textContent) {
+      error.value = alert.textContent
+      loading.value = false
+    }
+
+    const main = document?.querySelector<HTMLElement>('main[data-export-page]')
+    if (!main || main === observedPage) {
+      return
+    }
+
+    observedPage = main
+    loading.value = false
+    const page = pages.value.find(({ slug }) => slug === main.dataset.exportPage)
+    if (page) {
+      pageId.value = page.id
+    }
+
+    contentObserver?.disconnect()
+    observePageHeight(main)
+  }
+
+  pageObserver?.disconnect()
+  pageObserver = new MutationObserver(syncPage)
+  pageObserver.observe(document.body, { childList: true, subtree: true })
+  syncPage()
 }
 
 function connectPreview(event: Event) {
@@ -213,7 +300,7 @@ function connectPreview(event: Event) {
       </div>
       <div v-else class="docs-playground-preview-actions">
         <details
-          v-if="result && result.pages.length > 1"
+          v-if="pages.length > 1"
           ref="pageMenu"
           class="docs-playground-page"
           @focusout="leavePageMenu"
@@ -225,7 +312,7 @@ function connectPreview(event: Event) {
           </summary>
           <div class="docs-playground-pages" role="group" aria-label="Example pages">
             <button
-              v-for="page in result.pages"
+              v-for="page in pages"
               :key="page.id"
               type="button"
               :aria-current="page.id === pageId ? 'page' : undefined"
@@ -245,7 +332,7 @@ function connectPreview(event: Event) {
         :example-id="exampleId"
         :editor-url="editorUrl"
         :page-id="pageId"
-        :home-page-id="result?.home"
+        :home-page-id="homePageId"
         :viewport="editorViewport"
         :viewport-width="previewWidth"
       />
@@ -271,9 +358,18 @@ function connectPreview(event: Event) {
       tabindex="0"
       :aria-busy="loading"
       :data-mobile="mobile"
+      :data-hosted="hosted"
     >
       <iframe
-        v-if="preview"
+        v-if="hosted && selectedPage"
+        ref="previewFrame"
+        title="Example preview"
+        :src="previewUrl.href"
+        :style="previewSize"
+        @load="connectHostedPreview"
+      />
+      <iframe
+        v-else-if="preview"
         title="Example preview"
         sandbox="allow-same-origin"
         :srcdoc="preview"
