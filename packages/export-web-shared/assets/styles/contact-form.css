@@ -91,8 +91,46 @@
   background: var(--color-control, var(--panel));
 }
 
-@media (min-width: 640px) {
+@media (width > 640px) {
   .contact-form fieldset {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (640px < width <= 1024px) {
+  main:has(
+    :is(
+      [data-section-anchor='sagara-selected-work'],
+      [data-anchor='sagara-selected-work'],
+      [data-section-anchor='current-product-tour'],
+      [data-anchor='current-product-tour']
+    )
+  ) {
+    &
+      :is(
+        [data-section-anchor='contact'],
+        [data-anchor='contact'],
+        [data-section-anchor='demo'],
+        [data-anchor='demo']
+      ) {
+      &.layout-row,
+      & > .canvas-list-wrap > .canvas-items {
+        grid-auto-flow: row;
+        grid-template-columns: minmax(0, 1fr);
+        overflow: visible;
+      }
+
+      & .contact-form {
+        padding: 12px;
+
+        & fieldset {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        & textarea {
+          min-block-size: 7.25rem;
+        }
+      }
+    }
   }
 }

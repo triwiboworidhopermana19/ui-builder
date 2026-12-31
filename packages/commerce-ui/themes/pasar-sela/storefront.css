@@ -424,7 +424,7 @@
     display: none;
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     grid-template-areas: 'brand bag' 'nav nav';
     grid-template-rows: auto auto;
   }
@@ -770,7 +770,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
   :is(
     [data-anchor='pasar-header'],
     [data-section-anchor='pasar-header'] > .canvas-list-wrap > .store-header-layout
@@ -781,8 +781,6 @@
       'nav nav' auto
       'search search' auto
       / var(--pasar-header-columns);
-    row-gap: 0.35rem !important;
-    padding: 0.5rem !important;
   }
 
   :is(
@@ -791,6 +789,16 @@
   ) {
     flex-wrap: nowrap;
     justify-content: space-between;
+  }
+}
+
+@media (max-width: 700px) {
+  :is(
+    [data-anchor='pasar-header'],
+    [data-section-anchor='pasar-header'] > .canvas-list-wrap > .store-header-layout
+  ) {
+    row-gap: 0.35rem !important;
+    padding: 0.5rem !important;
   }
 
   :is([data-anchor='pasar-navigation'], [data-section-anchor='pasar-navigation'])

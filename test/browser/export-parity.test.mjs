@@ -298,6 +298,140 @@ test('both web exports load an editable checkout and prevent empty orders', asyn
   }
 })
 
+test('Pasar Sela tablet navigation keeps all links on the same row', async ({
+  page,
+  context,
+  baseURL,
+}, testInfo) => {
+  await page.goto('/')
+  const library = page.getByRole('region', { name: 'Library', exact: true })
+  await library.getByRole('button', { name: 'Template', exact: true }).click()
+  await library.getByRole('button', { name: 'Use E-commerce template', exact: true }).click()
+  await page.getByRole('button', { name: 'Tablet', exact: true }).click()
+
+  async function expectTabletNav(view) {
+    const nav = view.locator(
+      '[data-section-anchor="pasar-navigation"], [data-anchor="pasar-navigation"]',
+    )
+    await expect
+      .poll(() =>
+        nav.evaluate((element) => {
+          const links = [...element.querySelectorAll('a, button[data-page-link], summary')]
+            .filter((link) => link.matches('summary') || !link.closest('details'))
+            .map((link) => link.getBoundingClientRect())
+          const bounds = element.getBoundingClientRect()
+          return (
+            element.ownerDocument.defaultView.innerWidth === 768 &&
+            links.length === 4 &&
+            Math.max(...links.map(({ top }) => top)) <
+              Math.min(...links.map(({ bottom }) => bottom)) &&
+            links.every(({ left, right }) => left >= bounds.left - 1 && right <= bounds.right + 1)
+          )
+        }),
+      )
+      .toBe(true)
+  }
+
+  await expectTabletNav(page.frameLocator('iframe[title="Page canvas"]'))
+  for (const [mode, title] of [
+    ['Editor preview', 'Page preview'],
+    ['Preview', 'Website preview'],
+  ]) {
+    await page.getByRole('button', { name: mode, exact: true }).click()
+    await expectTabletNav(page.frameLocator(`iframe[title="${title}"]`))
+    await page.getByRole('button', { name: 'Back to editor', exact: true }).click()
+  }
+
+  const html = await downloadWebExport(page, /HTML website/)
+  const vue = await downloadWebExport(page, /Vue source/)
+  const vueSite = await buildVueAssets(vue, testInfo.outputPath('tablet-navigation-vue'))
+  for (const files of [html, vueSite]) {
+    const output = await context.newPage()
+    await output.setViewportSize({ width: 768, height: 1024 })
+    await openExport(output, baseURL, files)
+    await expectTabletNav(output)
+    const categories = output.locator('[data-anchor="pasar-categories"] > summary')
+    await categories.focus()
+    await categories.press('Enter')
+    await expect(categories.locator('..')).toHaveAttribute('open', '')
+    await categories.press('Enter')
+    await expect(categories.locator('..')).not.toHaveAttribute('open', '')
+    await output.close()
+  }
+})
+
+test('Pasar Sela shop filters scroll in a single row at tablet and mobile widths', async ({
+  page,
+  context,
+  baseURL,
+}, testInfo) => {
+  await page.goto('/')
+  const library = page.getByRole('region', { name: 'Library', exact: true })
+  await library.getByRole('button', { name: 'Template', exact: true }).click()
+  await library.getByRole('button', { name: 'Use E-commerce template', exact: true }).click()
+  const pageSelect = page
+    .getByRole('region', { name: 'Pages' })
+    .getByRole('combobox', { name: 'Page' })
+  await pageSelect.selectOption({ label: 'Semua produk' })
+  await page.getByRole('button', { name: 'Tablet', exact: true }).click()
+
+  async function expectScrollableFilters(view) {
+    const row = view.locator(
+      '[data-section-anchor="pasar-shop-filters"] > .canvas-list-wrap > .canvas-items, [data-anchor="pasar-shop-filters"]',
+    )
+    await expect(row).toHaveCSS('flex-wrap', 'nowrap')
+    await expect(row).toHaveCSS('overflow-x', 'auto')
+    await expect(row.getByRole('button', { name: 'Semua produk', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect
+      .poll(() =>
+        row.evaluate((element) => {
+          element.scrollLeft = element.scrollWidth
+          const filters = [...element.querySelectorAll('.catalog-chip')]
+          const first = filters[0]?.getBoundingClientRect()
+          const end = filters.at(-1)?.getBoundingClientRect()
+          return (
+            first &&
+            end &&
+            element.scrollLeft > 0 &&
+            Math.abs(first.top - end.top) < 1 &&
+            end.right <= element.getBoundingClientRect().right + 1
+          )
+        }),
+      )
+      .toBe(true)
+  }
+
+  await expectScrollableFilters(page.frameLocator('iframe[title="Page canvas"]'))
+  for (const [mode, title] of [
+    ['Editor preview', 'Page preview'],
+    ['Preview', 'Website preview'],
+  ]) {
+    await page.getByRole('button', { name: mode, exact: true }).click()
+    await expectScrollableFilters(page.frameLocator(`iframe[title="${title}"]`))
+    await page.getByRole('button', { name: 'Back to editor', exact: true }).click()
+  }
+
+  const html = await downloadWebExport(page, /HTML website/)
+  const vue = await downloadWebExport(page, /Vue source/)
+  const vueSite = await buildVueAssets(vue, testInfo.outputPath('scrollable-filters-vue'))
+  for (const files of [html, vueSite]) {
+    const output = await context.newPage()
+    await output.setViewportSize({ width: 768, height: 1024 })
+    await openExport(output, baseURL, files)
+    await output.getByRole('link', { name: 'Semua kategori', exact: true }).click()
+    await expectScrollableFilters(output)
+    await output.setViewportSize({ width: 390, height: 844 })
+    await expectScrollableFilters(output)
+    await output.setViewportSize({ width: 1440, height: 900 })
+    const filters = output.locator('[data-anchor="pasar-shop-filters"]')
+    await expect.poll(() => filters.evaluate((row) => row.scrollWidth - row.clientWidth)).toBe(0)
+    await output.close()
+  }
+})
+
 test('Pasar Sela category and purchase layouts match Preview in both exports', async ({
   page,
   context,

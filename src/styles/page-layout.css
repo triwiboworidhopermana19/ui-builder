@@ -10,3 +10,15 @@
 [data-section-anchor] {
   scroll-margin-block-start: 1rem;
 }
+
+@media (width <= 640px) {
+  main[aria-label]:has(
+      :is(
+        [data-section-anchor='sagara-selected-work'],
+        [data-section-anchor='admin-overview'],
+        [data-section-anchor='current-product-tour']
+      )
+    ) {
+    padding: 8px;
+  }
+}
