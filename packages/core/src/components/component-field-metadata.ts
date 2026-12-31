@@ -82,11 +82,13 @@ export const selectOptions = {
 } as const
 
 type FieldChoices = readonly { value: string; label: string }[]
-type ChoiceSets = typeof selectOptions & FeatureSelectOptions
+type BuiltInSelectOptions = typeof selectOptions
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Feature packages declare their choice sets here.
 export interface FeatureSelectOptions {}
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Feature packages declare their block fields here.
 export interface FeatureBlockProps {}
+
+interface ChoiceSets extends BuiltInSelectOptions, FeatureSelectOptions {}
 
 export type SelectKey = keyof ChoiceSets
 export type Choice<Key extends SelectKey> = ChoiceSets[Key] extends FieldChoices

@@ -16,12 +16,14 @@ export const componentDefinitions = {
   ...generalComponentDefinitions,
 } satisfies Record<string, ComponentDefinition>
 
-export type BuiltInComponentKey = keyof typeof componentDefinitions
+type BuiltInComponents = typeof componentDefinitions
+export type BuiltInComponentKey = keyof BuiltInComponents
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Feature packages declare their component keys here.
 export interface InstalledComponentKeys {}
 
-export type ComponentKey =
-  keyof (typeof componentDefinitions & InstalledComponentKeys) | ExtensionComponentKey
+interface RegisteredComponents extends BuiltInComponents, InstalledComponentKeys {}
+
+export type ComponentKey = keyof RegisteredComponents | ExtensionComponentKey
 
 export function isComponentKey(key: string): key is BuiltInComponentKey {
   return Object.hasOwn(componentDefinitions, key)

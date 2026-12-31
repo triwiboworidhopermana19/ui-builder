@@ -48,13 +48,16 @@ export function isContainerLayout(value: unknown): value is (typeof containerLay
   return containerLayouts.some((layout) => layout === value)
 }
 
+type BuiltInContainerLayouts = typeof containerLayoutLabels
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Feature packages register their layout names here.
 export interface FeatureContainerLayouts {}
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Feature packages register their container fields here.
 export interface FeatureContainerStyle {}
 
+interface ContainerLayouts extends BuiltInContainerLayouts, FeatureContainerLayouts {}
+
 export interface ContainerStyle extends FeatureContainerStyle {
-  layout: keyof (typeof containerLayoutLabels & FeatureContainerLayouts)
+  layout: keyof ContainerLayouts
   containerSurface: (typeof containerSurfaces)[number]['value']
   skeleton?: boolean
   stackOnMobile: boolean
