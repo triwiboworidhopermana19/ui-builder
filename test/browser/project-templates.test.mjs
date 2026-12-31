@@ -79,6 +79,192 @@ for (const [label, heading, photo] of [
   })
 }
 
+for (const template of ['Company Profile', 'Admin dashboard']) {
+  test(`mobile ${template} template uses the available width`, async ({ page }) => {
+    await page.goto('/')
+    const library = page.getByRole('region', { name: 'Library', exact: true })
+    await library.getByRole('button', { name: 'Template', exact: true }).click()
+    await library.getByRole('button', { name: `Use ${template} template`, exact: true }).click()
+    await page.getByRole('button', { name: 'Mobile', exact: true }).click()
+
+    for (const [mode, title] of [
+      [null, 'Page canvas'],
+      ['Editor preview', 'Page preview'],
+      ['Preview', 'Website preview'],
+    ]) {
+      if (mode) {
+        await page.getByRole('button', { name: mode, exact: true }).click()
+      }
+      const frame = page.frameLocator(`iframe[title="${title}"]`)
+
+      if (template === 'Company Profile') {
+        const hero = frame.getByRole('img', { name: /designer at a worktable/ })
+        const field = frame.getByRole('textbox', { name: 'Name', exact: true })
+        const work = frame.getByText('View selected work', { exact: true })
+        for (const [layer, minRatio] of [
+          [hero, 0.88],
+          [field, 0.82],
+          [work, 0.88],
+        ]) {
+          await expect
+            .poll(() =>
+              layer.evaluate(
+                (element) =>
+                  element.getBoundingClientRect().width /
+                  element.ownerDocument.defaultView.innerWidth,
+              ),
+            )
+            .toBeGreaterThan(minRatio)
+        }
+      } else {
+        const metrics = frame.locator(
+          '[data-anchor="fieldwork-overview-metrics"], [data-section-anchor="fieldwork-overview-metrics"] .dashboard-card-grid',
+        )
+        await expect
+          .poll(() =>
+            metrics.evaluate((element) => {
+              const [first, second, third] = Array.from(element.children, (card) =>
+                card.getBoundingClientRect(),
+              )
+              const document = element.ownerDocument
+              const width = document.defaultView.innerWidth
+
+              return (
+                first.y === second.y &&
+                third.y > first.y &&
+                third.width / width > 0.85 &&
+                document.documentElement.scrollWidth === width
+              )
+            }),
+          )
+          .toBe(true)
+      }
+
+      if (mode) {
+        await page.getByRole('button', { name: 'Back to editor', exact: true }).click()
+      }
+    }
+  })
+}
+
+test('Landing Page keeps mobile hero, product tour, and form gutters compact', async ({
+  page,
+  context,
+  baseURL,
+}, testInfo) => {
+  await page.goto('/')
+  const library = page.getByRole('region', { name: 'Library', exact: true })
+  await library.getByRole('button', { name: 'Template', exact: true }).click()
+  await library.getByRole('button', { name: 'Use Landing Page template', exact: true }).click()
+  await page.getByRole('button', { name: 'Mobile', exact: true }).click()
+
+  async function expectCompactLanding(view) {
+    for (const [layer, inset] of [
+      [view.getByRole('heading', { name: 'Plan the work. See it through.' }), 22],
+      [view.getByRole('heading', { name: 'Walk through a release' }), 22],
+      [view.getByRole('heading', { name: 'Run the launch in one place.' }), 22],
+      [view.getByRole('heading', { name: 'Before you start' }), 22],
+      [view.getByRole('textbox', { name: 'Name', exact: true }), 33],
+    ]) {
+      await expect
+        .poll(() =>
+          layer.evaluate((element) => {
+            const bounds = element.getBoundingClientRect()
+            const width = element.ownerDocument.defaultView.innerWidth
+            return Math.max(bounds.left, width - bounds.right)
+          }),
+        )
+        .toBeLessThanOrEqual(inset)
+    }
+  }
+
+  await expectCompactLanding(page.frameLocator('iframe[title="Page canvas"]'))
+  for (const [mode, title] of [
+    ['Editor preview', 'Page preview'],
+    ['Preview', 'Website preview'],
+  ]) {
+    await page.getByRole('button', { name: mode, exact: true }).click()
+    await expectCompactLanding(page.frameLocator(`iframe[title="${title}"]`))
+    await page.getByRole('button', { name: 'Back to editor', exact: true }).click()
+  }
+
+  const html = await downloadWebExport(page, /HTML website/)
+  const vue = await downloadWebExport(page, /Vue source/)
+  const vueSite = await buildVueAssets(vue, testInfo.outputPath('landing-mobile-vue'))
+  for (const files of [html, vueSite]) {
+    const output = await context.newPage()
+    await output.setViewportSize({ width: 390, height: 844 })
+    await openExport(output, baseURL, files)
+    await expectCompactLanding(output)
+    await output.setViewportSize({ width: 320, height: 760 })
+    await expectCompactLanding(output)
+    await output.close()
+  }
+})
+
+for (const template of ['Company Profile', 'Landing Page']) {
+  test(`${template} inquiry fields stack at tablet width across renderers`, async ({
+    page,
+    context,
+    baseURL,
+  }, testInfo) => {
+    await page.goto('/')
+    const library = page.getByRole('region', { name: 'Library', exact: true })
+    await library.getByRole('button', { name: 'Template', exact: true }).click()
+    await library.getByRole('button', { name: `Use ${template} template`, exact: true }).click()
+    await page.getByRole('button', { name: 'Tablet', exact: true }).click()
+
+    async function expectSpaciousForm(surface, viewport = 768) {
+      const name = surface.getByRole('textbox', { name: 'Name', exact: true })
+      await expect
+        .poll(() =>
+          name.evaluate((field, expectedWidth) => {
+            const form = field.closest('form')
+            const [first, second, message, submit] = Array.from(
+              form.querySelectorAll('input, textarea, button'),
+              (control) => control.getBoundingClientRect(),
+            )
+            const width = field.ownerDocument.defaultView.innerWidth
+            return (
+              width === expectedWidth &&
+              first.width >= width * 0.78 &&
+              first.height >= 44 &&
+              first.bottom < second.top &&
+              second.bottom < message.top &&
+              Math.abs(message.height - 116) < 1 &&
+              Math.abs(first.width - message.width) < 1 &&
+              submit.height <= 50
+            )
+          }, viewport),
+        )
+        .toBe(true)
+    }
+
+    await expectSpaciousForm(page.frameLocator('iframe[title="Page canvas"]'))
+    for (const [mode, title] of [
+      ['Editor preview', 'Page preview'],
+      ['Preview', 'Website preview'],
+    ]) {
+      await page.getByRole('button', { name: mode, exact: true }).click()
+      await expectSpaciousForm(page.frameLocator(`iframe[title="${title}"]`))
+      await page.getByRole('button', { name: 'Back to editor', exact: true }).click()
+    }
+
+    const html = await downloadWebExport(page, /HTML website/)
+    const vue = await downloadWebExport(page, /Vue source/)
+    const vueSite = await buildVueAssets(vue, testInfo.outputPath('tablet-inquiry-vue'))
+    for (const files of [html, vueSite]) {
+      const output = await context.newPage()
+      await output.setViewportSize({ width: 768, height: 1024 })
+      await openExport(output, baseURL, files)
+      await expectSpaciousForm(output)
+      await output.setViewportSize({ width: 1024, height: 768 })
+      await expectSpaciousForm(output, 1024)
+      await output.close()
+    }
+  })
+}
+
 test('target progress can be edited and reopened as a saved Builder project', async ({ page }) => {
   await page.goto('/')
   const library = page.getByRole('region', { name: 'Library', exact: true })
@@ -183,6 +369,10 @@ test('the dashboard navigation stays visible while the report scrolls', async ({
     await expect(panel.getByRole('button', { name: 'Traffic' })).toBeHidden()
     await panel.getByRole('button', { name: 'Overview' }).click()
     await expect(panel).toBeHidden()
+    await expect(
+      output.getByRole('heading', { name: 'Store overview', exact: true }),
+    ).toBeInViewport()
+    await exportGoal.scrollIntoViewIfNeeded()
     await expect(exportGoal).toBeInViewport()
     expect(await output.evaluate(() => globalThis.document.documentElement.scrollWidth)).toBe(320)
     await output.getByRole('button', { name: 'Workspace activity' }).click()

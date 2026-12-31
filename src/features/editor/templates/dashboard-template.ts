@@ -91,9 +91,10 @@ function reportingMetrics(
   metrics: ReadonlyArray<readonly [string, 'orders' | 'sessions' | 'conversion']>,
   sectionAnchor?: string,
 ) {
-  const style = sectionAnchor
-    ? { ...cardStyle, mobile: { customCss: 'padding: 0.45rem' } }
-    : cardStyle
+  const style = {
+    base: { customCss: `${cardStyle.base.customCss}; padding: 15px` },
+    mobile: { customCss: `${cardStyle.base.customCss}; padding: 10px` },
+  }
 
   return group(
     'Key metrics',
@@ -109,7 +110,7 @@ function reportingMetrics(
           ...card.props,
           gap: 7,
           background: surface,
-          padding: 15,
+          padding: 0,
           containerSurface: 'panel',
         },
         style,
@@ -340,10 +341,10 @@ export function dashboardPage() {
           ],
           {
             gap: 19,
-            padding: 23,
           },
           {
-            mobile: { customCss: 'padding: 12px; gap: 14px' },
+            base: { customCss: 'padding: 23px' },
+            mobile: { customCss: 'padding: 8px; gap: 14px' },
           },
         ),
       ],

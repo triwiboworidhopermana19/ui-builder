@@ -78,15 +78,21 @@ export function releaseTour() {
               ),
               paragraph(note, { base: { fontSize: 14, fontWeight: 700, textColor: launchInk } }),
             ],
-            { background: surface, padding: 20, gap: 11 },
-            { base: { customCss: 'border-radius: 12px' } },
+            { background: surface, gap: 11 },
+            {
+              base: { customCss: 'border-radius: 12px; padding: 20px' },
+              mobile: { customCss: 'padding: 12px' },
+            },
           ),
         ),
         { text: 'Release walkthrough', layout: 'carousel', carouselColumns: 1, gap: 12 },
       ),
     ],
-    { landmark: 'section', sectionAnchor: 'current-product-tour', padding: 25, gap: 14 },
-    frame('margin-block: 12px; border: 1px solid #cbdbd2; border-radius: 12px', 'padding: 14px'),
+    { landmark: 'section', sectionAnchor: 'current-product-tour', gap: 14 },
+    frame(
+      'margin-block: 12px; border: 1px solid #cbdbd2; border-radius: 12px; padding: 25px',
+      'padding: 12px; margin-block: 8px',
+    ),
   )
 }
 
@@ -130,9 +136,11 @@ export function studioProcess() {
       landmark: 'section',
       sectionAnchor: 'studio-process',
       background: '#f9f0e5',
-      padding: 26,
       gap: 12,
     },
-    frame('margin-block: 18px; border-radius: 8px', 'padding: 16px'),
+    frame(
+      'margin-block: 18px; border-radius: 8px; padding: 26px',
+      'padding: 12px; margin-block: 8px',
+    ),
   )
 }

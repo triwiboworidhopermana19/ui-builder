@@ -47,6 +47,16 @@
   }
 }
 @media (max-width: 640px) {
+  .export-page:has(
+    > :is(
+      [data-anchor='sagara-selected-work'],
+      [data-anchor='admin-overview'],
+      [data-anchor='current-product-tour']
+    )
+  ) {
+    padding: 8px;
+  }
+
   .layout-row.stack-mobile,
   .layout-toolbar.stack-mobile {
     display: grid;

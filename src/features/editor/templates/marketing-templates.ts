@@ -76,7 +76,8 @@ function currentBoard() {
           }),
           paragraph('June release', { base: { textColor: '#415b64', fontSize: 12 } }),
         ],
-        { layout: 'inline', padding: 16, gap: 8, background: '#dcece7' },
+        { layout: 'inline', gap: 8, background: '#dcece7' },
+        { base: { customCss: 'padding: 16px' }, mobile: { customCss: 'padding: 12px' } },
       ),
       group(
         'Launch milestone',
@@ -96,7 +97,8 @@ function currentBoard() {
             base: { textColor: '#4c655f', fontSize: 13 },
           }),
         ],
-        { padding: 16, gap: 5 },
+        { gap: 5 },
+        { base: { customCss: 'padding: 16px' }, mobile: { customCss: 'padding: 12px' } },
       ),
       ...tasks.map(({ owner, task, state, color }) =>
         group(
@@ -213,11 +215,13 @@ function workflow() {
       stackOnMobile: true,
       landmark: 'section',
       sectionAnchor: 'workflow',
-      padding: 32,
       gap: 32,
       background: cloud,
     },
-    frame('border-radius: 4px; margin-block: 16px', 'padding: 20px'),
+    frame(
+      'border-radius: 4px; margin-block: 16px; padding: 32px',
+      'padding: 12px; margin-block: 8px',
+    ),
   )
 }
 
@@ -240,8 +244,11 @@ function currentFAQ() {
   })
   return styleBlock(
     answers,
-    { padding: 18, gap: 12 },
-    { base: { customCss: 'border: 1px solid #d6e5dd; border-radius: 12px' } },
+    { padding: 0, gap: 12 },
+    {
+      base: { customCss: 'border: 1px solid #d6e5dd; border-radius: 12px; padding: 18px' },
+      mobile: { customCss: 'padding: 10px' },
+    },
   )
 }
 
@@ -314,13 +321,12 @@ export function landingPage() {
         layout: 'row',
         stackOnMobile: true,
         matchRowHeights: true,
-        padding: 42,
         gap: 36,
         background: ink,
       },
       frame(
-        'border-radius: 16px; background-image: radial-gradient(ellipse at 84% 5%, #316659, #132d36 43%, #111e2a 100%)',
-        'padding: 22px; border-radius: 12px',
+        'padding: 42px; border-radius: 16px; background-image: radial-gradient(ellipse at 84% 5%, #316659, #132d36 43%, #111e2a 100%)',
+        'padding: 16px 12px; border-radius: 12px',
       ),
     ),
     releaseTour(),
@@ -348,10 +354,9 @@ export function landingPage() {
         landmark: 'section',
         layout: 'row',
         stackOnMobile: true,
-        padding: 28,
         gap: 24,
       },
-      frame('', 'padding: 10px 0'),
+      frame('padding: 28px', 'padding: 10px 12px'),
     ),
     group(
       'Start a launch plan',
@@ -384,10 +389,14 @@ export function landingPage() {
                 text: 'Request a walkthrough',
                 description: 'Tell us how your team plans releases.',
               },
+              style: { mobile: { customCss: 'padding: 10px' } },
             },
           ],
-          { background: '#fbfdf9', padding: 14 },
-          { base: { customCss: 'border-radius: 10px' } },
+          { background: '#fbfdf9' },
+          {
+            base: { customCss: 'border-radius: 10px; padding: 14px' },
+            mobile: { customCss: 'padding: 0; background: transparent' },
+          },
         ),
       ],
       {
@@ -396,10 +405,12 @@ export function landingPage() {
         layout: 'row',
         stackOnMobile: true,
         background: darkTeal,
-        padding: 26,
         gap: 22,
       },
-      frame('border-radius: 12px; margin-block: 12px', 'padding: 20px'),
+      frame(
+        'border-radius: 12px; margin-block: 12px; padding: 26px',
+        'padding: 12px; margin-block: 8px',
+      ),
     ),
     group(
       'Current footer',
@@ -410,8 +421,8 @@ export function landingPage() {
         sectionLink('Product', 'product', { base: { textColor: darkTeal } }, 'text'),
         sectionLink('Workflow', 'workflow', { base: { textColor: darkTeal } }, 'text'),
       ],
-      { landmark: 'footer', layout: 'inline', padding: 14, gap: 8 },
-      frame('border-top: 1px solid #d8e7e0', 'padding-inline: 0'),
+      { landmark: 'footer', layout: 'inline', gap: 8 },
+      frame('border-top: 1px solid #d8e7e0; padding: 14px', 'padding: 10px 12px'),
     ),
   ])
 }
@@ -501,6 +512,7 @@ export function companyPage() {
             ),
             sectionLink('View selected work', 'sagara-selected-work', {
               base: { fill: brick, textColor: '#fff8f0' },
+              mobile: { customCss: 'inline-size: 100%; justify-content: flex-start' },
             }),
           ],
           { gap: 19 },
@@ -519,10 +531,9 @@ export function companyPage() {
         layout: 'row',
         stackOnMobile: true,
         background: cream,
-        padding: 32,
         gap: 36,
       },
-      frame('border-top: 3px solid #973c34; border-radius: 5px', 'padding: 19px'),
+      frame('border-top: 3px solid #973c34; border-radius: 5px; padding: 32px', 'padding: 12px'),
     ),
     group(
       'Selected work',
@@ -571,8 +582,8 @@ export function companyPage() {
           { layout: 'row', stackOnMobile: true, gap: 24 },
         ),
       ],
-      { landmark: 'section', sectionAnchor: 'sagara-selected-work', padding: 24, gap: 22 },
-      frame('margin-block: 17px', 'padding: 8px 0'),
+      { landmark: 'section', sectionAnchor: 'sagara-selected-work', gap: 22 },
+      frame('margin-block: 17px; padding: 24px', 'padding: 10px; margin-block: 8px'),
     ),
     group(
       'Studio methods',
@@ -646,10 +657,9 @@ export function companyPage() {
         layout: 'row',
         stackOnMobile: true,
         background: plum,
-        padding: 29,
         gap: 24,
       },
-      frame('border-radius: 6px', 'padding: 20px'),
+      frame('border-radius: 6px; padding: 29px', 'padding: 12px'),
     ),
     studioProcess(),
     group(
@@ -670,9 +680,19 @@ export function companyPage() {
         ),
         group(
           'Project inquiry form',
-          [{ name: 'Contact', type: 'contactForm', props: { text: 'Project inquiry' } }],
-          { padding: 16, background: '#fffaf5' },
-          { base: { customCss: 'border: 1px solid #e7d5cc; border-radius: 6px' } },
+          [
+            {
+              name: 'Contact',
+              type: 'contactForm',
+              props: { text: 'Project inquiry' },
+              style: { mobile: { customCss: 'padding: 10px' } },
+            },
+          ],
+          { background: '#fffaf5' },
+          {
+            base: { customCss: 'border: 1px solid #e7d5cc; border-radius: 6px; padding: 16px' },
+            mobile: { customCss: 'border: 0; padding: 0; background: transparent' },
+          },
         ),
       ],
       {
@@ -681,10 +701,12 @@ export function companyPage() {
         layout: 'row',
         stackOnMobile: true,
         background: '#f6e5d9',
-        padding: 26,
         gap: 24,
       },
-      frame('border-radius: 6px; margin-block: 18px', 'padding: 18px'),
+      frame(
+        'border-radius: 6px; margin-block: 18px; padding: 26px',
+        'padding: 12px; margin-block: 8px',
+      ),
     ),
     group(
       'Sagara footer',

@@ -3078,7 +3078,7 @@
                 "layout": "inline",
                 "gap": 7,
                 "padding": 0,
-                "inlineOverflow": "mobile",
+                "inlineOverflow": "scroll",
                 "sectionAnchor": "pasar-shop-filters"
               },
               "name": "Filter kategori",
