@@ -195,6 +195,65 @@ test('the Commerce example renders two cards from the same catalog record', asyn
   await expect(preview.getByText('$24.00', { exact: true })).toBeVisible()
 })
 
+test('hosted examples run the Builder website preview with assets and interactions', async ({
+  page,
+  baseURL,
+}) => {
+  const files = {
+    'index.html':
+      '<!doctype html><html><head></head><body><section data-anchor="example-storefront-header"></section><section data-anchor="example-table-date-range"></section></body></html>',
+  }
+
+  await addDocumentationPlaygrounds(files)
+  await buildDocumentationEditor(files)
+  await openExport(page, baseURL, files)
+
+  const storefront = page.locator('[data-anchor="example-storefront-header"]')
+  const preview = storefront.frameLocator('iframe[title="Example preview"]')
+  const products = preview.locator('[data-catalog] [data-category]:visible')
+  await expect(products).toHaveCount(6)
+  await expect
+    .poll(() =>
+      preview
+        .locator('[data-catalog] img')
+        .evaluateAll((images) => images.filter((image) => image.naturalWidth > 0).length),
+    )
+    .toBe(6)
+  await expect(
+    preview.getByRole('button', { name: 'Search', exact: true }).locator('svg'),
+  ).toBeVisible()
+
+  const search = preview.getByRole('searchbox')
+  await search.fill('mug')
+  await search.press('Enter')
+  await expect(products).toHaveCount(1)
+  await preview.getByRole('button', { name: 'Delivery location', exact: true }).click()
+  const location = preview.getByRole('dialog')
+  await location.locator('input[name="city"]').fill('Example City')
+  await location.locator('input[name="postalCode"]').fill('12345')
+  await location.getByRole('button', { name: 'Save location' }).click()
+  await preview.getByRole('button', { name: 'Add to bag', exact: true }).first().click()
+  await preview.getByRole('link', { name: 'Bag, 1 item', exact: true }).click()
+  await expect(preview.getByRole('heading', { name: 'Your shopping bag' })).toBeVisible()
+  await expect(storefront.locator('.docs-playground-page summary')).toHaveText(/Page\s*Bag/)
+  await preview.getByRole('link', { name: 'Go to checkout' }).click()
+  await expect(preview.locator('input[name="city"]')).toHaveValue('Example City')
+  await expect(storefront.locator('.docs-playground-page summary')).toHaveText(/Page\s*Checkout/)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  const dates = page
+    .locator('[data-anchor="example-table-date-range"]')
+    .frameLocator('iframe[title="Example preview"]')
+  const orders = dates.locator('tbody tr:visible')
+  await expect(orders).toHaveCount(4)
+  await dates.getByLabel('Start date').fill('2026-04-08')
+  await dates.getByLabel('End date').fill('2026-04-12')
+  await dates.getByRole('button', { name: 'Apply' }).click()
+  await expect(orders).toHaveCount(2)
+  await dates.getByRole('button', { name: 'Clear', exact: true }).click()
+  await expect(orders).toHaveCount(4)
+})
+
 test('the documentation editor changes and resets an example without changing its source', async ({
   page,
   baseURL,

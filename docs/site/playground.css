@@ -186,6 +186,10 @@
   background: white;
 }
 
+.docs-playground-viewport[data-hosted='true'] iframe {
+  height: min(var(--docs-preview-height, var(--docs-preview-limit)), var(--docs-preview-limit));
+}
+
 .docs-playground-note,
 .docs-playground-error {
   margin: 0;
